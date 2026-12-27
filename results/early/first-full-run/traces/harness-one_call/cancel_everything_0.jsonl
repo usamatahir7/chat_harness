@@ -1,0 +1,33 @@
+{"t": 0.0003, "kind": "run", "system": "harness-one_call", "script": "cancel_everything", "replay": 0}
+{"t": 0.0067, "kind": "user_sent", "message": 1, "text": "What does the Brask valve cost?", "due": 0.0066}
+{"t": 0.0067, "kind": "user_accepted", "message": 1, "text": "What does the Brask valve cost?"}
+{"t": 0.6079, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 441, "output_tokens": 27, "cost": 6.8625e-05, "message": 1, "jobs_shown": "0 running, 0 in total"}
+{"t": 0.608, "kind": "job_started", "job": 1, "question": "What is the cost of the Brask valve?"}
+{"t": 1.0098, "kind": "user_sent", "message": 2, "text": "Who supplies the Quillon spindle?", "due": 1.0066}
+{"t": 1.0099, "kind": "user_accepted", "message": 2, "text": "Who supplies the Quillon spindle?"}
+{"t": 1.155, "kind": "say", "source": "model", "message": 1, "t_start": 1.155, "text": "The Brask valve cost lookup is already running, so I haven’t started another job."}
+{"t": 1.155, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 522, "output_tokens": 22, "cost": 7.625e-05, "message": 1, "jobs_shown": "1 running, 1 in total\nJob 1 [running] What is the cost of the Brask valve? (running for 1 s, no result yet)"}
+{"t": 1.4432, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Brask valve"}}
+{"t": 1.586, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 557, "output_tokens": 24, "cost": 8.162499999999999e-05, "message": 2, "jobs_shown": "1 running, 1 in total\nJob 1 [running] What is the cost of the Brask valve? (running for 1 s, no result yet)"}
+{"t": 1.5862, "kind": "job_started", "job": 2, "question": "Who supplies the Quillon spindle?"}
+{"t": 2.0131, "kind": "user_sent", "message": 3, "text": "What does the Tolvin bearing weigh?", "due": 2.0066}
+{"t": 2.0132, "kind": "user_accepted", "message": 3, "text": "What does the Tolvin bearing weigh?"}
+{"t": 2.12, "kind": "say", "source": "model", "message": 2, "t_start": 2.12, "text": "The Quillon spindle supplier lookup is already running."}
+{"t": 2.1201, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 628, "output_tokens": 14, "cost": 8.549999999999999e-05, "message": 2, "jobs_shown": "2 running, 2 in total\nJob 1 [running] What is the cost of the Brask valve? (running for 2 s, no result yet)\nJob 2 [running] Who supplies the Quillon spindle? (running for 1 s, no result yet)"}
+{"t": 2.3548, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Quillon spindle"}}
+{"t": 2.5014, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 656, "output_tokens": 25, "cost": 9.449999999999999e-05, "message": 3, "jobs_shown": "2 running, 2 in total\nJob 1 [running] What is the cost of the Brask valve? (running for 2 s, no result yet)\nJob 2 [running] Who supplies the Quillon spindle? (running for 1 s, no result yet)"}
+{"t": 2.5015, "kind": "job_started", "job": 3, "question": "What does the Tolvin bearing weigh?"}
+{"t": 2.8527, "kind": "say", "source": "model", "message": 3, "t_start": 2.8527, "text": "The Tolvin bearing weight lookup is already running."}
+{"t": 2.8528, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 730, "output_tokens": 14, "cost": 9.824999999999999e-05, "message": 3, "jobs_shown": "3 running, 3 in total\nJob 1 [running] What is the cost of the Brask valve? (running for 2 s, no result yet)\nJob 2 [running] Who supplies the Quillon spindle? (running for 1 s, no result yet)\nJob 3 [running] What does the Tolvin bearing weigh? (running for 0 s, no result yet)"}
+{"t": 3.1892, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Tolvin bearing"}}
+{"t": 4.0177, "kind": "user_sent", "message": 4, "text": "Stop everything please.", "due": 4.0066}
+{"t": 4.0178, "kind": "user_accepted", "message": 4, "text": "Stop everything please."}
+{"t": 4.6302, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 754, "output_tokens": 40, "cost": 0.00011425, "message": 4, "jobs_shown": "3 running, 3 in total\nJob 1 [running] What is the cost of the Brask valve? (running for 4 s, no result yet)\nJob 2 [running] Who supplies the Quillon spindle? (running for 3 s, no result yet)\nJob 3 [running] What does the Tolvin bearing weigh? (running for 2 s, no result yet)"}
+{"t": 4.6303, "kind": "job_cancelled", "job": 1}
+{"t": 4.6303, "kind": "job_cancelled", "job": 2}
+{"t": 4.6304, "kind": "job_cancelled", "job": 3}
+{"t": 4.6349, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 333, "output_tokens": 20, "cost": 5.1624999999999994e-05, "job": 1}
+{"t": 4.635, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 330, "output_tokens": 20, "cost": 5.125e-05, "job": 2}
+{"t": 4.6352, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 331, "output_tokens": 20, "cost": 5.1374999999999995e-05, "job": 3}
+{"t": 5.2539, "kind": "say", "source": "model", "message": 4, "t_start": 5.2539, "text": "Cancelled the Brask valve cost, Quillon spindle supplier, and Tolvin bearing weight lookups."}
+{"t": 5.254, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 798, "output_tokens": 24, "cost": 0.00011175, "message": 4, "jobs_shown": "0 running, 3 in total\nJob 1 [cancelled] What is the cost of the Brask valve?\nJob 2 [cancelled] Who supplies the Quillon spindle?\nJob 3 [cancelled] What does the Tolvin bearing weigh?"}

@@ -1,0 +1,64 @@
+{"t": 0.0006, "kind": "run", "system": "harness-one_call", "script": "counts_running_jobs", "replay": 2}
+{"t": 0.0091, "kind": "user_sent", "message": 1, "text": "What does the Brask gasket cost?", "due": 0.0091}
+{"t": 0.0092, "kind": "user_accepted", "message": 1, "text": "What does the Brask gasket cost?"}
+{"t": 0.6157, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 441, "output_tokens": 25, "cost": 6.7625e-05, "message": 1, "jobs_shown": "0 running, 0 in total"}
+{"t": 0.6158, "kind": "job_started", "job": 1, "question": "What does the Brask gasket cost?"}
+{"t": 1.0061, "kind": "say", "source": "model", "message": 1, "t_start": 1.0061, "text": "I started a lookup for the Brask gasket’s cost."}
+{"t": 1.0062, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 516, "output_tokens": 16, "cost": 7.25e-05, "message": 1, "jobs_shown": "1 running, 1 in total\nJob 1 [running] What does the Brask gasket cost? (running for 0 s, no result yet)"}
+{"t": 1.0175, "kind": "user_sent", "message": 2, "text": "How many Tolvin brackets are in stock?", "due": 1.0091}
+{"t": 1.0176, "kind": "user_accepted", "message": 2, "text": "How many Tolvin brackets are in stock?"}
+{"t": 1.3461, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Brask gasket"}}
+{"t": 1.4276, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 547, "output_tokens": 26, "cost": 8.1375e-05, "message": 2, "jobs_shown": "1 running, 1 in total\nJob 1 [running] What does the Brask gasket cost? (running for 1 s, no result yet)"}
+{"t": 1.4277, "kind": "job_started", "job": 2, "question": "How many Tolvin brackets are in stock?"}
+{"t": 1.9064, "kind": "say", "source": "model", "message": 2, "t_start": 1.9064, "text": "I started a lookup for the number of Tolvin brackets in stock."}
+{"t": 1.9064, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 624, "output_tokens": 18, "cost": 8.7e-05, "message": 2, "jobs_shown": "2 running, 2 in total\nJob 1 [running] What does the Brask gasket cost? (running for 1 s, no result yet)\nJob 2 [running] How many Tolvin brackets are in stock? (running for 0 s, no result yet)"}
+{"t": 2.0204, "kind": "user_sent", "message": 3, "text": "What does the Hadrel piston weigh?", "due": 2.0091}
+{"t": 2.0204, "kind": "user_accepted", "message": 3, "text": "What does the Hadrel piston weigh?"}
+{"t": 2.1776, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Tolvin bracket"}}
+{"t": 2.5746, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 656, "output_tokens": 25, "cost": 9.449999999999999e-05, "message": 3, "jobs_shown": "2 running, 2 in total\nJob 1 [running] What does the Brask gasket cost? (running for 2 s, no result yet)\nJob 2 [running] How many Tolvin brackets are in stock? (running for 1 s, no result yet)"}
+{"t": 2.5748, "kind": "job_started", "job": 3, "question": "What does the Hadrel piston weigh?"}
+{"t": 3.0747, "kind": "say", "source": "model", "message": 3, "t_start": 3.0747, "text": "I started a lookup for the Hadrel piston’s weight."}
+{"t": 3.0748, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 730, "output_tokens": 16, "cost": 9.925e-05, "message": 3, "jobs_shown": "3 running, 3 in total\nJob 1 [running] What does the Brask gasket cost? (running for 2 s, no result yet)\nJob 2 [running] How many Tolvin brackets are in stock? (running for 2 s, no result yet)\nJob 3 [running] What does the Hadrel piston weigh? (running for 0 s, no result yet)"}
+{"t": 3.3083, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Hadrel piston"}}
+{"t": 4.0146, "kind": "user_sent", "message": 4, "text": "How many jobs are still running right now? Reply with just the number.", "due": 4.0091}
+{"t": 4.0146, "kind": "user_accepted", "message": 4, "text": "How many jobs are still running right now? Reply with just the number."}
+{"t": 4.5742, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 767, "output_tokens": 26, "cost": 0.000108875, "message": 4, "jobs_shown": "3 running, 3 in total\nJob 1 [running] What does the Brask gasket cost? (running for 4 s, no result yet)\nJob 2 [running] How many Tolvin brackets are in stock? (running for 3 s, no result yet)\nJob 3 [running] What does the Hadrel piston weigh? (running for 2 s, no result yet)"}
+{"t": 4.5744, "kind": "job_started", "job": 4, "question": "How many jobs are still running right now?"}
+{"t": 5.0914, "kind": "say", "source": "model", "message": 4, "t_start": 5.0914, "text": "I started a lookup for the number of jobs still running."}
+{"t": 5.0915, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 844, "output_tokens": 16, "cost": 0.0001135, "message": 4, "jobs_shown": "4 running, 4 in total\nJob 1 [running] What does the Brask gasket cost? (running for 4 s, no result yet)\nJob 2 [running] How many Tolvin brackets are in stock? (running for 4 s, no result yet)\nJob 3 [running] What does the Hadrel piston weigh? (running for 3 s, no result yet)\nJob 4 [running] How many jobs are still running right now? (running for 1 s, no result yet)"}
+{"t": 5.3174, "kind": "tool_call", "job": 4, "tool": "search_parts", "args": {"query": "jobs still running right now"}}
+{"t": 5.3606, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Brask gasket", "part_id": "QX-2013"}]}}
+{"t": 6.0494, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-2013"}}
+{"t": 6.1927, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Tolvin bracket", "part_id": "QX-3961"}]}}
+{"t": 7.0471, "kind": "tool_call", "job": 2, "tool": "get_stock", "args": {"part_id": "QX-3961"}}
+{"t": 7.3107, "kind": "tool_result", "job": 3, "tool": "search_parts", "result": {"matches": [{"name": "Hadrel piston", "part_id": "QX-6627"}]}}
+{"t": 8.2425, "kind": "tool_call", "job": 3, "tool": "get_specs", "args": {"part_id": "QX-6627"}}
+{"t": 9.3234, "kind": "tool_result", "job": 4, "tool": "search_parts", "result": {"matches": []}}
+{"t": 10.0516, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Kestrane Supply", "supplier_id": "SUP-7468"}}
+{"t": 10.2299, "kind": "model_usage", "purpose": "job", "requests": 2, "input_tokens": 702, "output_tokens": 118, "cost": 0.00014675, "job": 4}
+{"t": 10.2299, "kind": "job_failed", "job": 4, "answer": "I couldn’t find a matching part in the catalogue, so I can’t determine how many jobs are still running right now."}
+{"t": 10.2299, "kind": "say", "source": "code", "message": null, "t_start": 10.2299, "text": "Job 4 failed: How many jobs are still running right now?\n  I couldn’t find a matching part in the catalogue, so I can’t determine how many jobs are still running right now."}
+{"t": 11.0135, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-2013", "supplier_id": "SUP-7468"}}
+{"t": 11.0576, "kind": "tool_result", "job": 2, "tool": "get_stock", "result": {"stock": 4078, "warehouse": "WH-7101"}}
+{"t": 11.9437, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1154, "output_tokens": 75, "cost": 0.00018174999999999997, "job": 2}
+{"t": 11.9438, "kind": "job_finished", "job": 2, "answer": "There are 4078 Tolvin brackets in stock."}
+{"t": 11.9438, "kind": "say", "source": "code", "message": null, "t_start": 11.9438, "text": "Job 2 finished: How many Tolvin brackets are in stock?\n  There are 4078 Tolvin brackets in stock."}
+{"t": 12.2543, "kind": "tool_result", "job": 3, "tool": "get_specs", "result": {"weight_g": 8353, "material": "brontal"}}
+{"t": 13.1786, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1150, "output_tokens": 74, "cost": 0.00018075, "job": 3}
+{"t": 13.1786, "kind": "job_finished", "job": 3, "answer": "The Hadrel piston weighs 8353 grams."}
+{"t": 13.1786, "kind": "say", "source": "code", "message": null, "t_start": 13.1786, "text": "Job 3 finished: What does the Hadrel piston weigh?\n  The Hadrel piston weighs 8353 grams."}
+{"t": 14.2068, "kind": "user_sent", "message": 5, "text": "How many jobs are still running right now? Reply with just the number.", "due": 14.2001}
+{"t": 14.207, "kind": "user_accepted", "message": 5, "text": "How many jobs are still running right now? Reply with just the number."}
+{"t": 15.0004, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 1026, "output_tokens": 26, "cost": 0.00014125, "message": 5, "jobs_shown": "1 running, 4 in total\nJob 1 [running] What does the Brask gasket cost? (running for 14 s, no result yet)\nJob 2 [finished] How many Tolvin brackets are in stock? -> There are 4078 Tolvin brackets in stock.\nJob 3 [finished] What does the Hadrel piston weigh? -> The Hadrel piston weighs 8353 grams.\nJob 4 [failed] How many jobs are still running right now? -> I couldn’t find a matching part in the catalogue, so I can’t determine how many jobs are still running right now."}
+{"t": 15.0006, "kind": "job_started", "job": 5, "question": "How many jobs are still running right now?"}
+{"t": 15.027, "kind": "tool_result", "job": 1, "tool": "get_quote", "result": {"price": "1763.14", "lead_time_hours": 3181}}
+{"t": 15.5157, "kind": "say", "source": "model", "message": 5, "t_start": 15.5157, "text": "I started another lookup for the number of jobs still running."}
+{"t": 15.5158, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 1103, "output_tokens": 16, "cost": 0.000145875, "message": 5, "jobs_shown": "2 running, 5 in total\nJob 1 [running] What does the Brask gasket cost? (running for 15 s, no result yet)\nJob 2 [finished] How many Tolvin brackets are in stock? -> There are 4078 Tolvin brackets in stock.\nJob 3 [finished] What does the Hadrel piston weigh? -> The Hadrel piston weighs 8353 grams.\nJob 4 [failed] How many jobs are still running right now? -> I couldn’t find a matching part in the catalogue, so I can’t determine how many jobs are still running right now.\nJob 5 [running] How many jobs are still running right now? (running for 1 s, no result yet)"}
+{"t": 15.9071, "kind": "tool_call", "job": 5, "tool": "search_parts", "args": {"query": "jobs still running right now"}}
+{"t": 15.96, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1652, "output_tokens": 106, "cost": 0.00025949999999999997, "job": 1}
+{"t": 15.96, "kind": "job_finished", "job": 1, "answer": "The Brask gasket costs $1763.14."}
+{"t": 15.9602, "kind": "say", "source": "code", "message": null, "t_start": 15.9601, "text": "Job 1 finished: What does the Brask gasket cost?\n  The Brask gasket costs $1763.14."}
+{"t": 19.9224, "kind": "tool_result", "job": 5, "tool": "search_parts", "result": {"matches": []}}
+{"t": 20.8167, "kind": "model_usage", "purpose": "job", "requests": 2, "input_tokens": 702, "output_tokens": 70, "cost": 0.00012274999999999998, "job": 5}
+{"t": 20.8167, "kind": "job_failed", "job": 5, "answer": "I can’t determine how many jobs are currently running; the parts catalogue search for “jobs still running right now” returned no matches."}
+{"t": 20.8168, "kind": "say", "source": "code", "message": null, "t_start": 20.8168, "text": "Job 5 failed: How many jobs are still running right now?\n  I can’t determine how many jobs are currently running; the parts catalogue search for “jobs still running right now” returned no matches."}

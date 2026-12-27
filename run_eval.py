@@ -12,9 +12,11 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from evals.driver import play, play_latency
+from evals.driver import make_chat, play, play_latency
 from evals.report import write_report
 from evals.scripts import SCRIPTS
+from harness.service import Service
+from harness.trace import Trace
 
 SYSTEMS = ["baseline", "harness", "harness-state", "harness-guard", "harness-code_answers", "harness-one_call"]
 LATENCY_SYSTEMS = ["baseline", "harness"]
@@ -46,6 +48,12 @@ async def run_all(jobs, parallel: int, budget: Budget, label: str) -> None:
     await asyncio.gather(*(one(*job) for job in jobs))
 
 
+async def warm_up() -> None:
+    """Creating the first API client blocks for about 0.2 s, so do it before anything is timed."""
+    trace = Trace()
+    await make_chat("harness", Service(trace), trace).close()
+
+
 async def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--systems", nargs="+", default=SYSTEMS, choices=SYSTEMS)
@@ -67,6 +75,7 @@ async def main() -> None:
     chosen = [s for s in SCRIPTS if not args.scripts or s.id in args.scripts
               or ("held_out" if s.held_out else "dev") in args.scripts]
     budget = Budget(args.budget)
+    await warm_up()
 
     # Replay by replay, so slow spells at the API hit every system alike.
     talks = [(play, script, system, r, out / "traces" / system / f"{script.id}_{r}.jsonl")

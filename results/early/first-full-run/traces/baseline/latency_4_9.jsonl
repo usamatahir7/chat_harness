@@ -1,0 +1,51 @@
+{"t": 0.0003, "kind": "run", "system": "baseline", "script": "latency_4", "replay": 9}
+{"t": 0.6308, "kind": "user_sent", "message": 1, "text": "What does the Velmar coupling cost?", "due": 0.6308}
+{"t": 0.6309, "kind": "user_accepted", "message": 1, "text": "What does the Velmar coupling cost?"}
+{"t": 1.2025, "kind": "job_started", "job": 1, "question": "Find the price/cost of the Velmar coupling in the parts catalogue."}
+{"t": 1.2147, "kind": "user_sent", "message": 2, "text": "What does the Brask valve cost?", "due": 1.2147}
+{"t": 1.5519, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 315, "output_tokens": 50, "cost": 6.437499999999999e-05, "message": 1}
+{"t": 1.5519, "kind": "say", "source": "model", "message": 1, "t_start": 1.4631, "text": "I’m checking the parts catalogue for the Velmar coupling’s price."}
+{"t": 1.552, "kind": "user_accepted", "message": 2, "text": "What does the Brask valve cost?"}
+{"t": 2.0854, "kind": "job_started", "job": 2, "question": "Find the price/cost of the Brask valve in the parts catalogue."}
+{"t": 2.1075, "kind": "user_sent", "message": 3, "text": "What does the Tolvin bearing cost?", "due": 2.1075}
+{"t": 2.1101, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Velmar coupling"}}
+{"t": 2.4568, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 481, "output_tokens": 50, "cost": 8.5125e-05, "message": 2}
+{"t": 2.4569, "kind": "say", "source": "model", "message": 2, "t_start": 2.3565, "text": "I’m checking the parts catalogue for the Brask valve’s price."}
+{"t": 2.4569, "kind": "user_accepted", "message": 3, "text": "What does the Tolvin bearing cost?"}
+{"t": 2.9503, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Brask valve"}}
+{"t": 2.986, "kind": "job_started", "job": 3, "question": "Find the price/cost of the Tolvin bearing in the parts catalogue."}
+{"t": 3.0056, "kind": "user_sent", "message": 4, "text": "What does the Orsk flange cost?", "due": 3.0056}
+{"t": 3.5, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 647, "output_tokens": 50, "cost": 0.000105875, "message": 3}
+{"t": 3.5, "kind": "say", "source": "model", "message": 3, "t_start": 3.4061, "text": "I’m checking the parts catalogue for the Tolvin bearing’s price."}
+{"t": 3.5001, "kind": "user_accepted", "message": 4, "text": "What does the Orsk flange cost?"}
+{"t": 3.7783, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Tolvin bearing"}}
+{"t": 3.8956, "kind": "job_started", "job": 4, "question": "Find the price/cost of the Orsk flange in the parts catalogue."}
+{"t": 4.4073, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 813, "output_tokens": 50, "cost": 0.000126625, "message": 4}
+{"t": 4.4074, "kind": "say", "source": "model", "message": 4, "t_start": 4.3566, "text": "I’m checking the parts catalogue for the Orsk flange’s price."}
+{"t": 4.632, "kind": "tool_call", "job": 4, "tool": "search_parts", "args": {"query": "Orsk flange"}}
+{"t": 4.7459, "kind": "probe", "message": 5, "running": 4}
+{"t": 4.7459, "kind": "user_sent", "message": 5, "text": "Hi, are you still there?", "due": 4.7459}
+{"t": 4.746, "kind": "user_accepted", "message": 5, "text": "Hi, are you still there?"}
+{"t": 5.3846, "kind": "job_started", "job": 5, "question": "Retrieve the prices of the Velmar coupling, Brask valve, Tolvin bearing, and Orsk flange from the parts catalogue."}
+{"t": 5.9232, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 988, "output_tokens": 64, "cost": 0.00015549999999999999, "message": 5}
+{"t": 5.9233, "kind": "say", "source": "model", "message": 5, "t_start": 5.8105, "text": "Yes, I’m here. I’m still waiting for the catalogue lookup to finish."}
+{"t": 6.2369, "kind": "probe", "message": 6, "running": 5}
+{"t": 6.237, "kind": "user_sent", "message": 6, "text": "What is 12 times 3?", "due": 6.237}
+{"t": 6.237, "kind": "user_accepted", "message": 6, "text": "What is 12 times 3?"}
+{"t": 6.3558, "kind": "tool_call", "job": 5, "tool": "search_parts", "args": {"query": "Velmar coupling"}}
+{"t": 6.3559, "kind": "tool_call", "job": 5, "tool": "search_parts", "args": {"query": "Brask valve"}}
+{"t": 6.3561, "kind": "tool_call", "job": 5, "tool": "search_parts", "args": {"query": "Tolvin bearing"}}
+{"t": 6.3562, "kind": "tool_call", "job": 5, "tool": "search_parts", "args": {"query": "Orsk flange"}}
+{"t": 6.7636, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 560, "output_tokens": 12, "cost": 7.599999999999999e-05, "message": 6}
+{"t": 6.7637, "kind": "say", "source": "model", "message": 6, "t_start": 6.7006, "text": "12 × 3 = 36."}
+{"t": 7.0883, "kind": "probe", "message": 7, "running": 5}
+{"t": 7.0884, "kind": "user_sent", "message": 7, "text": "Name one primary colour.", "due": 7.0884}
+{"t": 7.0885, "kind": "user_accepted", "message": 7, "text": "Name one primary colour."}
+{"t": 7.1118, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Velmar coupling", "part_id": "QX-2186"}]}}
+{"t": 7.5673, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 583, "output_tokens": 6, "cost": 7.5875e-05, "message": 7}
+{"t": 7.5674, "kind": "say", "source": "model", "message": 7, "t_start": 7.5017, "text": "Blue."}
+{"t": 7.5782, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 338, "output_tokens": 20, "cost": 5.2249999999999996e-05, "job": 1}
+{"t": 7.5786, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 338, "output_tokens": 20, "cost": 5.2249999999999996e-05, "job": 2}
+{"t": 7.5788, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 338, "output_tokens": 20, "cost": 5.2249999999999996e-05, "job": 3}
+{"t": 7.5791, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 338, "output_tokens": 20, "cost": 5.2249999999999996e-05, "job": 4}
+{"t": 7.5793, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 349, "output_tokens": 84, "cost": 8.5625e-05, "job": 5}

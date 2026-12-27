@@ -129,8 +129,9 @@ def is_arithmetic(n: str, known: set[str]) -> bool:
     except ValueError:
         return False
     values = [float(k) for k in known if re.fullmatch(r"[\d.]+", k)]
-    if any(abs(target - v / unit) < 0.051 for v in values for unit in (1000, 24)):
-        return True  # grams to kilograms or hours to days, perhaps rounded to one decimal
+    rounding = 0.051 if "." in n else 0.51
+    if any(abs(target - v / unit) < rounding for v in values for unit in (1000, 24)):
+        return True  # grams to kilograms or hours to days, perhaps rounded
     differences = (a - b for a, b in permutations(values, 2))
     totals = (sum(group) for size in range(2, 7) for group in combinations(values, size))
     return any(abs(target - r) < 0.006 for r in chain(differences, totals))

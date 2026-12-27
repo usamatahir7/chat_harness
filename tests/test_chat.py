@@ -179,6 +179,20 @@ def test_guard_allows(sentence):
     assert guard.unsupported(sentence, KNOWN) == []
 
 
+def test_guard_takes_operands_from_the_question():
+    assert guard.unsupported("That is 3600.", "typed: 120 times 30", "What is 120 times 30?") == []
+
+
+async def test_guard_leaves_general_knowledge_alone_but_not_guesses():
+    model, _ = scripted("It ended in 1945.", "Maybe 400.")
+    chat, shown, _ = make_chat(model)
+    chat.submit("When did the second world war end?")
+    chat.submit("Give me your best guess.")
+    await wait_idle(chat)
+    assert shown[0] == "It ended in 1945." and "400" not in shown[1]
+    await chat.close()
+
+
 @pytest.mark.parametrize("sentence", [
     "It costs $1,950.", "Roughly 400 dollars.", "Part QX-9999.", "About 12.99 each.", "It is 5851.05 for three.",
 ])

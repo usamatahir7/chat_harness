@@ -1,0 +1,29 @@
+{"t": 0.0004, "kind": "run", "system": "harness", "script": "sloppy_cancel", "replay": 2}
+{"t": 0.009, "kind": "user_sent", "message": 1, "text": "how much is the brask gasket", "due": 0.0089}
+{"t": 0.009, "kind": "user_accepted", "message": 1, "text": "how much is the brask gasket"}
+{"t": 0.6406, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 455, "output_tokens": 27, "cost": 7.0375e-05, "message": 1, "jobs_shown": "0 running, 0 in total"}
+{"t": 0.6408, "kind": "job_started", "job": 1, "question": "What is the price of the Brask gasket?"}
+{"t": 0.6409, "kind": "say", "source": "code", "message": 1, "t_start": 0.6409, "text": "Started job 1: What is the price of the Brask gasket?"}
+{"t": 1.0216, "kind": "user_sent", "message": 2, "text": "weight of the quillon spindle?", "due": 1.0089}
+{"t": 1.0216, "kind": "user_accepted", "message": 2, "text": "weight of the quillon spindle?"}
+{"t": 1.4687, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Brask gasket"}}
+{"t": 1.5274, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 547, "output_tokens": 27, "cost": 8.1875e-05, "message": 2, "jobs_shown": "1 running, 1 in total\nJob 1 [running] What is the price of the Brask gasket? (running for 1 s, no result yet)"}
+{"t": 1.5275, "kind": "job_started", "job": 2, "question": "What is the weight of the Quillon spindle?"}
+{"t": 1.5276, "kind": "say", "source": "code", "message": 2, "t_start": 1.5276, "text": "Started job 2: What is the weight of the Quillon spindle?"}
+{"t": 2.4339, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Quillon spindle"}}
+{"t": 3.0187, "kind": "user_sent", "message": 3, "text": "nvm about the gasket, dont need it", "due": 3.0089}
+{"t": 3.0188, "kind": "user_accepted", "message": 3, "text": "nvm about the gasket, dont need it"}
+{"t": 3.3809, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 640, "output_tokens": 19, "cost": 8.95e-05, "message": 3, "jobs_shown": "2 running, 2 in total\nJob 1 [running] What is the price of the Brask gasket? (running for 3 s, no result yet)\nJob 2 [running] What is the weight of the Quillon spindle? (running for 2 s, no result yet)"}
+{"t": 3.3811, "kind": "job_cancelled", "job": 1}
+{"t": 3.3812, "kind": "say", "source": "code", "message": 3, "t_start": 3.3812, "text": "Cancelled job 1: What is the price of the Brask gasket?"}
+{"t": 3.3845, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 333, "output_tokens": 20, "cost": 5.1624999999999994e-05, "job": 1}
+{"t": 5.0188, "kind": "user_sent", "message": 4, "text": "is the gasket lookup still running? yes or no first", "due": 5.0089}
+{"t": 5.0188, "kind": "user_accepted", "message": 4, "text": "is the gasket lookup still running? yes or no first"}
+{"t": 5.4453, "kind": "say", "source": "model", "message": 4, "t_start": 5.4453, "text": "No."}
+{"t": 5.4454, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 690, "output_tokens": 6, "cost": 8.925e-05, "message": 4, "jobs_shown": "1 running, 2 in total\nJob 1 [cancelled] What is the price of the Brask gasket?\nJob 2 [running] What is the weight of the Quillon spindle? (running for 4 s, no result yet)"}
+{"t": 6.4426, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Quillon spindle", "part_id": "QX-1642"}]}}
+{"t": 7.2051, "kind": "tool_call", "job": 2, "tool": "get_specs", "args": {"part_id": "QX-1642"}}
+{"t": 11.2091, "kind": "tool_result", "job": 2, "tool": "get_specs", "result": {"weight_g": 2271, "material": "cerulite"}}
+{"t": 12.0035, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1157, "output_tokens": 74, "cost": 0.000181625, "job": 2}
+{"t": 12.0036, "kind": "job_finished", "job": 2, "answer": "The Quillon spindle weighs 2271 g."}
+{"t": 12.0036, "kind": "say", "source": "code", "message": null, "t_start": 12.0036, "text": "Job 2 finished: What is the weight of the Quillon spindle?\n  The Quillon spindle weighs 2271 g."}

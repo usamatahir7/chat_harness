@@ -1,0 +1,29 @@
+{"t": 0.0003, "kind": "run", "system": "baseline", "script": "cancel_everything", "replay": 1}
+{"t": 0.0077, "kind": "user_sent", "message": 1, "text": "What does the Brask valve cost?", "due": 0.0077}
+{"t": 0.0077, "kind": "user_accepted", "message": 1, "text": "What does the Brask valve cost?"}
+{"t": 0.6682, "kind": "job_started", "job": 1, "question": "Find the price/cost of the Brask valve in the parts catalogue."}
+{"t": 1.008, "kind": "user_sent", "message": 2, "text": "Who supplies the Quillon spindle?", "due": 1.0077}
+{"t": 1.1996, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 315, "output_tokens": 50, "cost": 6.437499999999999e-05, "message": 1}
+{"t": 1.1997, "kind": "say", "source": "model", "message": 1, "t_start": 1.1003, "text": "I’m checking the parts catalogue for the Brask valve’s price."}
+{"t": 1.1997, "kind": "user_accepted", "message": 2, "text": "Who supplies the Quillon spindle?"}
+{"t": 1.5619, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Brask valve"}}
+{"t": 1.7749, "kind": "job_started", "job": 2, "question": "Find the supplier of the Quillon spindle in the parts catalogue."}
+{"t": 2.0123, "kind": "user_sent", "message": 3, "text": "What does the Tolvin bearing weigh?", "due": 2.0077}
+{"t": 2.2762, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 477, "output_tokens": 47, "cost": 8.3125e-05, "message": 2}
+{"t": 2.2763, "kind": "say", "source": "model", "message": 2, "t_start": 2.1762, "text": "I’m checking the catalogue for the Quillon spindle’s supplier."}
+{"t": 2.2764, "kind": "user_accepted", "message": 3, "text": "What does the Tolvin bearing weigh?"}
+{"t": 2.5785, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Quillon spindle"}}
+{"t": 2.8736, "kind": "job_started", "job": 3, "question": "Find the weight of the Tolvin bearing in the parts catalogue."}
+{"t": 3.3512, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 637, "output_tokens": 47, "cost": 0.000103125, "message": 3}
+{"t": 3.3513, "kind": "say", "source": "model", "message": 3, "t_start": 3.2747, "text": "I’m checking the catalogue for the Tolvin bearing’s weight."}
+{"t": 3.7298, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Tolvin bearing"}}
+{"t": 4.0111, "kind": "user_sent", "message": 4, "text": "Stop everything please.", "due": 4.0077}
+{"t": 4.0112, "kind": "user_accepted", "message": 4, "text": "Stop everything please."}
+{"t": 4.7503, "kind": "job_cancelled", "job": 1}
+{"t": 4.7504, "kind": "job_cancelled", "job": 2}
+{"t": 4.7505, "kind": "job_cancelled", "job": 3}
+{"t": 4.754, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 338, "output_tokens": 20, "cost": 5.2249999999999996e-05, "job": 1}
+{"t": 4.7556, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 336, "output_tokens": 20, "cost": 5.2e-05, "job": 2}
+{"t": 4.7559, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 336, "output_tokens": 20, "cost": 5.2e-05, "job": 3}
+{"t": 5.2309, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 840, "output_tokens": 78, "cost": 0.00014399999999999998, "message": 4}
+{"t": 5.231, "kind": "say", "source": "model", "message": 4, "t_start": 5.1888, "text": "All three catalogue lookups have been cancelled."}

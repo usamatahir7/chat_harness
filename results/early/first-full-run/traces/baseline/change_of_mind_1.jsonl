@@ -1,0 +1,42 @@
+{"t": 0.0004, "kind": "run", "system": "baseline", "script": "change_of_mind", "replay": 1}
+{"t": 0.0147, "kind": "user_sent", "message": 1, "text": "What does the Velmar coupling cost?", "due": 0.0142}
+{"t": 0.0148, "kind": "user_accepted", "message": 1, "text": "What does the Velmar coupling cost?"}
+{"t": 0.6089, "kind": "job_started", "job": 1, "question": "Find the cost/price of the Velmar coupling in the parts catalogue."}
+{"t": 1.3641, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 315, "output_tokens": 50, "cost": 6.437499999999999e-05, "message": 1}
+{"t": 1.3642, "kind": "say", "source": "model", "message": 1, "t_start": 1.0186, "text": "I’m checking the parts catalogue for the Velmar coupling’s price."}
+{"t": 1.402, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Velmar coupling"}}
+{"t": 2.0189, "kind": "user_sent", "message": 2, "text": "Scrap that, I meant the Velmar clamp.", "due": 2.0142}
+{"t": 2.0193, "kind": "user_accepted", "message": 2, "text": "Scrap that, I meant the Velmar clamp."}
+{"t": 2.6003, "kind": "job_started", "job": 2, "question": "Find the cost/price of the Velmar clamp in the parts catalogue."}
+{"t": 3.0903, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 487, "output_tokens": 49, "cost": 8.5375e-05, "message": 2}
+{"t": 3.0904, "kind": "say", "source": "model", "message": 2, "t_start": 2.9996, "text": "I’m checking the catalogue price for the Velmar clamp instead."}
+{"t": 3.4385, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Velmar clamp"}}
+{"t": 5.4068, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Velmar coupling", "part_id": "QX-2186"}]}}
+{"t": 6.1486, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-2186"}}
+{"t": 7.4397, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Velmar clamp", "part_id": "QX-4517"}]}}
+{"t": 8.1203, "kind": "tool_call", "job": 2, "tool": "get_supplier", "args": {"part_id": "QX-4517"}}
+{"t": 10.1536, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Dunleth Forge", "supplier_id": "SUP-3471"}}
+{"t": 10.9628, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-2186", "supplier_id": "SUP-3471"}}
+{"t": 12.1215, "kind": "tool_result", "job": 2, "tool": "get_supplier", "result": {"supplier": "Dunleth Forge", "supplier_id": "SUP-3471"}}
+{"t": 12.9703, "kind": "tool_call", "job": 2, "tool": "get_quote", "args": {"part_id": "QX-4517", "supplier_id": "SUP-3471"}}
+{"t": 14.964, "kind": "tool_result", "job": 1, "tool": "get_quote", "result": {"price": "1950.35", "lead_time_hours": 9313}}
+{"t": 15.8925, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1682, "output_tokens": 109, "cost": 0.00026475, "job": 1}
+{"t": 15.8925, "kind": "job_finished", "job": 1, "answer": "The price of the Velmar coupling is $1950.35."}
+{"t": 16.9723, "kind": "tool_result", "job": 2, "tool": "get_quote", "result": {"price": "7851.40", "lead_time_hours": 2144}}
+{"t": 17.0501, "kind": "job_started", "job": 3, "question": "Find the cost/price of the Velmar clamp in the parts catalogue (not the coupling)."}
+{"t": 17.5771, "kind": "model_usage", "purpose": "chat", "requests": 3, "input_tokens": 1066, "output_tokens": 74, "cost": 0.00017025, "message": null}
+{"t": 17.5772, "kind": "say", "source": "model", "message": null, "t_start": 17.4613, "text": "I’ve discarded the coupling result and am checking the Velmar clamp price."}
+{"t": 17.7209, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1682, "output_tokens": 106, "cost": 0.00026325, "job": 2}
+{"t": 17.721, "kind": "job_finished", "job": 2, "answer": "The Velmar clamp costs $7851.40."}
+{"t": 17.9052, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Velmar clamp"}}
+{"t": 18.2787, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 447, "output_tokens": 18, "cost": 6.487499999999999e-05, "message": null}
+{"t": 18.2787, "kind": "say", "source": "model", "message": null, "t_start": 18.1615, "text": "The Velmar clamp costs **$7,851.40**."}
+{"t": 21.9128, "kind": "tool_result", "job": 3, "tool": "search_parts", "result": {"matches": [{"name": "Velmar clamp", "part_id": "QX-4517"}]}}
+{"t": 22.6521, "kind": "tool_call", "job": 3, "tool": "get_supplier", "args": {"part_id": "QX-4517"}}
+{"t": 26.6536, "kind": "tool_result", "job": 3, "tool": "get_supplier", "result": {"supplier": "Dunleth Forge", "supplier_id": "SUP-3471"}}
+{"t": 27.4912, "kind": "tool_call", "job": 3, "tool": "get_quote", "args": {"part_id": "QX-4517", "supplier_id": "SUP-3471"}}
+{"t": 31.5, "kind": "tool_result", "job": 3, "tool": "get_quote", "result": {"price": "7851.40", "lead_time_hours": 2144}}
+{"t": 32.3324, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1698, "output_tokens": 106, "cost": 0.00026524999999999997, "job": 3}
+{"t": 32.3325, "kind": "job_finished", "job": 3, "answer": "The Velmar clamp costs $7851.40."}
+{"t": 32.8554, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 489, "output_tokens": 20, "cost": 7.1125e-05, "message": null}
+{"t": 32.8555, "kind": "say", "source": "model", "message": null, "t_start": 32.7536, "text": "Confirmed: the Velmar clamp costs **$7,851.40**."}

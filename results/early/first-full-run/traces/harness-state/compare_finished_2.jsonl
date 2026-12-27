@@ -1,0 +1,33 @@
+{"t": 0.0006, "kind": "run", "system": "harness-state", "script": "compare_finished", "replay": 2}
+{"t": 0.0122, "kind": "user_sent", "message": 1, "text": "What does the Hadrel pump cost?", "due": 0.0122}
+{"t": 0.0123, "kind": "user_accepted", "message": 1, "text": "What does the Hadrel pump cost?"}
+{"t": 0.5163, "kind": "user_sent", "message": 2, "text": "What does the Hadrel piston cost?", "due": 0.5122}
+{"t": 0.5163, "kind": "user_accepted", "message": 2, "text": "What does the Hadrel piston cost?"}
+{"t": 0.5411, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 445, "output_tokens": 25, "cost": 6.812499999999999e-05, "message": 1, "jobs_shown": null}
+{"t": 0.5412, "kind": "job_started", "job": 1, "question": "What does the Hadrel pump cost?"}
+{"t": 0.5413, "kind": "say", "source": "code", "message": 1, "t_start": 0.5413, "text": "Started job 1: What does the Hadrel pump cost?"}
+{"t": 1.0818, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 506, "output_tokens": 25, "cost": 7.575e-05, "message": 2, "jobs_shown": null}
+{"t": 1.0819, "kind": "job_started", "job": 2, "question": "What does the Hadrel piston cost?"}
+{"t": 1.082, "kind": "say", "source": "code", "message": 2, "t_start": 1.082, "text": "Started job 2: What does the Hadrel piston cost?"}
+{"t": 1.4018, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Hadrel pump"}}
+{"t": 1.8382, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Hadrel piston"}}
+{"t": 2.9169, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Hadrel pump", "part_id": "QX-3945"}]}}
+{"t": 3.3431, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Hadrel piston", "part_id": "QX-6627"}]}}
+{"t": 3.6137, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-3945"}}
+{"t": 4.0396, "kind": "tool_call", "job": 2, "tool": "get_supplier", "args": {"part_id": "QX-6627"}}
+{"t": 5.3041, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Dunleth Forge", "supplier_id": "SUP-3471"}}
+{"t": 5.5529, "kind": "tool_result", "job": 2, "tool": "get_supplier", "result": {"supplier": "Kestrane Supply", "supplier_id": "SUP-7468"}}
+{"t": 6.0395, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-3945", "supplier_id": "SUP-3471"}}
+{"t": 6.2874, "kind": "tool_call", "job": 2, "tool": "get_quote", "args": {"part_id": "QX-6627", "supplier_id": "SUP-7468"}}
+{"t": 7.5507, "kind": "tool_result", "job": 1, "tool": "get_quote", "result": {"price": "9604.36", "lead_time_hours": 9111}}
+{"t": 7.798, "kind": "tool_result", "job": 2, "tool": "get_quote", "result": {"price": "2934.72", "lead_time_hours": 9387}}
+{"t": 8.3459, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1654, "output_tokens": 106, "cost": 0.00025975, "job": 1}
+{"t": 8.3459, "kind": "job_finished", "job": 1, "answer": "The Hadrel pump costs $9604.36."}
+{"t": 8.346, "kind": "say", "source": "code", "message": null, "t_start": 8.346, "text": "Job 1 finished: What does the Hadrel pump cost?\n  The Hadrel pump costs $9604.36."}
+{"t": 9.0011, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1652, "output_tokens": 106, "cost": 0.00025949999999999997, "job": 2}
+{"t": 9.0012, "kind": "job_finished", "job": 2, "answer": "The Hadrel piston costs $2934.72."}
+{"t": 9.0012, "kind": "say", "source": "code", "message": null, "t_start": 9.0012, "text": "Job 2 finished: What does the Hadrel piston cost?\n  The Hadrel piston costs $2934.72."}
+{"t": 10.0304, "kind": "user_sent", "message": 3, "text": "Which of the two is cheaper?", "due": 10.0228}
+{"t": 10.0305, "kind": "user_accepted", "message": 3, "text": "Which of the two is cheaper?"}
+{"t": 10.5916, "kind": "say", "source": "model", "message": 3, "t_start": 10.5916, "text": "The Hadrel piston is cheaper: $2,934.72 compared with the Hadrel pump at $9,604.36."}
+{"t": 10.5917, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 642, "output_tokens": 31, "cost": 9.575e-05, "message": 3, "jobs_shown": null}

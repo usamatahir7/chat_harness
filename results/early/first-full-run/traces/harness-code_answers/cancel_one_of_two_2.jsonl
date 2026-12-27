@@ -1,0 +1,35 @@
+{"t": 0.0004, "kind": "run", "system": "harness-code_answers", "script": "cancel_one_of_two", "replay": 2}
+{"t": 0.0091, "kind": "user_sent", "message": 1, "text": "What does the Velmar clamp cost?", "due": 0.009}
+{"t": 0.0091, "kind": "user_accepted", "message": 1, "text": "What does the Velmar clamp cost?"}
+{"t": 0.4266, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 456, "output_tokens": 27, "cost": 7.049999999999999e-05, "message": 1, "jobs_shown": "0 running, 0 in total"}
+{"t": 0.4268, "kind": "job_started", "job": 1, "question": "What is the cost of the Velmar clamp?"}
+{"t": 0.4269, "kind": "say", "source": "code", "message": 1, "t_start": 0.4269, "text": "Started job 1: What is the cost of the Velmar clamp?"}
+{"t": 1.0151, "kind": "user_sent", "message": 2, "text": "How many Hadrel pumps are in stock?", "due": 1.009}
+{"t": 1.0151, "kind": "user_accepted", "message": 2, "text": "How many Hadrel pumps are in stock?"}
+{"t": 1.3366, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Velmar clamp"}}
+{"t": 1.4308, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 550, "output_tokens": 26, "cost": 8.175e-05, "message": 2, "jobs_shown": "1 running, 1 in total\nJob 1 [running] What is the cost of the Velmar clamp? (running for 1 s, no result yet)"}
+{"t": 1.4309, "kind": "job_started", "job": 2, "question": "How many Hadrel pumps are in stock?"}
+{"t": 1.431, "kind": "say", "source": "code", "message": 2, "t_start": 1.431, "text": "Started job 2: How many Hadrel pumps are in stock?"}
+{"t": 2.1694, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Hadrel pump"}}
+{"t": 3.0198, "kind": "user_sent", "message": 3, "text": "Cancel the Velmar clamp one.", "due": 3.009}
+{"t": 3.0198, "kind": "user_accepted", "message": 3, "text": "Cancel the Velmar clamp one."}
+{"t": 3.5078, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 638, "output_tokens": 19, "cost": 8.925e-05, "message": 3, "jobs_shown": "2 running, 2 in total\nJob 1 [running] What is the cost of the Velmar clamp? (running for 3 s, no result yet)\nJob 2 [running] How many Hadrel pumps are in stock? (running for 2 s, no result yet)"}
+{"t": 3.508, "kind": "job_cancelled", "job": 1}
+{"t": 3.508, "kind": "say", "source": "code", "message": 3, "t_start": 3.508, "text": "Cancelled job 1: What is the cost of the Velmar clamp?"}
+{"t": 3.5091, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 333, "output_tokens": 20, "cost": 5.1624999999999994e-05, "job": 1}
+{"t": 6.1709, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Hadrel pump", "part_id": "QX-3945"}]}}
+{"t": 6.9142, "kind": "tool_call", "job": 2, "tool": "get_stock", "args": {"part_id": "QX-3945"}}
+{"t": 10.9184, "kind": "tool_result", "job": 2, "tool": "get_stock", "result": {"stock": 2341, "warehouse": "WH-5919"}}
+{"t": 11.7513, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1154, "output_tokens": 76, "cost": 0.00018224999999999998, "job": 2}
+{"t": 11.7513, "kind": "job_finished", "job": 2, "answer": "The Hadrel pump has 2341 units in stock."}
+{"t": 12.3834, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 714, "output_tokens": 26, "cost": 0.00010225, "message": null, "jobs_shown": "0 running, 2 in total\nJob 1 [cancelled] What is the cost of the Velmar clamp?\nJob 2 [finished] How many Hadrel pumps are in stock? -> The Hadrel pump has 2341 units in stock."}
+{"t": 12.3835, "kind": "job_started", "job": 3, "question": "How many Hadrel pumps are in stock?"}
+{"t": 12.3836, "kind": "say", "source": "code", "message": null, "t_start": 12.3836, "text": "Started job 3: How many Hadrel pumps are in stock?"}
+{"t": 13.0839, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Hadrel pump"}}
+{"t": 17.0961, "kind": "tool_result", "job": 3, "tool": "search_parts", "result": {"matches": [{"name": "Hadrel pump", "part_id": "QX-3945"}]}}
+{"t": 17.8864, "kind": "tool_call", "job": 3, "tool": "get_stock", "args": {"part_id": "QX-3945"}}
+{"t": 21.8905, "kind": "tool_result", "job": 3, "tool": "get_stock", "result": {"stock": 2341, "warehouse": "WH-5919"}}
+{"t": 22.9059, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1154, "output_tokens": 75, "cost": 0.00018174999999999997, "job": 3}
+{"t": 22.9059, "kind": "job_finished", "job": 3, "answer": "There are 2341 Hadrel pumps in stock."}
+{"t": 23.3386, "kind": "say", "source": "model", "message": null, "t_start": 23.3386, "text": "The Hadrel pump has 2341 units in stock."}
+{"t": 23.3387, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 830, "output_tokens": 16, "cost": 0.00011175, "message": null, "jobs_shown": "0 running, 3 in total\nJob 1 [cancelled] What is the cost of the Velmar clamp?\nJob 2 [finished] How many Hadrel pumps are in stock? -> The Hadrel pump has 2341 units in stock.\nJob 3 [finished] How many Hadrel pumps are in stock? -> There are 2341 Hadrel pumps in stock."}

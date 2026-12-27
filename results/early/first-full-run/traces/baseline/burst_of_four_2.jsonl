@@ -1,0 +1,55 @@
+{"t": 0.0003, "kind": "run", "system": "baseline", "script": "burst_of_four", "replay": 2}
+{"t": 0.0094, "kind": "user_sent", "message": 1, "text": "What does the Velmar coupling cost?", "due": 0.0092}
+{"t": 0.0107, "kind": "user_accepted", "message": 1, "text": "What does the Velmar coupling cost?"}
+{"t": 0.7122, "kind": "user_sent", "message": 2, "text": "How many Brask valves are in stock?", "due": 0.7092}
+{"t": 0.8764, "kind": "job_started", "job": 1, "question": "Find the cost/price of the Velmar coupling in the parts catalogue."}
+{"t": 1.3872, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 315, "output_tokens": 50, "cost": 6.437499999999999e-05, "message": 1}
+{"t": 1.3873, "kind": "say", "source": "model", "message": 1, "t_start": 1.283, "text": "I’m checking the parts catalogue for the Velmar coupling’s price."}
+{"t": 1.3874, "kind": "user_accepted", "message": 2, "text": "How many Brask valves are in stock?"}
+{"t": 1.4164, "kind": "user_sent", "message": 3, "text": "What is the Tolvin bearing made of?", "due": 1.4092}
+{"t": 1.6175, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Velmar coupling"}}
+{"t": 1.9221, "kind": "job_started", "job": 2, "question": "Find the current stock quantity for Brask valves in the parts catalogue."}
+{"t": 2.0215, "kind": "user_sent", "message": 4, "text": "Who supplies the Orsk flange?", "due": 2.0092}
+{"t": 2.4747, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 482, "output_tokens": 49, "cost": 8.475e-05, "message": 2}
+{"t": 2.4748, "kind": "say", "source": "model", "message": 2, "t_start": 2.3306, "text": "I’m checking the catalogue for the Brask valves’ current stock."}
+{"t": 2.4748, "kind": "user_accepted", "message": 3, "text": "What is the Tolvin bearing made of?"}
+{"t": 2.7208, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Brask valves"}}
+{"t": 2.9989, "kind": "job_started", "job": 3, "question": "Find what material the Tolvin bearing is made of in the parts catalogue."}
+{"t": 3.1244, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Velmar coupling", "part_id": "QX-2186"}]}}
+{"t": 3.4765, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 649, "output_tokens": 49, "cost": 0.00010562499999999999, "message": 3}
+{"t": 3.4766, "kind": "say", "source": "model", "message": 3, "t_start": 3.3891, "text": "I’m checking the catalogue for the Tolvin bearing’s material."}
+{"t": 3.4767, "kind": "user_accepted", "message": 4, "text": "Who supplies the Orsk flange?"}
+{"t": 3.7635, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Tolvin bearing"}}
+{"t": 4.0235, "kind": "job_started", "job": 4, "question": "Find the supplier of the Orsk flange in the parts catalogue."}
+{"t": 4.2137, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-2186"}}
+{"t": 4.2228, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Brask valve", "part_id": "QX-4943"}, {"name": "Brask gasket", "part_id": "QX-2013"}]}}
+{"t": 4.5085, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 809, "output_tokens": 47, "cost": 0.00012462499999999998, "message": 4}
+{"t": 4.5086, "kind": "say", "source": "model", "message": 4, "t_start": 4.4312, "text": "I’m checking the catalogue for the Orsk flange’s supplier."}
+{"t": 4.8989, "kind": "tool_call", "job": 4, "tool": "search_parts", "args": {"query": "Orsk flange"}}
+{"t": 5.0079, "kind": "tool_call", "job": 2, "tool": "get_stock", "args": {"part_id": "QX-4943"}}
+{"t": 5.265, "kind": "tool_result", "job": 3, "tool": "search_parts", "result": {"matches": [{"name": "Tolvin bearing", "part_id": "QX-5744"}]}}
+{"t": 5.7293, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Dunleth Forge", "supplier_id": "SUP-3471"}}
+{"t": 6.1895, "kind": "tool_call", "job": 3, "tool": "get_specs", "args": {"part_id": "QX-5744"}}
+{"t": 6.3629, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-2186", "supplier_id": "SUP-3471"}}
+{"t": 6.402, "kind": "tool_result", "job": 4, "tool": "search_parts", "result": {"matches": [{"name": "Orsk flange", "part_id": "QX-2028"}]}}
+{"t": 6.5103, "kind": "tool_result", "job": 2, "tool": "get_stock", "result": {"stock": 7955, "warehouse": "WH-1968"}}
+{"t": 7.2297, "kind": "tool_call", "job": 4, "tool": "get_supplier", "args": {"part_id": "QX-2028"}}
+{"t": 7.3873, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1207, "output_tokens": 85, "cost": 0.000193375, "job": 2}
+{"t": 7.3873, "kind": "job_finished", "job": 2, "answer": "The current stock quantity for the Brask valve is 7955 units (warehouse WH-1968)."}
+{"t": 7.6896, "kind": "tool_result", "job": 3, "tool": "get_specs", "result": {"weight_g": 7867, "material": "cobrite"}}
+{"t": 7.8684, "kind": "tool_result", "job": 1, "tool": "get_quote", "result": {"price": "1950.35", "lead_time_hours": 9313}}
+{"t": 7.9575, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 480, "output_tokens": 23, "cost": 7.149999999999999e-05, "message": null}
+{"t": 7.9576, "kind": "say", "source": "model", "message": null, "t_start": 7.8367, "text": "There are **7,955 Brask valves** in stock at warehouse WH-1968."}
+{"t": 8.5347, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1172, "output_tokens": 74, "cost": 0.0001835, "job": 3}
+{"t": 8.5347, "kind": "job_finished", "job": 3, "answer": "The Tolvin bearing is made of cobrite."}
+{"t": 8.6422, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1682, "output_tokens": 106, "cost": 0.00026325, "job": 1}
+{"t": 8.6422, "kind": "job_finished", "job": 1, "answer": "The Velmar coupling costs $1950.35."}
+{"t": 8.7428, "kind": "tool_result", "job": 4, "tool": "get_supplier", "result": {"supplier": "Ivelot Metals", "supplier_id": "SUP-1791"}}
+{"t": 9.0821, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 526, "output_tokens": 17, "cost": 7.425e-05, "message": null}
+{"t": 9.0822, "kind": "say", "source": "model", "message": null, "t_start": 8.9903, "text": "The Tolvin bearing is made of **cobrite**."}
+{"t": 9.4793, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1169, "output_tokens": 77, "cost": 0.000184625, "job": 4}
+{"t": 9.4793, "kind": "job_finished", "job": 4, "answer": "The supplier of the Orsk flange is Ivelot Metals."}
+{"t": 9.5739, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 567, "output_tokens": 18, "cost": 7.9875e-05, "message": null}
+{"t": 9.574, "kind": "say", "source": "model", "message": null, "t_start": 9.4829, "text": "The Velmar coupling costs **$1,950.35**."}
+{"t": 10.0864, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 611, "output_tokens": 18, "cost": 8.5375e-05, "message": null}
+{"t": 10.0865, "kind": "say", "source": "model", "message": null, "t_start": 9.9555, "text": "The Orsk flange is supplied by **Ivelot Metals**."}

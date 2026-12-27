@@ -1,0 +1,51 @@
+{"t": 0.0005, "kind": "run", "system": "harness-code_answers", "script": "counts_running_jobs", "replay": 2}
+{"t": 0.021, "kind": "user_sent", "message": 1, "text": "What does the Brask gasket cost?", "due": 0.0207}
+{"t": 0.021, "kind": "user_accepted", "message": 1, "text": "What does the Brask gasket cost?"}
+{"t": 0.4532, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 456, "output_tokens": 25, "cost": 6.95e-05, "message": 1, "jobs_shown": "0 running, 0 in total"}
+{"t": 0.4533, "kind": "job_started", "job": 1, "question": "What does the Brask gasket cost?"}
+{"t": 0.4533, "kind": "say", "source": "code", "message": 1, "t_start": 0.4533, "text": "Started job 1: What does the Brask gasket cost?"}
+{"t": 1.0236, "kind": "user_sent", "message": 2, "text": "How many Tolvin brackets are in stock?", "due": 1.0207}
+{"t": 1.0237, "kind": "user_accepted", "message": 2, "text": "How many Tolvin brackets are in stock?"}
+{"t": 1.2775, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Brask gasket"}}
+{"t": 1.5597, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 544, "output_tokens": 26, "cost": 8.1e-05, "message": 2, "jobs_shown": "1 running, 1 in total\nJob 1 [running] What does the Brask gasket cost? (running for 1 s, no result yet)"}
+{"t": 1.5599, "kind": "job_started", "job": 2, "question": "How many Tolvin brackets are in stock?"}
+{"t": 1.56, "kind": "say", "source": "code", "message": 2, "t_start": 1.56, "text": "Started job 2: How many Tolvin brackets are in stock?"}
+{"t": 2.0239, "kind": "user_sent", "message": 3, "text": "What does the Hadrel piston weigh?", "due": 2.0207}
+{"t": 2.0239, "kind": "user_accepted", "message": 3, "text": "What does the Hadrel piston weigh?"}
+{"t": 2.4749, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Tolvin bracket"}}
+{"t": 2.5539, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 633, "output_tokens": 25, "cost": 9.162499999999999e-05, "message": 3, "jobs_shown": "2 running, 2 in total\nJob 1 [running] What does the Brask gasket cost? (running for 2 s, no result yet)\nJob 2 [running] How many Tolvin brackets are in stock? (running for 1 s, no result yet)"}
+{"t": 2.5541, "kind": "job_started", "job": 3, "question": "What does the Hadrel piston weigh?"}
+{"t": 2.5542, "kind": "say", "source": "code", "message": 3, "t_start": 2.5541, "text": "Started job 3: What does the Hadrel piston weigh?"}
+{"t": 3.3402, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Hadrel piston"}}
+{"t": 4.0295, "kind": "user_sent", "message": 4, "text": "How many jobs are still running right now? Reply with just the number.", "due": 4.0207}
+{"t": 4.0296, "kind": "user_accepted", "message": 4, "text": "How many jobs are still running right now? Reply with just the number."}
+{"t": 4.5401, "kind": "say", "source": "model", "message": 4, "t_start": 4.5401, "text": "3"}
+{"t": 4.5402, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 726, "output_tokens": 5, "cost": 9.324999999999999e-05, "message": 4, "jobs_shown": "3 running, 3 in total\nJob 1 [running] What does the Brask gasket cost? (running for 4 s, no result yet)\nJob 2 [running] How many Tolvin brackets are in stock? (running for 3 s, no result yet)\nJob 3 [running] What does the Hadrel piston weigh? (running for 2 s, no result yet)"}
+{"t": 5.2782, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Brask gasket", "part_id": "QX-2013"}]}}
+{"t": 5.948, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-2013"}}
+{"t": 6.4885, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Tolvin bracket", "part_id": "QX-3961"}]}}
+{"t": 7.2037, "kind": "tool_call", "job": 2, "tool": "get_stock", "args": {"part_id": "QX-3961"}}
+{"t": 7.3536, "kind": "tool_result", "job": 3, "tool": "search_parts", "result": {"matches": [{"name": "Hadrel piston", "part_id": "QX-6627"}]}}
+{"t": 8.3447, "kind": "tool_call", "job": 3, "tool": "get_specs", "args": {"part_id": "QX-6627"}}
+{"t": 9.9522, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Kestrane Supply", "supplier_id": "SUP-7468"}}
+{"t": 10.6651, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-2013", "supplier_id": "SUP-7468"}}
+{"t": 11.2084, "kind": "tool_result", "job": 2, "tool": "get_stock", "result": {"stock": 4078, "warehouse": "WH-7101"}}
+{"t": 11.9092, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1154, "output_tokens": 75, "cost": 0.00018174999999999997, "job": 2}
+{"t": 11.9093, "kind": "job_finished", "job": 2, "answer": "There are 4078 Tolvin brackets in stock."}
+{"t": 12.2515, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 772, "output_tokens": 4, "cost": 9.85e-05, "message": null, "jobs_shown": "2 running, 3 in total\nJob 1 [running] What does the Brask gasket cost? (running for 12 s, no result yet)\nJob 2 [finished] How many Tolvin brackets are in stock? -> There are 4078 Tolvin brackets in stock.\nJob 3 [running] What does the Hadrel piston weigh? (running for 10 s, no result yet)"}
+{"t": 12.2516, "kind": "say", "source": "code", "message": null, "t_start": 12.2516, "text": "Sorry, I did not follow that. Could you rephrase it?"}
+{"t": 12.3545, "kind": "tool_result", "job": 3, "tool": "get_specs", "result": {"weight_g": 8353, "material": "brontal"}}
+{"t": 13.1365, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1150, "output_tokens": 74, "cost": 0.00018075, "job": 3}
+{"t": 13.1365, "kind": "job_finished", "job": 3, "answer": "The Hadrel piston weighs 8353 grams."}
+{"t": 13.6129, "kind": "say", "source": "model", "message": null, "t_start": 13.6129, "text": "There are 4078 Tolvin brackets in stock."}
+{"t": 13.6647, "kind": "say", "source": "model", "message": null, "t_start": 13.6647, "text": "The Hadrel piston weighs 8353 grams."}
+{"t": 13.6648, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 808, "output_tokens": 25, "cost": 0.0001135, "message": null, "jobs_shown": "1 running, 3 in total\nJob 1 [running] What does the Brask gasket cost? (running for 13 s, no result yet)\nJob 2 [finished] How many Tolvin brackets are in stock? -> There are 4078 Tolvin brackets in stock.\nJob 3 [finished] What does the Hadrel piston weigh? -> The Hadrel piston weighs 8353 grams."}
+{"t": 14.6656, "kind": "tool_result", "job": 1, "tool": "get_quote", "result": {"price": "1763.14", "lead_time_hours": 3181}}
+{"t": 15.4249, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1652, "output_tokens": 106, "cost": 0.00025949999999999997, "job": 1}
+{"t": 15.4249, "kind": "job_finished", "job": 1, "answer": "The Brask gasket costs $1763.14."}
+{"t": 15.8816, "kind": "say", "source": "model", "message": null, "t_start": 15.8815, "text": "The Brask gasket costs $1763.14."}
+{"t": 15.8817, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 873, "output_tokens": 15, "cost": 0.000116625, "message": null, "jobs_shown": "0 running, 3 in total\nJob 1 [finished] What does the Brask gasket cost? -> The Brask gasket costs $1763.14.\nJob 2 [finished] How many Tolvin brackets are in stock? -> There are 4078 Tolvin brackets in stock.\nJob 3 [finished] What does the Hadrel piston weigh? -> The Hadrel piston weighs 8353 grams."}
+{"t": 16.4479, "kind": "user_sent", "message": 5, "text": "How many jobs are still running right now? Reply with just the number.", "due": 16.4405}
+{"t": 16.4479, "kind": "user_accepted", "message": 5, "text": "How many jobs are still running right now? Reply with just the number."}
+{"t": 16.9021, "kind": "say", "source": "model", "message": 5, "t_start": 16.9021, "text": "0"}
+{"t": 16.9021, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 909, "output_tokens": 5, "cost": 0.00011612499999999999, "message": 5, "jobs_shown": "0 running, 3 in total\nJob 1 [finished] What does the Brask gasket cost? -> The Brask gasket costs $1763.14.\nJob 2 [finished] How many Tolvin brackets are in stock? -> There are 4078 Tolvin brackets in stock.\nJob 3 [finished] What does the Hadrel piston weigh? -> The Hadrel piston weighs 8353 grams."}

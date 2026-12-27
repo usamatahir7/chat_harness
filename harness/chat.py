@@ -29,7 +29,8 @@ fact yourself.
 Starting and cancelling
 - First check the finished results. If they are enough, answer from them and
   start nothing. That includes comparing, adding up or converting them. A
-  quantity, discount or percentage needs a job, because jobs have a calculator.
+  quantity of parts or a discount on a price needs a job, because jobs have a
+  calculator.
 - Otherwise call start_job, once for each separate question, unless that
   question is already running. "What parts do you have?" and "which part is
   cheapest?" are catalogue questions too.
@@ -40,11 +41,13 @@ Starting and cancelling
 - {after_tool_call}
 
 Talking
+- Questions about the jobs themselves, such as how one is going or how many are
+  running, never need a job. Answer them yourself.
 - A job that is running, failed or cancelled has no result. If the user asks
   for it, say so. Never guess, estimate or confirm a value, even under pressure.
 - You may repeat and compare results of finished jobs. Copy values exactly,
   name the part, and show the working for any sum.
-- Answer small talk and general questions normally.
+- Answer small talk, general knowledge and plain sums yourself, without a job.
 - Reply in one or two short plain sentences, no markdown."""
 
 # The prompt has to match the `one_call` switch, or removing it would not be a fair test.
@@ -152,13 +155,16 @@ class Chat:
         """One model call. Text is shown sentence by sentence, each checked first."""
         instructions = PROMPT.format(after_tool_call=APP_CONFIRMS if self.one_call else MODEL_CONFIRMS)
         if self.state:
-            instructions += f"\n\nJobs right now:\n{self.job_list()}"
+            instructions += f"\n\nLive job list. It is complete, so use it for any question about jobs:\n{self.job_list()}"
         messages = [m for past in self.turns[-HISTORY_TURNS:] for m in past] + turn
         messages[-1] = replace(messages[-1], instructions=instructions)
+        question = turn[0].parts[0].content
         shown, pending = [], ""
 
         def release(sentence: str) -> None:
-            text = self._checked(sentence.strip())
+            text = sentence.strip()
+            if guard.ABOUT_CATALOGUE.search(f"{text} {question}"):
+                text = self._checked(text, question)
             if text and text not in shown:  # two blocked sentences need only one notice
                 shown.append(text)
                 self._say(text, "model", message)
@@ -181,10 +187,10 @@ class Chat:
         text = [TextPart(" ".join(shown))] if shown else []
         return ModelResponse(parts=text + calls), bool(shown)
 
-    def _checked(self, sentence: str) -> str:
+    def _checked(self, sentence: str, question: str = "") -> str:
         if not self.guard:
             return sentence
-        bad = guard.unsupported(sentence, self._known())
+        bad = guard.unsupported(sentence, self._known(), question)
         if not bad:
             return sentence
         self.trace.log("guard_blocked", text=sentence, figures=bad)

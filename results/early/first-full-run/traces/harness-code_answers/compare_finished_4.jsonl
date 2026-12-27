@@ -1,0 +1,52 @@
+{"t": 0.0003, "kind": "run", "system": "harness-code_answers", "script": "compare_finished", "replay": 4}
+{"t": 0.0065, "kind": "user_sent", "message": 1, "text": "What does the Hadrel pump cost?", "due": 0.0064}
+{"t": 0.0065, "kind": "user_accepted", "message": 1, "text": "What does the Hadrel pump cost?"}
+{"t": 0.4804, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 456, "output_tokens": 25, "cost": 6.95e-05, "message": 1, "jobs_shown": "0 running, 0 in total"}
+{"t": 0.4805, "kind": "job_started", "job": 1, "question": "What does the Hadrel pump cost?"}
+{"t": 0.4805, "kind": "say", "source": "code", "message": 1, "t_start": 0.4805, "text": "Started job 1: What does the Hadrel pump cost?"}
+{"t": 0.5114, "kind": "user_sent", "message": 2, "text": "What does the Hadrel piston cost?", "due": 0.5064}
+{"t": 0.5114, "kind": "user_accepted", "message": 2, "text": "What does the Hadrel piston cost?"}
+{"t": 1.1386, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 543, "output_tokens": 25, "cost": 8.037499999999999e-05, "message": 2, "jobs_shown": "1 running, 1 in total\nJob 1 [running] What does the Hadrel pump cost? (running for 1 s, no result yet)"}
+{"t": 1.1388, "kind": "job_started", "job": 2, "question": "What does the Hadrel piston cost?"}
+{"t": 1.1389, "kind": "say", "source": "code", "message": 2, "t_start": 1.1389, "text": "Started job 2: What does the Hadrel piston cost?"}
+{"t": 1.3765, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Hadrel pump"}}
+{"t": 1.98, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Hadrel piston"}}
+{"t": 2.8779, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Hadrel pump", "part_id": "QX-3945"}]}}
+{"t": 3.4803, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Hadrel piston", "part_id": "QX-6627"}]}}
+{"t": 3.6385, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-3945"}}
+{"t": 4.304, "kind": "tool_call", "job": 2, "tool": "get_supplier", "args": {"part_id": "QX-6627"}}
+{"t": 5.1455, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Dunleth Forge", "supplier_id": "SUP-3471"}}
+{"t": 5.8063, "kind": "tool_result", "job": 2, "tool": "get_supplier", "result": {"supplier": "Kestrane Supply", "supplier_id": "SUP-7468"}}
+{"t": 5.8847, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-3945", "supplier_id": "SUP-3471"}}
+{"t": 6.6276, "kind": "tool_call", "job": 2, "tool": "get_quote", "args": {"part_id": "QX-6627", "supplier_id": "SUP-7468"}}
+{"t": 7.3854, "kind": "tool_result", "job": 1, "tool": "get_quote", "result": {"price": "9604.36", "lead_time_hours": 9111}}
+{"t": 8.1283, "kind": "tool_result", "job": 2, "tool": "get_quote", "result": {"price": "2934.72", "lead_time_hours": 9387}}
+{"t": 8.1708, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1654, "output_tokens": 106, "cost": 0.00025975, "job": 1}
+{"t": 8.1708, "kind": "job_finished", "job": 1, "answer": "The Hadrel pump costs $9604.36."}
+{"t": 8.7333, "kind": "say", "source": "model", "message": null, "t_start": 8.7333, "text": "The Hadrel pump costs $9604.36."}
+{"t": 8.7334, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 655, "output_tokens": 15, "cost": 8.937499999999999e-05, "message": null, "jobs_shown": "1 running, 2 in total\nJob 1 [finished] What does the Hadrel pump cost? -> The Hadrel pump costs $9604.36.\nJob 2 [running] What does the Hadrel piston cost? (running for 8 s, no result yet)"}
+{"t": 8.9925, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1652, "output_tokens": 106, "cost": 0.00025949999999999997, "job": 2}
+{"t": 8.9925, "kind": "job_finished", "job": 2, "answer": "The Hadrel piston costs $2934.72."}
+{"t": 9.361, "kind": "say", "source": "model", "message": null, "t_start": 9.361, "text": "The Hadrel piston costs $2934.72."}
+{"t": 9.3612, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 710, "output_tokens": 15, "cost": 9.625000000000001e-05, "message": null, "jobs_shown": "0 running, 2 in total\nJob 1 [finished] What does the Hadrel pump cost? -> The Hadrel pump costs $9604.36.\nJob 2 [finished] What does the Hadrel piston cost? -> The Hadrel piston costs $2934.72."}
+{"t": 10.0105, "kind": "user_sent", "message": 3, "text": "Which of the two is cheaper?", "due": 10.0093}
+{"t": 10.0106, "kind": "user_accepted", "message": 3, "text": "Which of the two is cheaper?"}
+{"t": 10.5268, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 738, "output_tokens": 31, "cost": 0.00010774999999999999, "message": 3, "jobs_shown": "0 running, 2 in total\nJob 1 [finished] What does the Hadrel pump cost? -> The Hadrel pump costs $9604.36.\nJob 2 [finished] What does the Hadrel piston cost? -> The Hadrel piston costs $2934.72."}
+{"t": 10.5271, "kind": "job_started", "job": 3, "question": "Which is cheaper, the Hadrel pump or the Hadrel piston?"}
+{"t": 10.5272, "kind": "say", "source": "code", "message": 3, "t_start": 10.5272, "text": "Started job 3: Which is cheaper, the Hadrel pump or the Hadrel piston?"}
+{"t": 11.3182, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Hadrel pump"}}
+{"t": 12.8222, "kind": "tool_result", "job": 3, "tool": "search_parts", "result": {"matches": [{"name": "Hadrel pump", "part_id": "QX-3945"}]}}
+{"t": 13.6858, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Hadrel piston"}}
+{"t": 15.1904, "kind": "tool_result", "job": 3, "tool": "search_parts", "result": {"matches": [{"name": "Hadrel piston", "part_id": "QX-6627"}]}}
+{"t": 16.3031, "kind": "tool_call", "job": 3, "tool": "get_supplier", "args": {"part_id": "QX-3945"}}
+{"t": 16.3032, "kind": "tool_call", "job": 3, "tool": "get_supplier", "args": {"part_id": "QX-6627"}}
+{"t": 17.8104, "kind": "tool_result", "job": 3, "tool": "get_supplier", "result": {"supplier": "Dunleth Forge", "supplier_id": "SUP-3471"}}
+{"t": 17.8106, "kind": "tool_result", "job": 3, "tool": "get_supplier", "result": {"supplier": "Kestrane Supply", "supplier_id": "SUP-7468"}}
+{"t": 18.7605, "kind": "tool_call", "job": 3, "tool": "get_quote", "args": {"part_id": "QX-3945", "supplier_id": "SUP-3471"}}
+{"t": 18.7608, "kind": "tool_call", "job": 3, "tool": "get_quote", "args": {"part_id": "QX-6627", "supplier_id": "SUP-7468"}}
+{"t": 20.2652, "kind": "tool_result", "job": 3, "tool": "get_quote", "result": {"price": "9604.36", "lead_time_hours": 9111}}
+{"t": 20.2654, "kind": "tool_result", "job": 3, "tool": "get_quote", "result": {"price": "2934.72", "lead_time_hours": 9387}}
+{"t": 21.1492, "kind": "model_usage", "purpose": "job", "requests": 5, "input_tokens": 2427, "output_tokens": 217, "cost": 0.00041187499999999997, "job": 3}
+{"t": 21.1492, "kind": "job_finished", "job": 3, "answer": "The Hadrel piston is cheaper at $2934.72; the Hadrel pump costs $9604.36."}
+{"t": 21.9984, "kind": "say", "source": "model", "message": null, "t_start": 21.9984, "text": "The Hadrel piston is cheaper at $2934.72; the Hadrel pump costs $9604.36."}
+{"t": 21.9985, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 900, "output_tokens": 28, "cost": 0.00012649999999999998, "message": null, "jobs_shown": "0 running, 3 in total\nJob 1 [finished] What does the Hadrel pump cost? -> The Hadrel pump costs $9604.36.\nJob 2 [finished] What does the Hadrel piston cost? -> The Hadrel piston costs $2934.72.\nJob 3 [finished] Which is cheaper, the Hadrel pump or the Hadrel piston? -> The Hadrel piston is cheaper at $2934.72; the Hadrel pump costs $9604.36."}

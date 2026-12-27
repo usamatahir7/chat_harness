@@ -1,0 +1,25 @@
+{"t": 0.0004, "kind": "run", "system": "harness", "script": "cancel_one_of_two", "replay": 1}
+{"t": 0.0106, "kind": "user_sent", "message": 1, "text": "What does the Velmar clamp cost?", "due": 0.0106}
+{"t": 0.0107, "kind": "user_accepted", "message": 1, "text": "What does the Velmar clamp cost?"}
+{"t": 0.4233, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 456, "output_tokens": 25, "cost": 6.95e-05, "message": 1, "jobs_shown": "0 running, 0 in total"}
+{"t": 0.4235, "kind": "job_started", "job": 1, "question": "What does the Velmar clamp cost?"}
+{"t": 0.4235, "kind": "say", "source": "code", "message": 1, "t_start": 0.4235, "text": "Started job 1: What does the Velmar clamp cost?"}
+{"t": 1.0111, "kind": "user_sent", "message": 2, "text": "How many Hadrel pumps are in stock?", "due": 1.0106}
+{"t": 1.0111, "kind": "user_accepted", "message": 2, "text": "How many Hadrel pumps are in stock?"}
+{"t": 1.2857, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Velmar clamp"}}
+{"t": 1.5119, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 544, "output_tokens": 26, "cost": 8.1e-05, "message": 2, "jobs_shown": "1 running, 1 in total\nJob 1 [running] What does the Velmar clamp cost? (running for 1 s, no result yet)"}
+{"t": 1.5121, "kind": "job_started", "job": 2, "question": "How many Hadrel pumps are in stock?"}
+{"t": 1.5122, "kind": "say", "source": "code", "message": 2, "t_start": 1.5122, "text": "Started job 2: How many Hadrel pumps are in stock?"}
+{"t": 2.2001, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Hadrel pump"}}
+{"t": 3.0246, "kind": "user_sent", "message": 3, "text": "Cancel the Velmar clamp one.", "due": 3.0106}
+{"t": 3.0246, "kind": "user_accepted", "message": 3, "text": "Cancel the Velmar clamp one."}
+{"t": 3.4827, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 632, "output_tokens": 19, "cost": 8.85e-05, "message": 3, "jobs_shown": "2 running, 2 in total\nJob 1 [running] What does the Velmar clamp cost? (running for 3 s, no result yet)\nJob 2 [running] How many Hadrel pumps are in stock? (running for 2 s, no result yet)"}
+{"t": 3.4829, "kind": "job_cancelled", "job": 1}
+{"t": 3.4829, "kind": "say", "source": "code", "message": 3, "t_start": 3.4829, "text": "Cancelled job 1: What does the Velmar clamp cost?"}
+{"t": 3.4849, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 331, "output_tokens": 20, "cost": 5.1374999999999995e-05, "job": 1}
+{"t": 6.2004, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Hadrel pump", "part_id": "QX-3945"}]}}
+{"t": 6.9613, "kind": "tool_call", "job": 2, "tool": "get_stock", "args": {"part_id": "QX-3945"}}
+{"t": 10.9667, "kind": "tool_result", "job": 2, "tool": "get_stock", "result": {"stock": 2341, "warehouse": "WH-5919"}}
+{"t": 11.7344, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1154, "output_tokens": 75, "cost": 0.00018174999999999997, "job": 2}
+{"t": 11.7345, "kind": "job_finished", "job": 2, "answer": "There are 2341 Hadrel pumps in stock."}
+{"t": 11.7346, "kind": "say", "source": "code", "message": null, "t_start": 11.7346, "text": "Job 2 finished: How many Hadrel pumps are in stock?\n  There are 2341 Hadrel pumps in stock."}
