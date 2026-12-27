@@ -57,8 +57,8 @@ class Job:
     task: asyncio.Task | None = None
 
 
-def make_job_agent(model=None) -> Agent:
-    agent = Agent(model or OpenAIResponsesModel(MODEL), deps_type=tuple, output_type=JobAnswer,
+def make_job_agent() -> Agent:
+    agent = Agent(OpenAIResponsesModel(MODEL), deps_type=tuple, output_type=JobAnswer,
                   instructions=JOB_PROMPT, model_settings=model_settings("low", 2000))
 
     async def call(ctx: RunContext, tool: str, **args) -> str:
@@ -130,10 +130,10 @@ def arithmetic(expression: str) -> float:
 class JobRunner:
     """Starts jobs as asyncio tasks, cancels them, and reports when one ends."""
 
-    def __init__(self, service: Service, trace: Trace, on_done: Callable[[Job], Awaitable[None]], model=None):
+    def __init__(self, service: Service, trace: Trace, on_done: Callable[[Job], Awaitable[None]]):
         self.service, self.trace, self.on_done = service, trace, on_done
         self.jobs: dict[int, Job] = {}
-        self._agent = make_job_agent(model)
+        self._agent = make_job_agent()
 
     def start(self, question: str) -> Job:
         job = Job(id=len(self.jobs) + 1, question=question, started=self.trace.now())

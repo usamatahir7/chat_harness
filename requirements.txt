@@ -2,5 +2,3 @@ pydantic-ai-slim[openai]==2.84.0
 openai==3.76.1
 python-dotenv==1.2.5
 prompt_toolkit>=3.0
-pytest==9.2.0
-pytest-asyncio==1.5.0

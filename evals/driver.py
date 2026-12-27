@@ -6,19 +6,19 @@ import time
 from pathlib import Path
 
 from harness.baseline import BaselineChat
+from harness.chat import Chat
 from harness.service import Service, ServiceConfig
 from harness.trace import Trace
 
 SETTLE = 60  # longest wait for the conversation to finish, in seconds
 
 
-def make_chat(system: str, service: Service, trace: Trace, show=lambda text: None):
+def make_chat(system: str, service: Service, trace: Trace):
     """`system` is "baseline", "harness", or "harness-<switch>" with that switch turned off."""
     if system == "baseline":
-        return BaselineChat(service, trace, show)
-    from harness.chat import Chat
+        return BaselineChat(service, trace)
     off = system.removeprefix("harness").removeprefix("-")
-    return Chat(service, trace, show, **({off: False} if off else {}))
+    return Chat(service, trace, **({off: False} if off else {}))
 
 
 def jobs_ended(trace: Trace) -> int:

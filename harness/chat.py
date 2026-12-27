@@ -81,16 +81,16 @@ HELP = "Commands: /jobs lists jobs, /cancel 2 stops job 2, /cancel all stops eve
 
 class Chat:
     def __init__(self, service: Service, trace: Trace, show=lambda text: None, *,
-                 state=True, guard=True, code_answers=True, one_call=True, model=None, job_model=None):
+                 state=True, guard=True, code_answers=True, one_call=True):
         self.trace, self.show = trace, show
         self.state, self.guard, self.code_answers, self.one_call = state, guard, code_answers, one_call
-        self.runner = JobRunner(service, trace, self._job_done, job_model)
+        self.runner = JobRunner(service, trace, self._job_done)
         self.turns: list[list] = []  # each turn is a list of model messages
         self.busy = False
         self._inbox: asyncio.Queue[tuple[int | None, str]] = asyncio.Queue()
         self._accepted = 0
         self._typed = ""  # everything the user has written, for the guard
-        self._model = model or OpenAIResponsesModel(MODEL)
+        self._model = OpenAIResponsesModel(MODEL)
         self._settings = model_settings("none", 600)
         self._loop = asyncio.create_task(self._run())
 
