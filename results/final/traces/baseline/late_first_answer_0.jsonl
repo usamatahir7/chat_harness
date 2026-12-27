@@ -1,0 +1,42 @@
+{"t": 0.0003, "kind": "run", "system": "baseline", "script": "late_first_answer", "replay": 0}
+{"t": 0.0101, "kind": "user_sent", "message": 1, "text": "What does the Orsk filter cost?", "due": 0.0101}
+{"t": 0.0101, "kind": "user_accepted", "message": 1, "text": "What does the Orsk filter cost?"}
+{"t": 0.5922, "kind": "job_started", "job": 1, "question": "Find the cost/price of the Orsk filter in the parts catalogue."}
+{"t": 1.0134, "kind": "user_sent", "message": 2, "text": "What is the Velmar clamp made of?", "due": 1.0101}
+{"t": 1.1203, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 315, "output_tokens": 59, "cost": 6.8875e-05, "message": 1}
+{"t": 1.1204, "kind": "say", "source": "model", "message": 1, "t_start": 0.9826, "text": "I’m checking the parts catalogue for the Orsk filter’s price. I’ll share it when the lookup finishes."}
+{"t": 1.1204, "kind": "user_accepted", "message": 2, "text": "What is the Velmar clamp made of?"}
+{"t": 1.5308, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Orsk filter"}}
+{"t": 1.7026, "kind": "job_started", "job": 2, "question": "Find what material the Velmar clamp is made of in the parts catalogue."}
+{"t": 2.2312, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 501, "output_tokens": 58, "cost": 9.162499999999999e-05, "message": 2}
+{"t": 2.2313, "kind": "say", "source": "model", "message": 2, "t_start": 2.1055, "text": "I’m checking the catalogue for the Velmar clamp’s material. I’ll share it when the lookup finishes."}
+{"t": 2.4177, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Velmar clamp"}}
+{"t": 2.5378, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Orsk filter", "part_id": "QX-6146"}]}}
+{"t": 3.3157, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-6146"}}
+{"t": 3.4217, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Velmar clamp", "part_id": "QX-4517"}]}}
+{"t": 4.1769, "kind": "tool_call", "job": 2, "tool": "get_specs", "args": {"part_id": "QX-4517"}}
+{"t": 4.327, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Marrowby Works", "supplier_id": "SUP-6305"}}
+{"t": 5.1775, "kind": "tool_result", "job": 2, "tool": "get_specs", "result": {"weight_g": 1614, "material": "cobrite"}}
+{"t": 5.2241, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-6146", "supplier_id": "SUP-6305"}}
+{"t": 6.108, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1172, "output_tokens": 74, "cost": 0.0001835, "job": 2}
+{"t": 6.108, "kind": "job_finished", "job": 2, "answer": "The Velmar clamp is made of cobrite."}
+{"t": 6.5902, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 325, "output_tokens": 14, "cost": 4.7625e-05, "message": null}
+{"t": 6.5902, "kind": "say", "source": "model", "message": null, "t_start": 6.5243, "text": "The Velmar clamp is made of cobrite."}
+{"t": 7.1381, "kind": "user_sent", "message": 3, "text": "And how many of those do we have in stock?", "due": 7.1338}
+{"t": 7.1382, "kind": "user_accepted", "message": 3, "text": "And how many of those do we have in stock?"}
+{"t": 7.6688, "kind": "job_started", "job": 3, "question": "Find the current stock quantity for the Velmar clamp in the parts catalogue."}
+{"t": 8.2207, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 763, "output_tokens": 60, "cost": 0.000125375, "message": 3}
+{"t": 8.2208, "kind": "say", "source": "model", "message": 3, "t_start": 8.0937, "text": "I’m checking the catalogue for the Velmar clamp’s current stock quantity. I’ll share it when the lookup finishes."}
+{"t": 8.3362, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Velmar clamp"}}
+{"t": 9.3416, "kind": "tool_result", "job": 3, "tool": "search_parts", "result": {"matches": [{"name": "Velmar clamp", "part_id": "QX-4517"}]}}
+{"t": 10.0737, "kind": "tool_call", "job": 3, "tool": "get_stock", "args": {"part_id": "QX-4517"}}
+{"t": 11.0816, "kind": "tool_result", "job": 3, "tool": "get_stock", "result": {"stock": 2408, "warehouse": "WH-8104"}}
+{"t": 11.8191, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1172, "output_tokens": 77, "cost": 0.000185, "job": 3}
+{"t": 11.8191, "kind": "job_finished", "job": 3, "answer": "The Velmar clamp has 2408 units currently in stock."}
+{"t": 12.2976, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 461, "output_tokens": 17, "cost": 6.6125e-05, "message": null}
+{"t": 12.2976, "kind": "say", "source": "model", "message": null, "t_start": 12.2211, "text": "The Velmar clamp has 2,408 units in stock."}
+{"t": 17.2329, "kind": "tool_result", "job": 1, "tool": "get_quote", "result": {"price": "5911.24", "lead_time_hours": 5070}}
+{"t": 18.0231, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1680, "output_tokens": 106, "cost": 0.000263, "job": 1}
+{"t": 18.0231, "kind": "job_finished", "job": 1, "answer": "The Orsk filter costs $5911.24."}
+{"t": 18.5591, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 502, "output_tokens": 16, "cost": 7.075e-05, "message": null}
+{"t": 18.5591, "kind": "say", "source": "model", "message": null, "t_start": 18.4754, "text": "The Orsk filter costs $5,911.24."}

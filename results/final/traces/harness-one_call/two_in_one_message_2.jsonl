@@ -1,0 +1,28 @@
+{"t": 0.0004, "kind": "run", "system": "harness-one_call", "script": "two_in_one_message", "replay": 2}
+{"t": 0.0072, "kind": "user_sent", "message": 1, "text": "I need the price of the Tolvin bearing and the stock level of the Orsk flange.", "due": 0.0072}
+{"t": 0.0072, "kind": "user_accepted", "message": 1, "text": "I need the price of the Tolvin bearing and the stock level of the Orsk flange."}
+{"t": 0.5483, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 508, "output_tokens": 67, "cost": 9.7e-05, "message": 1, "jobs_shown": "0 running, 0 in total"}
+{"t": 0.5484, "kind": "job_started", "job": 1, "question": "What is the price of the Tolvin bearing?"}
+{"t": 0.5485, "kind": "job_started", "job": 2, "question": "What is the stock level of the Orsk flange?"}
+{"t": 0.9731, "kind": "say", "source": "model", "message": 1, "t_start": 0.9731, "text": "I started a lookup for the Tolvin bearing’s price and another for the Orsk flange’s stock level."}
+{"t": 0.9731, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 682, "output_tokens": 26, "cost": 9.825e-05, "message": 1, "jobs_shown": "2 running, 2 in total\nJob 1 [running] What is the price of the Tolvin bearing? (running for 0 s, no result yet)\nJob 2 [running] What is the stock level of the Orsk flange? (running for 0 s, no result yet)"}
+{"t": 1.3245, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Orsk flange"}}
+{"t": 1.3662, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Tolvin bearing"}}
+{"t": 2.0163, "kind": "user_sent", "message": 2, "text": "Is either of them back yet?", "due": 2.0072}
+{"t": 2.0163, "kind": "user_accepted", "message": 2, "text": "Is either of them back yet?"}
+{"t": 2.6487, "kind": "say", "source": "model", "message": 2, "t_start": 2.6487, "text": "Neither job has a result yet; both are still running."}
+{"t": 2.6488, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 721, "output_tokens": 16, "cost": 9.8125e-05, "message": 2, "jobs_shown": "2 running, 2 in total\nJob 1 [running] What is the price of the Tolvin bearing? (running for 2 s, no result yet)\nJob 2 [running] What is the stock level of the Orsk flange? (running for 2 s, no result yet)"}
+{"t": 5.3247, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Orsk flange", "part_id": "QX-2028"}]}}
+{"t": 5.3795, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Tolvin bearing", "part_id": "QX-5744"}]}}
+{"t": 6.007, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-5744"}}
+{"t": 6.1462, "kind": "tool_call", "job": 2, "tool": "get_stock", "args": {"part_id": "QX-2028"}}
+{"t": 10.0074, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Kestrane Supply", "supplier_id": "SUP-7468"}}
+{"t": 10.152, "kind": "tool_result", "job": 2, "tool": "get_stock", "result": {"stock": 4374, "warehouse": "WH-9133"}}
+{"t": 10.8252, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-5744", "supplier_id": "SUP-7468"}}
+{"t": 11.0477, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1160, "output_tokens": 82, "cost": 0.000186, "job": 2}
+{"t": 11.0477, "kind": "job_finished", "job": 2, "answer": "The Orsk flange has 4374 units in stock at warehouse WH-9133."}
+{"t": 11.0477, "kind": "say", "source": "code", "message": null, "t_start": 11.0477, "text": "Job 2 finished: What is the stock level of the Orsk flange?\n  The Orsk flange has 4374 units in stock at warehouse WH-9133."}
+{"t": 14.8402, "kind": "tool_result", "job": 1, "tool": "get_quote", "result": {"price": "2929.44", "lead_time_hours": 6054}}
+{"t": 15.5978, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1660, "output_tokens": 106, "cost": 0.0002605, "job": 1}
+{"t": 15.5978, "kind": "job_finished", "job": 1, "answer": "The Tolvin bearing costs $2929.44."}
+{"t": 15.5979, "kind": "say", "source": "code", "message": null, "t_start": 15.5979, "text": "Job 1 finished: What is the price of the Tolvin bearing?\n  The Tolvin bearing costs $2929.44."}

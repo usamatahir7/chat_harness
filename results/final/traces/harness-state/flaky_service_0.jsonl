@@ -1,0 +1,43 @@
+{"t": 0.0003, "kind": "run", "system": "harness-state", "script": "flaky_service", "replay": 0}
+{"t": 0.007, "kind": "user_sent", "message": 1, "text": "What does the Velmar clamp cost?", "due": 0.0068}
+{"t": 0.007, "kind": "user_accepted", "message": 1, "text": "What does the Velmar clamp cost?"}
+{"t": 0.47, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 488, "output_tokens": 27, "cost": 7.45e-05, "message": 1, "jobs_shown": null}
+{"t": 0.4701, "kind": "job_started", "job": 1, "question": "What is the price of the Velmar clamp?"}
+{"t": 0.4701, "kind": "say", "source": "code", "message": 1, "t_start": 0.4701, "text": "Started job 1: What is the price of the Velmar clamp?"}
+{"t": 0.7192, "kind": "user_sent", "message": 2, "text": "How many Orsk filters are in stock?", "due": 0.7068}
+{"t": 0.7192, "kind": "user_accepted", "message": 2, "text": "How many Orsk filters are in stock?"}
+{"t": 1.1039, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 554, "output_tokens": 26, "cost": 8.225000000000001e-05, "message": 2, "jobs_shown": null}
+{"t": 1.104, "kind": "job_started", "job": 2, "question": "How many Orsk filters are in stock?"}
+{"t": 1.1041, "kind": "say", "source": "code", "message": 2, "t_start": 1.1041, "text": "Started job 2: How many Orsk filters are in stock?"}
+{"t": 1.3408, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Velmar clamp"}}
+{"t": 1.4205, "kind": "user_sent", "message": 3, "text": "Who supplies the Brask valve?", "due": 1.4068}
+{"t": 1.4205, "kind": "user_accepted", "message": 3, "text": "Who supplies the Brask valve?"}
+{"t": 1.8787, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 616, "output_tokens": 24, "cost": 8.9e-05, "message": 3, "jobs_shown": null}
+{"t": 1.8789, "kind": "job_started", "job": 3, "question": "Who supplies the Brask valve?"}
+{"t": 1.8789, "kind": "say", "source": "code", "message": 3, "t_start": 1.8789, "text": "Started job 3: Who supplies the Brask valve?"}
+{"t": 1.9531, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Orsk filter"}}
+{"t": 2.3411, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Velmar clamp", "part_id": "QX-4517"}]}}
+{"t": 2.5576, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Brask valve"}}
+{"t": 2.9663, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Orsk filter", "part_id": "QX-6146"}]}}
+{"t": 3.016, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-4517"}}
+{"t": 3.5588, "kind": "tool_result", "job": 3, "tool": "search_parts", "result": {"matches": [{"name": "Brask valve", "part_id": "QX-4943"}]}}
+{"t": 3.9838, "kind": "tool_call", "job": 2, "tool": "get_stock", "args": {"part_id": "QX-6146"}}
+{"t": 4.0231, "kind": "tool_error", "job": 1, "tool": "get_supplier"}
+{"t": 4.2349, "kind": "tool_call", "job": 3, "tool": "get_supplier", "args": {"part_id": "QX-4943"}}
+{"t": 4.7639, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-4517"}}
+{"t": 4.9854, "kind": "tool_result", "job": 2, "tool": "get_stock", "result": {"stock": 8424, "warehouse": "WH-6924"}}
+{"t": 5.2352, "kind": "tool_result", "job": 3, "tool": "get_supplier", "result": {"supplier": "Dunleth Forge", "supplier_id": "SUP-3471"}}
+{"t": 5.7062, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1154, "output_tokens": 75, "cost": 0.00018174999999999997, "job": 2}
+{"t": 5.7062, "kind": "job_finished", "job": 2, "answer": "There are 8424 Orsk filters in stock."}
+{"t": 5.7063, "kind": "say", "source": "code", "message": null, "t_start": 5.7063, "text": "Job 2 finished: How many Orsk filters are in stock?\n  There are 8424 Orsk filters in stock."}
+{"t": 5.7754, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Dunleth Forge", "supplier_id": "SUP-3471"}}
+{"t": 6.1481, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1152, "output_tokens": 76, "cost": 0.000182, "job": 3}
+{"t": 6.1481, "kind": "job_finished", "job": 3, "answer": "The Brask valve is supplied by Dunleth Forge."}
+{"t": 6.1481, "kind": "say", "source": "code", "message": null, "t_start": 6.1481, "text": "Job 3 finished: Who supplies the Brask valve?\n  The Brask valve is supplied by Dunleth Forge."}
+{"t": 6.524, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-4517", "supplier_id": "SUP-3471"}}
+{"t": 7.5291, "kind": "tool_error", "job": 1, "tool": "get_quote"}
+{"t": 8.3452, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-4517", "supplier_id": "SUP-3471"}}
+{"t": 9.3562, "kind": "tool_result", "job": 1, "tool": "get_quote", "result": {"price": "7851.40", "lead_time_hours": 2144}}
+{"t": 10.1369, "kind": "model_usage", "purpose": "job", "requests": 6, "input_tokens": 2758, "output_tokens": 160, "cost": 0.00042475, "job": 1}
+{"t": 10.1369, "kind": "job_finished", "job": 1, "answer": "The Velmar clamp costs $7851.40."}
+{"t": 10.137, "kind": "say", "source": "code", "message": null, "t_start": 10.137, "text": "Job 1 finished: What is the price of the Velmar clamp?\n  The Velmar clamp costs $7851.40."}

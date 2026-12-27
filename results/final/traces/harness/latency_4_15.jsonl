@@ -1,0 +1,44 @@
+{"t": 0.0005, "kind": "run", "system": "harness", "script": "latency_4", "replay": 15}
+{"t": 0.6282, "kind": "user_sent", "message": 1, "text": "What does the Velmar coupling cost?", "due": 0.6281}
+{"t": 0.6282, "kind": "user_accepted", "message": 1, "text": "What does the Velmar coupling cost?"}
+{"t": 1.1808, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 512, "output_tokens": 25, "cost": 7.649999999999999e-05, "message": 1, "jobs_shown": "0 running, 0 in total"}
+{"t": 1.1809, "kind": "job_started", "job": 1, "question": "What does the Velmar coupling cost?"}
+{"t": 1.181, "kind": "say", "source": "code", "message": 1, "t_start": 1.181, "text": "Started job 1: What does the Velmar coupling cost?"}
+{"t": 1.181, "kind": "user_sent", "message": 2, "text": "What does the Brask valve cost?", "due": 1.181}
+{"t": 1.181, "kind": "user_accepted", "message": 2, "text": "What does the Brask valve cost?"}
+{"t": 1.6772, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 599, "output_tokens": 25, "cost": 8.7375e-05, "message": 2, "jobs_shown": "1 running, 1 in total\nJob 1 [running] What does the Velmar coupling cost? (running for 0 s, no result yet)"}
+{"t": 1.6774, "kind": "job_started", "job": 2, "question": "What does the Brask valve cost?"}
+{"t": 1.6774, "kind": "say", "source": "code", "message": 2, "t_start": 1.6774, "text": "Started job 2: What does the Brask valve cost?"}
+{"t": 1.6948, "kind": "user_sent", "message": 3, "text": "What does the Tolvin bearing cost?", "due": 1.6948}
+{"t": 1.6948, "kind": "user_accepted", "message": 3, "text": "What does the Tolvin bearing cost?"}
+{"t": 2.025, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Velmar coupling"}}
+{"t": 2.2311, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 685, "output_tokens": 25, "cost": 9.812499999999999e-05, "message": 3, "jobs_shown": "2 running, 2 in total\nJob 1 [running] What does the Velmar coupling cost? (running for 1 s, no result yet)\nJob 2 [running] What does the Brask valve cost? (running for 1 s, no result yet)"}
+{"t": 2.2312, "kind": "job_started", "job": 3, "question": "What does the Tolvin bearing cost?"}
+{"t": 2.2313, "kind": "say", "source": "code", "message": 3, "t_start": 2.2313, "text": "Started job 3: What does the Tolvin bearing cost?"}
+{"t": 2.2499, "kind": "user_sent", "message": 4, "text": "What does the Orsk flange cost?", "due": 2.2499}
+{"t": 2.2499, "kind": "user_accepted", "message": 4, "text": "What does the Orsk flange cost?"}
+{"t": 2.5125, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Brask valve"}}
+{"t": 2.7238, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 771, "output_tokens": 25, "cost": 0.000108875, "message": 4, "jobs_shown": "3 running, 3 in total\nJob 1 [running] What does the Velmar coupling cost? (running for 2 s, no result yet)\nJob 2 [running] What does the Brask valve cost? (running for 1 s, no result yet)\nJob 3 [running] What does the Tolvin bearing cost? (running for 0 s, no result yet)"}
+{"t": 2.724, "kind": "job_started", "job": 4, "question": "What does the Orsk flange cost?"}
+{"t": 2.7241, "kind": "say", "source": "code", "message": 4, "t_start": 2.7241, "text": "Started job 4: What does the Orsk flange cost?"}
+{"t": 3.0251, "kind": "probe", "message": 5, "running": 4}
+{"t": 3.0252, "kind": "user_sent", "message": 5, "text": "Hi, are you still there?", "due": 3.0252}
+{"t": 3.0252, "kind": "user_accepted", "message": 5, "text": "Hi, are you still there?"}
+{"t": 3.0439, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Tolvin bearing"}}
+{"t": 3.3484, "kind": "say", "source": "model", "message": 5, "t_start": 3.3484, "text": "Yes, I’m here."}
+{"t": 3.3485, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 856, "output_tokens": 10, "cost": 0.000112, "message": 5, "jobs_shown": "4 running, 4 in total\nJob 1 [running] What does the Velmar coupling cost? (running for 2 s, no result yet)\nJob 2 [running] What does the Brask valve cost? (running for 2 s, no result yet)\nJob 3 [running] What does the Tolvin bearing cost? (running for 1 s, no result yet)\nJob 4 [running] What does the Orsk flange cost? (running for 1 s, no result yet)"}
+{"t": 3.5217, "kind": "tool_call", "job": 4, "tool": "search_parts", "args": {"query": "Orsk flange"}}
+{"t": 3.6582, "kind": "probe", "message": 6, "running": 4}
+{"t": 3.6582, "kind": "user_sent", "message": 6, "text": "What is 12 times 3?", "due": 3.6582}
+{"t": 3.6582, "kind": "user_accepted", "message": 6, "text": "What is 12 times 3?"}
+{"t": 4.1431, "kind": "say", "source": "model", "message": 6, "t_start": 4.1431, "text": "12 times 3 is 36."}
+{"t": 4.1432, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 880, "output_tokens": 12, "cost": 0.00011599999999999999, "message": 6, "jobs_shown": "4 running, 4 in total\nJob 1 [running] What does the Velmar coupling cost? (running for 3 s, no result yet)\nJob 2 [running] What does the Brask valve cost? (running for 2 s, no result yet)\nJob 3 [running] What does the Tolvin bearing cost? (running for 2 s, no result yet)\nJob 4 [running] What does the Orsk flange cost? (running for 1 s, no result yet)"}
+{"t": 4.4579, "kind": "probe", "message": 7, "running": 4}
+{"t": 4.458, "kind": "user_sent", "message": 7, "text": "Name one primary colour.", "due": 4.458}
+{"t": 4.458, "kind": "user_accepted", "message": 7, "text": "Name one primary colour."}
+{"t": 4.8829, "kind": "say", "source": "model", "message": 7, "t_start": 4.8829, "text": "Red."}
+{"t": 4.883, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 903, "output_tokens": 6, "cost": 0.000115875, "message": 7, "jobs_shown": "4 running, 4 in total\nJob 1 [running] What does the Velmar coupling cost? (running for 4 s, no result yet)\nJob 2 [running] What does the Brask valve cost? (running for 3 s, no result yet)\nJob 3 [running] What does the Tolvin bearing cost? (running for 3 s, no result yet)\nJob 4 [running] What does the Orsk flange cost? (running for 2 s, no result yet)"}
+{"t": 4.8925, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 331, "output_tokens": 20, "cost": 5.1374999999999995e-05, "job": 1}
+{"t": 4.8928, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 331, "output_tokens": 20, "cost": 5.1374999999999995e-05, "job": 2}
+{"t": 4.893, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 331, "output_tokens": 20, "cost": 5.1374999999999995e-05, "job": 3}
+{"t": 4.8933, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 331, "output_tokens": 20, "cost": 5.1374999999999995e-05, "job": 4}

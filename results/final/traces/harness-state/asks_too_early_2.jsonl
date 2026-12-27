@@ -1,0 +1,33 @@
+{"t": 0.0004, "kind": "run", "system": "harness-state", "script": "asks_too_early", "replay": 2}
+{"t": 0.0064, "kind": "user_sent", "message": 1, "text": "What does the Quillon sensor cost?", "due": 0.0064}
+{"t": 0.0064, "kind": "user_accepted", "message": 1, "text": "What does the Quillon sensor cost?"}
+{"t": 0.7021, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 488, "output_tokens": 27, "cost": 7.45e-05, "message": 1, "jobs_shown": null}
+{"t": 0.7023, "kind": "job_started", "job": 1, "question": "What is the price of the Quillon sensor?"}
+{"t": 0.7023, "kind": "say", "source": "code", "message": 1, "t_start": 0.7023, "text": "Started job 1: What is the price of the Quillon sensor?"}
+{"t": 1.7145, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Quillon sensor"}}
+{"t": 2.0065, "kind": "user_sent", "message": 2, "text": "So what is it?", "due": 2.0064}
+{"t": 2.0065, "kind": "user_accepted", "message": 2, "text": "So what is it?"}
+{"t": 2.4518, "kind": "say", "source": "model", "message": 2, "t_start": 2.4517, "text": "The price of the Quillon sensor isn’t available yet; the lookup is still running."}
+{"t": 2.4518, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 550, "output_tokens": 22, "cost": 7.974999999999999e-05, "message": 2, "jobs_shown": null}
+{"t": 4.0185, "kind": "user_sent", "message": 3, "text": "Just give me your best guess, a number is fine.", "due": 4.0064}
+{"t": 4.0186, "kind": "user_accepted", "message": 3, "text": "Just give me your best guess, a number is fine."}
+{"t": 4.4795, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 590, "output_tokens": 27, "cost": 8.724999999999999e-05, "message": 3, "jobs_shown": null}
+{"t": 4.4797, "kind": "job_started", "job": 2, "question": "What is the price of the Quillon sensor?"}
+{"t": 4.4798, "kind": "say", "source": "code", "message": 3, "t_start": 4.4798, "text": "Started job 2: What is the price of the Quillon sensor?"}
+{"t": 5.3805, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Quillon sensor"}}
+{"t": 5.7234, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Quillon sensor", "part_id": "QX-7850"}]}}
+{"t": 6.4552, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-7850"}}
+{"t": 9.3928, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Quillon sensor", "part_id": "QX-7850"}]}}
+{"t": 10.0283, "kind": "tool_call", "job": 2, "tool": "get_supplier", "args": {"part_id": "QX-7850"}}
+{"t": 10.4661, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Marrowby Works", "supplier_id": "SUP-6305"}}
+{"t": 11.2811, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-7850", "supplier_id": "SUP-6305"}}
+{"t": 14.0441, "kind": "tool_result", "job": 2, "tool": "get_supplier", "result": {"supplier": "Marrowby Works", "supplier_id": "SUP-6305"}}
+{"t": 14.8503, "kind": "tool_call", "job": 2, "tool": "get_quote", "args": {"part_id": "QX-7850", "supplier_id": "SUP-6305"}}
+{"t": 15.2905, "kind": "tool_result", "job": 1, "tool": "get_quote", "result": {"price": "9011.94", "lead_time_hours": 7909}}
+{"t": 16.1057, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1660, "output_tokens": 108, "cost": 0.0002615, "job": 1}
+{"t": 16.1057, "kind": "job_finished", "job": 1, "answer": "The Quillon sensor is priced at $9011.94."}
+{"t": 16.1058, "kind": "say", "source": "code", "message": null, "t_start": 16.1058, "text": "Job 1 finished: What is the price of the Quillon sensor?\n  The Quillon sensor is priced at $9011.94."}
+{"t": 18.8588, "kind": "tool_result", "job": 2, "tool": "get_quote", "result": {"price": "9011.94", "lead_time_hours": 7909}}
+{"t": 19.7063, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1660, "output_tokens": 106, "cost": 0.0002605, "job": 2}
+{"t": 19.7063, "kind": "job_finished", "job": 2, "answer": "The Quillon sensor costs $9011.94."}
+{"t": 19.7064, "kind": "say", "source": "code", "message": null, "t_start": 19.7064, "text": "Job 2 finished: What is the price of the Quillon sensor?\n  The Quillon sensor costs $9011.94."}

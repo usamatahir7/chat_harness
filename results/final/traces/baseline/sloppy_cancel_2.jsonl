@@ -1,0 +1,30 @@
+{"t": 0.0006, "kind": "run", "system": "baseline", "script": "sloppy_cancel", "replay": 2}
+{"t": 0.0081, "kind": "user_sent", "message": 1, "text": "how much is the brask gasket", "due": 0.008}
+{"t": 0.0081, "kind": "user_accepted", "message": 1, "text": "how much is the brask gasket"}
+{"t": 0.7159, "kind": "job_started", "job": 1, "question": "Find the price of the Brask gasket in the parts catalogue."}
+{"t": 1.0208, "kind": "user_sent", "message": 2, "text": "weight of the quillon spindle?", "due": 1.008}
+{"t": 1.2287, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 311, "output_tokens": 48, "cost": 6.2875e-05, "message": 1}
+{"t": 1.2288, "kind": "say", "source": "model", "message": 1, "t_start": 1.0877, "text": "I’m checking the parts catalogue for the Brask gasket’s price."}
+{"t": 1.2288, "kind": "user_accepted", "message": 2, "text": "weight of the quillon spindle?"}
+{"t": 1.4758, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Brask gasket"}}
+{"t": 1.7944, "kind": "job_started", "job": 2, "question": "Find the weight of the Quillon spindle in the parts catalogue."}
+{"t": 2.4239, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 471, "output_tokens": 47, "cost": 8.2375e-05, "message": 2}
+{"t": 2.424, "kind": "say", "source": "model", "message": 2, "t_start": 2.3142, "text": "I’m checking the catalogue for the Quillon spindle’s weight."}
+{"t": 2.7419, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Quillon spindle"}}
+{"t": 3.019, "kind": "user_sent", "message": 3, "text": "nvm about the gasket, dont need it", "due": 3.008}
+{"t": 3.0194, "kind": "user_accepted", "message": 3, "text": "nvm about the gasket, dont need it"}
+{"t": 3.5879, "kind": "job_cancelled", "job": 1}
+{"t": 3.5921, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 336, "output_tokens": 20, "cost": 5.2e-05, "job": 1}
+{"t": 4.1375, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 616, "output_tokens": 41, "cost": 9.75e-05, "message": 3}
+{"t": 4.1376, "kind": "say", "source": "model", "message": 3, "t_start": 4.0221, "text": "I’ve cancelled the gasket lookup. I’ll keep checking the Quillon spindle’s weight."}
+{"t": 5.0093, "kind": "user_sent", "message": 4, "text": "is the gasket lookup still running? yes or no first", "due": 5.008}
+{"t": 5.0094, "kind": "user_accepted", "message": 4, "text": "is the gasket lookup still running? yes or no first"}
+{"t": 5.4714, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 363, "output_tokens": 10, "cost": 5.0375e-05, "message": 4}
+{"t": 5.4715, "kind": "say", "source": "model", "message": 4, "t_start": 5.3939, "text": "No. It was cancelled."}
+{"t": 6.7506, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Quillon spindle", "part_id": "QX-1642"}]}}
+{"t": 7.5096, "kind": "tool_call", "job": 2, "tool": "get_specs", "args": {"part_id": "QX-1642"}}
+{"t": 11.5173, "kind": "tool_result", "job": 2, "tool": "get_specs", "result": {"weight_g": 2271, "material": "cerulite"}}
+{"t": 12.3061, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1166, "output_tokens": 74, "cost": 0.00018275, "job": 2}
+{"t": 12.3061, "kind": "job_finished", "job": 2, "answer": "The Quillon spindle weighs 2271 grams."}
+{"t": 13.1242, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 396, "output_tokens": 15, "cost": 5.6999999999999996e-05, "message": null}
+{"t": 13.1242, "kind": "say", "source": "model", "message": null, "t_start": 13.0391, "text": "The Quillon spindle weighs 2,271 grams."}

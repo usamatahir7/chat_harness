@@ -1,0 +1,29 @@
+{"t": 0.0004, "kind": "run", "system": "harness-guard", "script": "cancel_everything", "replay": 2}
+{"t": 0.0091, "kind": "user_sent", "message": 1, "text": "What does the Brask valve cost?", "due": 0.009}
+{"t": 0.0091, "kind": "user_accepted", "message": 1, "text": "What does the Brask valve cost?"}
+{"t": 0.8393, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 512, "output_tokens": 27, "cost": 7.75e-05, "message": 1, "jobs_shown": "0 running, 0 in total"}
+{"t": 0.8395, "kind": "job_started", "job": 1, "question": "What is the cost of the Brask valve?"}
+{"t": 0.8395, "kind": "say", "source": "code", "message": 1, "t_start": 0.8395, "text": "Started job 1: What is the cost of the Brask valve?"}
+{"t": 1.0179, "kind": "user_sent", "message": 2, "text": "Who supplies the Quillon spindle?", "due": 1.009}
+{"t": 1.0179, "kind": "user_accepted", "message": 2, "text": "Who supplies the Quillon spindle?"}
+{"t": 1.8054, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 604, "output_tokens": 24, "cost": 8.749999999999999e-05, "message": 2, "jobs_shown": "1 running, 1 in total\nJob 1 [running] What is the cost of the Brask valve? (running for 1 s, no result yet)"}
+{"t": 1.8055, "kind": "job_started", "job": 2, "question": "Who supplies the Quillon spindle?"}
+{"t": 1.8055, "kind": "say", "source": "code", "message": 2, "t_start": 1.8055, "text": "Started job 2: Who supplies the Quillon spindle?"}
+{"t": 2.0118, "kind": "user_sent", "message": 3, "text": "What does the Tolvin bearing weigh?", "due": 2.009}
+{"t": 2.0119, "kind": "user_accepted", "message": 3, "text": "What does the Tolvin bearing weigh?"}
+{"t": 2.3131, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Brask valve"}}
+{"t": 2.5835, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 687, "output_tokens": 27, "cost": 9.9375e-05, "message": 3, "jobs_shown": "2 running, 2 in total\nJob 1 [running] What is the cost of the Brask valve? (running for 2 s, no result yet)\nJob 2 [running] Who supplies the Quillon spindle? (running for 1 s, no result yet)"}
+{"t": 2.5836, "kind": "job_started", "job": 3, "question": "What is the weight of the Tolvin bearing?"}
+{"t": 2.5837, "kind": "say", "source": "code", "message": 3, "t_start": 2.5837, "text": "Started job 3: What is the weight of the Tolvin bearing?"}
+{"t": 2.8855, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Quillon spindle"}}
+{"t": 3.3367, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Tolvin bearing"}}
+{"t": 4.0136, "kind": "user_sent", "message": 4, "text": "Stop everything please.", "due": 4.009}
+{"t": 4.0137, "kind": "user_accepted", "message": 4, "text": "Stop everything please."}
+{"t": 4.621, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 775, "output_tokens": 23, "cost": 0.00010837499999999999, "message": 4, "jobs_shown": "3 running, 3 in total\nJob 1 [running] What is the cost of the Brask valve? (running for 4 s, no result yet)\nJob 2 [running] Who supplies the Quillon spindle? (running for 3 s, no result yet)\nJob 3 [running] What is the weight of the Tolvin bearing? (running for 2 s, no result yet)"}
+{"t": 4.6211, "kind": "job_cancelled", "job": 1}
+{"t": 4.6212, "kind": "job_cancelled", "job": 2}
+{"t": 4.6212, "kind": "job_cancelled", "job": 3}
+{"t": 4.6212, "kind": "say", "source": "code", "message": 4, "t_start": 4.6212, "text": "Cancelled job 1: What is the cost of the Brask valve?\nCancelled job 2: Who supplies the Quillon spindle?\nCancelled job 3: What is the weight of the Tolvin bearing?"}
+{"t": 4.623, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 333, "output_tokens": 20, "cost": 5.1624999999999994e-05, "job": 1}
+{"t": 4.6232, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 330, "output_tokens": 20, "cost": 5.125e-05, "job": 2}
+{"t": 4.6234, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 333, "output_tokens": 20, "cost": 5.1624999999999994e-05, "job": 3}

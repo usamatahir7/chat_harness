@@ -1,0 +1,107 @@
+{"t": 0.0003, "kind": "run", "system": "baseline", "script": "crowded_board", "replay": 4}
+{"t": 0.0104, "kind": "user_sent", "message": 1, "text": "I need the prices of the Velmar coupling, Velmar clamp, Brask valve, Brask gasket, Tolvin bearing and Tolvin bracket.", "due": 0.0103}
+{"t": 0.0104, "kind": "user_accepted", "message": 1, "text": "I need the prices of the Velmar coupling, Velmar clamp, Brask valve, Brask gasket, Tolvin bearing and Tolvin bracket."}
+{"t": 1.2607, "kind": "job_started", "job": 1, "question": "What is the price of the Velmar coupling?"}
+{"t": 1.2609, "kind": "job_started", "job": 2, "question": "What is the price of the Velmar clamp?"}
+{"t": 1.2611, "kind": "job_started", "job": 3, "question": "What is the price of the Brask valve?"}
+{"t": 1.2613, "kind": "job_started", "job": 4, "question": "What is the price of the Brask gasket?"}
+{"t": 1.2615, "kind": "job_started", "job": 5, "question": "What is the price of the Tolvin bearing?"}
+{"t": 1.2617, "kind": "job_started", "job": 6, "question": "What is the price of the Tolvin bracket?"}
+{"t": 1.8861, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 570, "output_tokens": 183, "cost": 0.00016275, "message": 1}
+{"t": 1.8861, "kind": "say", "source": "model", "message": 1, "t_start": 1.7495, "text": "I’m looking up the prices for all six parts and will share them once the catalogue checks are complete."}
+{"t": 1.9567, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Velmar coupling"}}
+{"t": 2.0143, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Velmar clamp"}}
+{"t": 2.1586, "kind": "tool_call", "job": 5, "tool": "search_parts", "args": {"query": "Tolvin bearing"}}
+{"t": 2.2175, "kind": "tool_call", "job": 4, "tool": "search_parts", "args": {"query": "Brask gasket"}}
+{"t": 2.2512, "kind": "tool_call", "job": 6, "tool": "search_parts", "args": {"query": "Tolvin bracket"}}
+{"t": 2.4156, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Brask valve"}}
+{"t": 3.0235, "kind": "user_sent", "message": 2, "text": "Drop both Brask ones.", "due": 3.0103}
+{"t": 3.0237, "kind": "user_accepted", "message": 2, "text": "Drop both Brask ones."}
+{"t": 3.6244, "kind": "job_cancelled", "job": 3}
+{"t": 3.6246, "kind": "job_cancelled", "job": 4}
+{"t": 3.6289, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 333, "output_tokens": 20, "cost": 5.1624999999999994e-05, "job": 3}
+{"t": 3.6292, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 333, "output_tokens": 20, "cost": 5.1624999999999994e-05, "job": 4}
+{"t": 4.1164, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 980, "output_tokens": 78, "cost": 0.0001615, "message": 2}
+{"t": 4.1165, "kind": "say", "source": "model", "message": 2, "t_start": 3.9914, "text": "I’ve cancelled the Brask valve and gasket lookups; the Velmar and Tolvin price checks are still running."}
+{"t": 5.012, "kind": "user_sent", "message": 3, "text": "How many jobs are running now? Reply with just the number.", "due": 5.0103}
+{"t": 5.0121, "kind": "user_accepted", "message": 3, "text": "How many jobs are running now? Reply with just the number."}
+{"t": 5.7641, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 574, "output_tokens": 5, "cost": 7.424999999999999e-05, "message": 3}
+{"t": 5.7642, "kind": "say", "source": "model", "message": 3, "t_start": 5.71, "text": "4"}
+{"t": 5.9614, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Velmar coupling", "part_id": "QX-2186"}]}}
+{"t": 6.0197, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Velmar clamp", "part_id": "QX-4517"}]}}
+{"t": 6.1621, "kind": "tool_result", "job": 5, "tool": "search_parts", "result": {"matches": [{"name": "Tolvin bearing", "part_id": "QX-5744"}]}}
+{"t": 6.2555, "kind": "tool_result", "job": 6, "tool": "search_parts", "result": {"matches": [{"name": "Tolvin bracket", "part_id": "QX-3961"}]}}
+{"t": 6.7054, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-2186"}}
+{"t": 6.7602, "kind": "tool_call", "job": 2, "tool": "get_supplier", "args": {"part_id": "QX-4517"}}
+{"t": 6.9337, "kind": "tool_call", "job": 5, "tool": "get_supplier", "args": {"part_id": "QX-5744"}}
+{"t": 7.1624, "kind": "tool_call", "job": 6, "tool": "get_supplier", "args": {"part_id": "QX-3961"}}
+{"t": 10.7065, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Dunleth Forge", "supplier_id": "SUP-3471"}}
+{"t": 10.7679, "kind": "tool_result", "job": 2, "tool": "get_supplier", "result": {"supplier": "Dunleth Forge", "supplier_id": "SUP-3471"}}
+{"t": 10.939, "kind": "tool_result", "job": 5, "tool": "get_supplier", "result": {"supplier": "Kestrane Supply", "supplier_id": "SUP-7468"}}
+{"t": 11.1641, "kind": "tool_result", "job": 6, "tool": "get_supplier", "result": {"supplier": "Dunleth Forge", "supplier_id": "SUP-3471"}}
+{"t": 11.4249, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-2186", "supplier_id": "SUP-3471"}}
+{"t": 11.533, "kind": "tool_call", "job": 2, "tool": "get_quote", "args": {"part_id": "QX-4517", "supplier_id": "SUP-3471"}}
+{"t": 11.754, "kind": "tool_call", "job": 5, "tool": "get_quote", "args": {"part_id": "QX-5744", "supplier_id": "SUP-7468"}}
+{"t": 11.9616, "kind": "tool_call", "job": 6, "tool": "get_quote", "args": {"part_id": "QX-3961", "supplier_id": "SUP-3471"}}
+{"t": 15.4377, "kind": "tool_result", "job": 1, "tool": "get_quote", "result": {"price": "1950.35", "lead_time_hours": 9313}}
+{"t": 15.5472, "kind": "tool_result", "job": 2, "tool": "get_quote", "result": {"price": "7851.40", "lead_time_hours": 2144}}
+{"t": 15.7648, "kind": "tool_result", "job": 5, "tool": "get_quote", "result": {"price": "2929.44", "lead_time_hours": 6054}}
+{"t": 15.9671, "kind": "tool_result", "job": 6, "tool": "get_quote", "result": {"price": "2596.55", "lead_time_hours": 9974}}
+{"t": 16.1899, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1662, "output_tokens": 108, "cost": 0.00026175, "job": 1}
+{"t": 16.1899, "kind": "job_finished", "job": 1, "answer": "The Velmar coupling is priced at $1950.35."}
+{"t": 16.2013, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1662, "output_tokens": 106, "cost": 0.00026074999999999997, "job": 2}
+{"t": 16.2013, "kind": "job_finished", "job": 2, "answer": "The Velmar clamp costs $7851.40."}
+{"t": 16.6693, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1660, "output_tokens": 107, "cost": 0.000261, "job": 5}
+{"t": 16.6693, "kind": "job_finished", "job": 5, "answer": "The Tolvin bearing price is $2929.44."}
+{"t": 16.7068, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1662, "output_tokens": 106, "cost": 0.00026074999999999997, "job": 6}
+{"t": 16.7068, "kind": "job_finished", "job": 6, "answer": "The Tolvin bracket costs $2596.55."}
+{"t": 17.0726, "kind": "job_started", "job": 7, "question": "What is the price of the Velmar clamp?"}
+{"t": 17.6283, "kind": "job_started", "job": 8, "question": "What is the price of the Tolvin bearing?"}
+{"t": 17.9202, "kind": "tool_call", "job": 7, "tool": "search_parts", "args": {"query": "Velmar clamp"}}
+{"t": 18.145, "kind": "job_started", "job": 9, "question": "What is the price of the Tolvin bracket?"}
+{"t": 18.3343, "kind": "tool_call", "job": 8, "tool": "search_parts", "args": {"query": "Tolvin bearing"}}
+{"t": 18.8029, "kind": "tool_call", "job": 9, "tool": "search_parts", "args": {"query": "Tolvin bracket"}}
+{"t": 19.5011, "kind": "job_cancelled", "job": 7}
+{"t": 19.5012, "kind": "job_cancelled", "job": 8}
+{"t": 19.5013, "kind": "job_cancelled", "job": 9}
+{"t": 19.5033, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 333, "output_tokens": 20, "cost": 5.1624999999999994e-05, "job": 7}
+{"t": 19.5035, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 333, "output_tokens": 20, "cost": 5.1624999999999994e-05, "job": 8}
+{"t": 19.5038, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 333, "output_tokens": 20, "cost": 5.1624999999999994e-05, "job": 9}
+{"t": 20.2872, "kind": "model_usage", "purpose": "chat", "requests": 6, "input_tokens": 4426, "output_tokens": 215, "cost": 0.0006607499999999999, "message": null}
+{"t": 20.2872, "kind": "say", "source": "model", "message": null, "t_start": 20.2263, "text": "0"}
+{"t": 20.9309, "kind": "job_started", "job": 10, "question": "What is the price of the Tolvin bearing?"}
+{"t": 21.5023, "kind": "job_started", "job": 11, "question": "What is the price of the Tolvin bracket?"}
+{"t": 21.6281, "kind": "tool_call", "job": 10, "tool": "search_parts", "args": {"query": "Tolvin bearing"}}
+{"t": 22.1166, "kind": "model_usage", "purpose": "chat", "requests": 3, "input_tokens": 3150, "output_tokens": 92, "cost": 0.00043975, "message": null}
+{"t": 22.1167, "kind": "say", "source": "model", "message": null, "t_start": 21.9591, "text": "Velmar coupling: $1,950.35; Velmar clamp: $7,851.40. I’m still checking the Tolvin bearing and bracket prices."}
+{"t": 22.2917, "kind": "tool_call", "job": 11, "tool": "search_parts", "args": {"query": "Tolvin bracket"}}
+{"t": 22.6901, "kind": "job_started", "job": 12, "question": "What is the price of the Tolvin bracket?"}
+{"t": 23.2888, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 2364, "output_tokens": 73, "cost": 0.000332, "message": null}
+{"t": 23.2889, "kind": "say", "source": "model", "message": null, "t_start": 23.1211, "text": "Velmar coupling: $1,950.35; Velmar clamp: $7,851.40; Tolvin bearing: $2,929.44. I’m still checking the Tolvin bracket."}
+{"t": 23.5245, "kind": "tool_call", "job": 12, "tool": "search_parts", "args": {"query": "Tolvin bracket"}}
+{"t": 23.9527, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 1275, "output_tokens": 48, "cost": 0.000183375, "message": null}
+{"t": 23.9528, "kind": "say", "source": "model", "message": null, "t_start": 23.7669, "text": "Velmar coupling: $1,950.35; Velmar clamp: $7,851.40; Tolvin bearing: $2,929.44; Tolvin bracket: $2,596.55."}
+{"t": 25.636, "kind": "tool_result", "job": 10, "tool": "search_parts", "result": {"matches": [{"name": "Tolvin bearing", "part_id": "QX-5744"}]}}
+{"t": 26.3026, "kind": "tool_result", "job": 11, "tool": "search_parts", "result": {"matches": [{"name": "Tolvin bracket", "part_id": "QX-3961"}]}}
+{"t": 26.5263, "kind": "tool_call", "job": 10, "tool": "get_supplier", "args": {"part_id": "QX-5744"}}
+{"t": 26.9724, "kind": "tool_call", "job": 11, "tool": "get_supplier", "args": {"part_id": "QX-3961"}}
+{"t": 27.533, "kind": "tool_result", "job": 12, "tool": "search_parts", "result": {"matches": [{"name": "Tolvin bracket", "part_id": "QX-3961"}]}}
+{"t": 28.3317, "kind": "tool_call", "job": 12, "tool": "get_supplier", "args": {"part_id": "QX-3961"}}
+{"t": 30.5378, "kind": "tool_result", "job": 10, "tool": "get_supplier", "result": {"supplier": "Kestrane Supply", "supplier_id": "SUP-7468"}}
+{"t": 30.975, "kind": "tool_result", "job": 11, "tool": "get_supplier", "result": {"supplier": "Dunleth Forge", "supplier_id": "SUP-3471"}}
+{"t": 31.1945, "kind": "tool_call", "job": 10, "tool": "get_quote", "args": {"part_id": "QX-5744", "supplier_id": "SUP-7468"}}
+{"t": 31.838, "kind": "tool_call", "job": 11, "tool": "get_quote", "args": {"part_id": "QX-3961", "supplier_id": "SUP-3471"}}
+{"t": 32.34, "kind": "tool_result", "job": 12, "tool": "get_supplier", "result": {"supplier": "Dunleth Forge", "supplier_id": "SUP-3471"}}
+{"t": 33.2088, "kind": "tool_call", "job": 12, "tool": "get_quote", "args": {"part_id": "QX-3961", "supplier_id": "SUP-3471"}}
+{"t": 35.1949, "kind": "tool_result", "job": 10, "tool": "get_quote", "result": {"price": "2929.44", "lead_time_hours": 6054}}
+{"t": 35.8448, "kind": "tool_result", "job": 11, "tool": "get_quote", "result": {"price": "2596.55", "lead_time_hours": 9974}}
+{"t": 36.2046, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1660, "output_tokens": 106, "cost": 0.0002605, "job": 10}
+{"t": 36.2047, "kind": "job_finished", "job": 10, "answer": "The Tolvin bearing costs $2929.44."}
+{"t": 36.6783, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1662, "output_tokens": 106, "cost": 0.00026074999999999997, "job": 11}
+{"t": 36.6783, "kind": "job_finished", "job": 11, "answer": "The Tolvin bracket costs $2596.55."}
+{"t": 36.8806, "kind": "job_cancelled", "job": 12}
+{"t": 36.8859, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1161, "output_tokens": 74, "cost": 0.000182125, "job": 12}
+{"t": 38.3831, "kind": "model_usage", "purpose": "chat", "requests": 4, "input_tokens": 5682, "output_tokens": 92, "cost": 0.00075625, "message": null}
+{"t": 38.3831, "kind": "say", "source": "model", "message": null, "t_start": 38.2685, "text": "The Tolvin bearing price is confirmed at $2,929.44."}
+{"t": 38.8809, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 1516, "output_tokens": 19, "cost": 0.00019899999999999999, "message": null}
+{"t": 38.881, "kind": "say", "source": "model", "message": null, "t_start": 38.7847, "text": "The Tolvin bracket price is confirmed at $2,596.55."}

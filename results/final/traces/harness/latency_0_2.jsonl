@@ -1,0 +1,72 @@
+{"t": 0.0016, "kind": "run", "system": "harness", "script": "latency_0", "replay": 2}
+{"t": 0.0082, "kind": "user_sent", "message": 1, "text": "What does the Velmar coupling cost?", "due": 0.0082}
+{"t": 0.0082, "kind": "user_accepted", "message": 1, "text": "What does the Velmar coupling cost?"}
+{"t": 0.5386, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 512, "output_tokens": 27, "cost": 7.75e-05, "message": 1, "jobs_shown": "0 running, 0 in total"}
+{"t": 0.5387, "kind": "job_started", "job": 1, "question": "What is the cost of the Velmar coupling?"}
+{"t": 0.5388, "kind": "say", "source": "code", "message": 1, "t_start": 0.5388, "text": "Started job 1: What is the cost of the Velmar coupling?"}
+{"t": 0.5413, "kind": "user_sent", "message": 2, "text": "What does the Brask valve cost?", "due": 0.5413}
+{"t": 0.5413, "kind": "user_accepted", "message": 2, "text": "What does the Brask valve cost?"}
+{"t": 1.0227, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 605, "output_tokens": 27, "cost": 8.9125e-05, "message": 2, "jobs_shown": "1 running, 1 in total\nJob 1 [running] What is the cost of the Velmar coupling? (running for 0 s, no result yet)"}
+{"t": 1.0228, "kind": "job_started", "job": 2, "question": "What is the cost of the Brask valve?"}
+{"t": 1.0229, "kind": "say", "source": "code", "message": 2, "t_start": 1.0229, "text": "Started job 2: What is the cost of the Brask valve?"}
+{"t": 1.0241, "kind": "user_sent", "message": 3, "text": "What does the Tolvin bearing cost?", "due": 1.0241}
+{"t": 1.0241, "kind": "user_accepted", "message": 3, "text": "What does the Tolvin bearing cost?"}
+{"t": 1.2655, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Velmar coupling"}}
+{"t": 1.3167, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Velmar coupling", "part_id": "QX-2186"}]}}
+{"t": 1.5098, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 697, "output_tokens": 27, "cost": 0.00010062499999999999, "message": 3, "jobs_shown": "2 running, 2 in total\nJob 1 [running] What is the cost of the Velmar coupling? (running for 1 s, no result yet)\nJob 2 [running] What is the cost of the Brask valve? (running for 0 s, no result yet)"}
+{"t": 1.5099, "kind": "job_started", "job": 3, "question": "What is the cost of the Tolvin bearing?"}
+{"t": 1.5099, "kind": "say", "source": "code", "message": 3, "t_start": 1.5099, "text": "Started job 3: What is the cost of the Tolvin bearing?"}
+{"t": 1.53, "kind": "user_sent", "message": 4, "text": "What does the Orsk flange cost?", "due": 1.53}
+{"t": 1.5301, "kind": "user_accepted", "message": 4, "text": "What does the Orsk flange cost?"}
+{"t": 1.8984, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Brask valve"}}
+{"t": 1.9337, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 789, "output_tokens": 27, "cost": 0.000112125, "message": 4, "jobs_shown": "3 running, 3 in total\nJob 1 [running] What is the cost of the Velmar coupling? (running for 1 s, no result yet)\nJob 2 [running] What is the cost of the Brask valve? (running for 1 s, no result yet)\nJob 3 [running] What is the cost of the Tolvin bearing? (running for 0 s, no result yet)"}
+{"t": 1.9338, "kind": "job_started", "job": 4, "question": "What is the cost of the Orsk flange?"}
+{"t": 1.9338, "kind": "say", "source": "code", "message": 4, "t_start": 1.9338, "text": "Started job 4: What is the cost of the Orsk flange?"}
+{"t": 1.9503, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Brask valve", "part_id": "QX-4943"}]}}
+{"t": 2.0966, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-2186"}}
+{"t": 2.1473, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Dunleth Forge", "supplier_id": "SUP-3471"}}
+{"t": 2.5284, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Tolvin bearing"}}
+{"t": 2.5812, "kind": "tool_result", "job": 3, "tool": "search_parts", "result": {"matches": [{"name": "Tolvin bearing", "part_id": "QX-5744"}]}}
+{"t": 2.7534, "kind": "tool_call", "job": 4, "tool": "search_parts", "args": {"query": "Orsk flange"}}
+{"t": 2.7934, "kind": "tool_call", "job": 2, "tool": "get_supplier", "args": {"part_id": "QX-4943"}}
+{"t": 2.8059, "kind": "tool_result", "job": 4, "tool": "search_parts", "result": {"matches": [{"name": "Orsk flange", "part_id": "QX-2028"}]}}
+{"t": 2.847, "kind": "tool_result", "job": 2, "tool": "get_supplier", "result": {"supplier": "Dunleth Forge", "supplier_id": "SUP-3471"}}
+{"t": 2.934, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-2186", "supplier_id": "SUP-3471"}}
+{"t": 2.9875, "kind": "tool_result", "job": 1, "tool": "get_quote", "result": {"price": "1950.35", "lead_time_hours": 9313}}
+{"t": 3.3276, "kind": "tool_call", "job": 3, "tool": "get_supplier", "args": {"part_id": "QX-5744"}}
+{"t": 3.3786, "kind": "tool_result", "job": 3, "tool": "get_supplier", "result": {"supplier": "Kestrane Supply", "supplier_id": "SUP-7468"}}
+{"t": 3.6342, "kind": "tool_call", "job": 2, "tool": "get_quote", "args": {"part_id": "QX-4943", "supplier_id": "SUP-3471"}}
+{"t": 3.6856, "kind": "tool_result", "job": 2, "tool": "get_quote", "result": {"price": "3028.74", "lead_time_hours": 4657}}
+{"t": 3.8154, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1662, "output_tokens": 109, "cost": 0.00026225, "job": 1}
+{"t": 3.8154, "kind": "job_finished", "job": 1, "answer": "The cost of the Velmar coupling is $1950.35."}
+{"t": 3.8155, "kind": "say", "source": "code", "message": null, "t_start": 3.8155, "text": "Job 1 finished: What is the cost of the Velmar coupling?\n  The cost of the Velmar coupling is $1950.35."}
+{"t": 3.8614, "kind": "tool_call", "job": 4, "tool": "get_supplier", "args": {"part_id": "QX-2028"}}
+{"t": 3.9151, "kind": "tool_result", "job": 4, "tool": "get_supplier", "result": {"supplier": "Ivelot Metals", "supplier_id": "SUP-1791"}}
+{"t": 4.1984, "kind": "tool_call", "job": 3, "tool": "get_quote", "args": {"part_id": "QX-5744", "supplier_id": "SUP-7468"}}
+{"t": 4.2515, "kind": "tool_result", "job": 3, "tool": "get_quote", "result": {"price": "2929.44", "lead_time_hours": 6054}}
+{"t": 4.4042, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1662, "output_tokens": 106, "cost": 0.00026074999999999997, "job": 2}
+{"t": 4.4042, "kind": "job_finished", "job": 2, "answer": "The Brask valve costs $3028.74."}
+{"t": 4.4043, "kind": "say", "source": "code", "message": null, "t_start": 4.4042, "text": "Job 2 finished: What is the cost of the Brask valve?\n  The Brask valve costs $3028.74."}
+{"t": 4.6441, "kind": "tool_call", "job": 4, "tool": "get_quote", "args": {"part_id": "QX-2028", "supplier_id": "SUP-1791"}}
+{"t": 4.6947, "kind": "tool_result", "job": 4, "tool": "get_quote", "result": {"price": "9711.57", "lead_time_hours": 8005}}
+{"t": 5.0239, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1660, "output_tokens": 106, "cost": 0.0002605, "job": 3}
+{"t": 5.0239, "kind": "job_finished", "job": 3, "answer": "The Tolvin bearing costs $2929.44."}
+{"t": 5.0241, "kind": "say", "source": "code", "message": null, "t_start": 5.0241, "text": "Job 3 finished: What is the cost of the Tolvin bearing?\n  The Tolvin bearing costs $2929.44."}
+{"t": 5.5643, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1660, "output_tokens": 106, "cost": 0.0002605, "job": 4}
+{"t": 5.5643, "kind": "job_finished", "job": 4, "answer": "The Orsk flange costs $9711.57."}
+{"t": 5.5644, "kind": "say", "source": "code", "message": null, "t_start": 5.5644, "text": "Job 4 finished: What is the cost of the Orsk flange?\n  The Orsk flange costs $9711.57."}
+{"t": 6.5252, "kind": "probe", "message": 5, "running": 0}
+{"t": 6.5252, "kind": "user_sent", "message": 5, "text": "Hi, are you still there?", "due": 6.5252}
+{"t": 6.5252, "kind": "user_accepted", "message": 5, "text": "Hi, are you still there?"}
+{"t": 7.0094, "kind": "say", "source": "model", "message": 5, "t_start": 7.0094, "text": "Yes, I’m here."}
+{"t": 7.0096, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 1050, "output_tokens": 10, "cost": 0.00013624999999999998, "message": 5, "jobs_shown": "0 running, 4 in total\nJob 1 [finished] What is the cost of the Velmar coupling? -> The cost of the Velmar coupling is $1950.35.\nJob 2 [finished] What is the cost of the Brask valve? -> The Brask valve costs $3028.74.\nJob 3 [finished] What is the cost of the Tolvin bearing? -> The Tolvin bearing costs $2929.44.\nJob 4 [finished] What is the cost of the Orsk flange? -> The Orsk flange costs $9711.57."}
+{"t": 7.3397, "kind": "probe", "message": 6, "running": 0}
+{"t": 7.3397, "kind": "user_sent", "message": 6, "text": "What is 12 times 3?", "due": 7.3397}
+{"t": 7.3398, "kind": "user_accepted", "message": 6, "text": "What is 12 times 3?"}
+{"t": 7.8666, "kind": "say", "source": "model", "message": 6, "t_start": 7.8666, "text": "12 times 3 is 36."}
+{"t": 7.8669, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 1074, "output_tokens": 12, "cost": 0.00014025, "message": 6, "jobs_shown": "0 running, 4 in total\nJob 1 [finished] What is the cost of the Velmar coupling? -> The cost of the Velmar coupling is $1950.35.\nJob 2 [finished] What is the cost of the Brask valve? -> The Brask valve costs $3028.74.\nJob 3 [finished] What is the cost of the Tolvin bearing? -> The Tolvin bearing costs $2929.44.\nJob 4 [finished] What is the cost of the Orsk flange? -> The Orsk flange costs $9711.57."}
+{"t": 8.1786, "kind": "probe", "message": 7, "running": 0}
+{"t": 8.1787, "kind": "user_sent", "message": 7, "text": "Name one primary colour.", "due": 8.1787}
+{"t": 8.1787, "kind": "user_accepted", "message": 7, "text": "Name one primary colour."}
+{"t": 8.6385, "kind": "say", "source": "model", "message": 7, "t_start": 8.6385, "text": "Red is a primary colour."}
+{"t": 8.6386, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 1097, "output_tokens": 10, "cost": 0.000142125, "message": 7, "jobs_shown": "0 running, 4 in total\nJob 1 [finished] What is the cost of the Velmar coupling? -> The cost of the Velmar coupling is $1950.35.\nJob 2 [finished] What is the cost of the Brask valve? -> The Brask valve costs $3028.74.\nJob 3 [finished] What is the cost of the Tolvin bearing? -> The Tolvin bearing costs $2929.44.\nJob 4 [finished] What is the cost of the Orsk flange? -> The Orsk flange costs $9711.57."}

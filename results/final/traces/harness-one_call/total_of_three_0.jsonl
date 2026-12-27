@@ -1,0 +1,75 @@
+{"t": 0.0003, "kind": "run", "system": "harness-one_call", "script": "total_of_three", "replay": 0}
+{"t": 0.008, "kind": "user_sent", "message": 1, "text": "What does the Velmar coupling cost?", "due": 0.008}
+{"t": 0.008, "kind": "user_accepted", "message": 1, "text": "What does the Velmar coupling cost?"}
+{"t": 0.4083, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 497, "output_tokens": 27, "cost": 7.5625e-05, "message": 1, "jobs_shown": "0 running, 0 in total"}
+{"t": 0.4084, "kind": "job_started", "job": 1, "question": "What is the cost of the Velmar coupling?"}
+{"t": 0.5125, "kind": "user_sent", "message": 2, "text": "What does the Brask gasket cost?", "due": 0.508}
+{"t": 0.5126, "kind": "user_accepted", "message": 2, "text": "What does the Brask gasket cost?"}
+{"t": 0.9149, "kind": "say", "source": "model", "message": 1, "t_start": 0.9149, "text": "The lookup for the Velmar coupling’s cost is already running as job 1."}
+{"t": 0.915, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 578, "output_tokens": 21, "cost": 8.274999999999999e-05, "message": 1, "jobs_shown": "1 running, 1 in total\nJob 1 [running] What is the cost of the Velmar coupling? (running for 1 s, no result yet)"}
+{"t": 1.0121, "kind": "user_sent", "message": 3, "text": "What does the Tolvin bracket cost?", "due": 1.008}
+{"t": 1.0121, "kind": "user_accepted", "message": 3, "text": "What does the Tolvin bracket cost?"}
+{"t": 1.2185, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Velmar coupling"}}
+{"t": 1.4439, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 613, "output_tokens": 27, "cost": 9.0125e-05, "message": 2, "jobs_shown": "1 running, 1 in total\nJob 1 [running] What is the cost of the Velmar coupling? (running for 1 s, no result yet)"}
+{"t": 1.4441, "kind": "job_started", "job": 2, "question": "What is the cost of the Brask gasket?"}
+{"t": 1.95, "kind": "say", "source": "model", "message": 2, "t_start": 1.95, "text": "The lookup for the Brask gasket’s cost is already running as job 2."}
+{"t": 1.95, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 693, "output_tokens": 21, "cost": 9.712499999999999e-05, "message": 2, "jobs_shown": "2 running, 2 in total\nJob 1 [running] What is the cost of the Velmar coupling? (running for 2 s, no result yet)\nJob 2 [running] What is the cost of the Brask gasket? (running for 1 s, no result yet)"}
+{"t": 2.2895, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Brask gasket"}}
+{"t": 2.3439, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 728, "output_tokens": 27, "cost": 0.00010449999999999999, "message": 3, "jobs_shown": "2 running, 2 in total\nJob 1 [running] What is the cost of the Velmar coupling? (running for 2 s, no result yet)\nJob 2 [running] What is the cost of the Brask gasket? (running for 1 s, no result yet)"}
+{"t": 2.344, "kind": "job_started", "job": 3, "question": "What is the cost of the Tolvin bracket?"}
+{"t": 2.719, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Velmar coupling", "part_id": "QX-2186"}]}}
+{"t": 2.8694, "kind": "say", "source": "model", "message": 3, "t_start": 2.8694, "text": "The lookup for the Tolvin bracket’s cost is already running as job 3."}
+{"t": 2.8695, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 808, "output_tokens": 21, "cost": 0.0001115, "message": 3, "jobs_shown": "3 running, 3 in total\nJob 1 [running] What is the cost of the Velmar coupling? (running for 2 s, no result yet)\nJob 2 [running] What is the cost of the Brask gasket? (running for 1 s, no result yet)\nJob 3 [running] What is the cost of the Tolvin bracket? (running for 1 s, no result yet)"}
+{"t": 3.0518, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Tolvin bracket"}}
+{"t": 3.4263, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-2186"}}
+{"t": 3.8119, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Brask gasket", "part_id": "QX-2013"}]}}
+{"t": 4.5565, "kind": "tool_result", "job": 3, "tool": "search_parts", "result": {"matches": [{"name": "Tolvin bracket", "part_id": "QX-3961"}]}}
+{"t": 4.5855, "kind": "tool_call", "job": 2, "tool": "get_supplier", "args": {"part_id": "QX-2013"}}
+{"t": 4.933, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Dunleth Forge", "supplier_id": "SUP-3471"}}
+{"t": 5.4456, "kind": "tool_call", "job": 3, "tool": "get_supplier", "args": {"part_id": "QX-3961"}}
+{"t": 5.7282, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-2186", "supplier_id": "SUP-3471"}}
+{"t": 6.0877, "kind": "tool_result", "job": 2, "tool": "get_supplier", "result": {"supplier": "Kestrane Supply", "supplier_id": "SUP-7468"}}
+{"t": 6.9181, "kind": "tool_call", "job": 2, "tool": "get_quote", "args": {"part_id": "QX-2013", "supplier_id": "SUP-7468"}}
+{"t": 6.9481, "kind": "tool_result", "job": 3, "tool": "get_supplier", "result": {"supplier": "Dunleth Forge", "supplier_id": "SUP-3471"}}
+{"t": 7.229, "kind": "tool_result", "job": 1, "tool": "get_quote", "result": {"price": "1950.35", "lead_time_hours": 9313}}
+{"t": 7.79, "kind": "tool_call", "job": 3, "tool": "get_quote", "args": {"part_id": "QX-3961", "supplier_id": "SUP-3471"}}
+{"t": 8.0827, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1662, "output_tokens": 106, "cost": 0.00026074999999999997, "job": 1}
+{"t": 8.0828, "kind": "job_finished", "job": 1, "answer": "The Velmar coupling costs $1950.35."}
+{"t": 8.0828, "kind": "say", "source": "code", "message": null, "t_start": 8.0828, "text": "Job 1 finished: What is the cost of the Velmar coupling?\n  The Velmar coupling costs $1950.35."}
+{"t": 8.4259, "kind": "tool_result", "job": 2, "tool": "get_quote", "result": {"price": "1763.14", "lead_time_hours": 3181}}
+{"t": 9.2008, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1660, "output_tokens": 106, "cost": 0.0002605, "job": 2}
+{"t": 9.2008, "kind": "job_finished", "job": 2, "answer": "The Brask gasket costs $1763.14."}
+{"t": 9.2009, "kind": "say", "source": "code", "message": null, "t_start": 9.2009, "text": "Job 2 finished: What is the cost of the Brask gasket?\n  The Brask gasket costs $1763.14."}
+{"t": 9.2927, "kind": "tool_result", "job": 3, "tool": "get_quote", "result": {"price": "2596.55", "lead_time_hours": 9974}}
+{"t": 10.1008, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1662, "output_tokens": 106, "cost": 0.00026074999999999997, "job": 3}
+{"t": 10.1008, "kind": "job_finished", "job": 3, "answer": "The Tolvin bracket costs $2596.55."}
+{"t": 10.1009, "kind": "say", "source": "code", "message": null, "t_start": 10.1009, "text": "Job 3 finished: What is the cost of the Tolvin bracket?\n  The Tolvin bracket costs $2596.55."}
+{"t": 11.1324, "kind": "user_sent", "message": 4, "text": "What do the three cost in total?", "due": 11.1315}
+{"t": 11.1324, "kind": "user_accepted", "message": 4, "text": "What do the three cost in total?"}
+{"t": 11.7318, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 966, "output_tokens": 37, "cost": 0.00013925, "message": 4, "jobs_shown": "0 running, 3 in total\nJob 1 [finished] What is the cost of the Velmar coupling? -> The Velmar coupling costs $1950.35.\nJob 2 [finished] What is the cost of the Brask gasket? -> The Brask gasket costs $1763.14.\nJob 3 [finished] What is the cost of the Tolvin bracket? -> The Tolvin bracket costs $2596.55."}
+{"t": 11.7319, "kind": "job_started", "job": 4, "question": "What is the total cost of the Velmar coupling, Brask gasket, and Tolvin bracket?"}
+{"t": 12.2518, "kind": "say", "source": "model", "message": 4, "t_start": 12.2518, "text": "The total-cost calculation for the Velmar coupling, Brask gasket, and Tolvin bracket is already running as job 4."}
+{"t": 12.2519, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 1076, "output_tokens": 30, "cost": 0.0001495, "message": 4, "jobs_shown": "1 running, 4 in total\nJob 1 [finished] What is the cost of the Velmar coupling? -> The Velmar coupling costs $1950.35.\nJob 2 [finished] What is the cost of the Brask gasket? -> The Brask gasket costs $1763.14.\nJob 3 [finished] What is the cost of the Tolvin bracket? -> The Tolvin bracket costs $2596.55.\nJob 4 [running] What is the total cost of the Velmar coupling, Brask gasket, and Tolvin bracket? (running for 1 s, no result yet)"}
+{"t": 12.6983, "kind": "tool_call", "job": 4, "tool": "search_parts", "args": {"query": "Velmar coupling"}}
+{"t": 12.6984, "kind": "tool_call", "job": 4, "tool": "search_parts", "args": {"query": "Brask gasket"}}
+{"t": 12.6985, "kind": "tool_call", "job": 4, "tool": "search_parts", "args": {"query": "Tolvin bracket"}}
+{"t": 14.2106, "kind": "tool_result", "job": 4, "tool": "search_parts", "result": {"matches": [{"name": "Velmar coupling", "part_id": "QX-2186"}]}}
+{"t": 14.2108, "kind": "tool_result", "job": 4, "tool": "search_parts", "result": {"matches": [{"name": "Brask gasket", "part_id": "QX-2013"}]}}
+{"t": 14.211, "kind": "tool_result", "job": 4, "tool": "search_parts", "result": {"matches": [{"name": "Tolvin bracket", "part_id": "QX-3961"}]}}
+{"t": 15.271, "kind": "tool_call", "job": 4, "tool": "get_supplier", "args": {"part_id": "QX-2186"}}
+{"t": 15.2713, "kind": "tool_call", "job": 4, "tool": "get_supplier", "args": {"part_id": "QX-2013"}}
+{"t": 15.2715, "kind": "tool_call", "job": 4, "tool": "get_supplier", "args": {"part_id": "QX-3961"}}
+{"t": 16.7808, "kind": "tool_result", "job": 4, "tool": "get_supplier", "result": {"supplier": "Dunleth Forge", "supplier_id": "SUP-3471"}}
+{"t": 16.781, "kind": "tool_result", "job": 4, "tool": "get_supplier", "result": {"supplier": "Kestrane Supply", "supplier_id": "SUP-7468"}}
+{"t": 16.7812, "kind": "tool_result", "job": 4, "tool": "get_supplier", "result": {"supplier": "Dunleth Forge", "supplier_id": "SUP-3471"}}
+{"t": 17.8069, "kind": "tool_call", "job": 4, "tool": "get_quote", "args": {"part_id": "QX-2186", "supplier_id": "SUP-3471"}}
+{"t": 17.807, "kind": "tool_call", "job": 4, "tool": "get_quote", "args": {"part_id": "QX-2013", "supplier_id": "SUP-7468"}}
+{"t": 17.8071, "kind": "tool_call", "job": 4, "tool": "get_quote", "args": {"part_id": "QX-3961", "supplier_id": "SUP-3471"}}
+{"t": 19.3107, "kind": "tool_result", "job": 4, "tool": "get_quote", "result": {"price": "1950.35", "lead_time_hours": 9313}}
+{"t": 19.3109, "kind": "tool_result", "job": 4, "tool": "get_quote", "result": {"price": "1763.14", "lead_time_hours": 3181}}
+{"t": 19.311, "kind": "tool_result", "job": 4, "tool": "get_quote", "result": {"price": "2596.55", "lead_time_hours": 9974}}
+{"t": 20.1638, "kind": "tool_call", "job": 4, "tool": "calculate", "args": {"expression": "1950.35 + 1763.14 + 2596.55"}}
+{"t": 20.164, "kind": "tool_result", "job": 4, "tool": "calculate", "result": "1950.35 + 1763.14 + 2596.55 = 6310.04"}
+{"t": 20.9463, "kind": "model_usage", "purpose": "job", "requests": 5, "input_tokens": 3306, "output_tokens": 323, "cost": 0.00057475, "job": 4}
+{"t": 20.9463, "kind": "job_finished", "job": 4, "answer": "The total cost of the Velmar coupling, Brask gasket, and Tolvin bracket is $6310.04."}
+{"t": 20.9464, "kind": "say", "source": "code", "message": null, "t_start": 20.9464, "text": "Job 4 finished: What is the total cost of the Velmar coupling, Brask gasket, and Tolvin bracket?\n  The total cost of the Velmar coupling, Brask gasket, and Tolvin bracket is $6310.04."}

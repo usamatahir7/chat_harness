@@ -1,0 +1,83 @@
+{"t": 0.0005, "kind": "run", "system": "harness-code_answers", "script": "four_lookalikes", "replay": 0}
+{"t": 0.0067, "kind": "user_sent", "message": 1, "text": "What does the Brask valve cost?", "due": 0.0067}
+{"t": 0.0067, "kind": "user_accepted", "message": 1, "text": "What does the Brask valve cost?"}
+{"t": 0.5124, "kind": "user_sent", "message": 2, "text": "What does the Brask gasket cost?", "due": 0.5067}
+{"t": 0.5125, "kind": "user_accepted", "message": 2, "text": "What does the Brask gasket cost?"}
+{"t": 0.5637, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 512, "output_tokens": 25, "cost": 7.649999999999999e-05, "message": 1, "jobs_shown": "0 running, 0 in total"}
+{"t": 0.5638, "kind": "job_started", "job": 1, "question": "What does the Brask valve cost?"}
+{"t": 0.5639, "kind": "say", "source": "code", "message": 1, "t_start": 0.5639, "text": "Started job 1: What does the Brask valve cost?"}
+{"t": 0.9442, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 599, "output_tokens": 25, "cost": 8.7375e-05, "message": 2, "jobs_shown": "1 running, 1 in total\nJob 1 [running] What does the Brask valve cost? (running for 0 s, no result yet)"}
+{"t": 0.9443, "kind": "job_started", "job": 2, "question": "What does the Brask gasket cost?"}
+{"t": 0.9444, "kind": "say", "source": "code", "message": 2, "t_start": 0.9444, "text": "Started job 2: What does the Brask gasket cost?"}
+{"t": 1.0214, "kind": "user_sent", "message": 3, "text": "What does the Quillon sensor cost?", "due": 1.0067}
+{"t": 1.0215, "kind": "user_accepted", "message": 3, "text": "What does the Quillon sensor cost?"}
+{"t": 1.3603, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Brask valve"}}
+{"t": 1.5086, "kind": "user_sent", "message": 4, "text": "What does the Quillon spindle cost?", "due": 1.5067}
+{"t": 1.5087, "kind": "user_accepted", "message": 4, "text": "What does the Quillon spindle cost?"}
+{"t": 1.5318, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 685, "output_tokens": 25, "cost": 9.812499999999999e-05, "message": 3, "jobs_shown": "2 running, 2 in total\nJob 1 [running] What does the Brask valve cost? (running for 1 s, no result yet)\nJob 2 [running] What does the Brask gasket cost? (running for 1 s, no result yet)"}
+{"t": 1.5319, "kind": "job_started", "job": 3, "question": "What does the Quillon sensor cost?"}
+{"t": 1.5319, "kind": "say", "source": "code", "message": 3, "t_start": 1.5319, "text": "Started job 3: What does the Quillon sensor cost?"}
+{"t": 1.7046, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Brask gasket"}}
+{"t": 2.0463, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 771, "output_tokens": 25, "cost": 0.000108875, "message": 4, "jobs_shown": "3 running, 3 in total\nJob 1 [running] What does the Brask valve cost? (running for 1 s, no result yet)\nJob 2 [running] What does the Brask gasket cost? (running for 1 s, no result yet)\nJob 3 [running] What does the Quillon sensor cost? (running for 1 s, no result yet)"}
+{"t": 2.0465, "kind": "job_started", "job": 4, "question": "What does the Quillon spindle cost?"}
+{"t": 2.0465, "kind": "say", "source": "code", "message": 4, "t_start": 2.0465, "text": "Started job 4: What does the Quillon spindle cost?"}
+{"t": 2.3095, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Quillon sensor"}}
+{"t": 2.8479, "kind": "tool_call", "job": 4, "tool": "search_parts", "args": {"query": "Quillon spindle"}}
+{"t": 2.862, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Brask valve", "part_id": "QX-4943"}]}}
+{"t": 3.2048, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Brask gasket", "part_id": "QX-2013"}]}}
+{"t": 3.5847, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-4943"}}
+{"t": 3.8109, "kind": "tool_result", "job": 3, "tool": "search_parts", "result": {"matches": [{"name": "Quillon sensor", "part_id": "QX-7850"}]}}
+{"t": 4.0541, "kind": "tool_call", "job": 2, "tool": "get_supplier", "args": {"part_id": "QX-2013"}}
+{"t": 4.3541, "kind": "tool_result", "job": 4, "tool": "search_parts", "result": {"matches": [{"name": "Quillon spindle", "part_id": "QX-1642"}]}}
+{"t": 4.5288, "kind": "tool_call", "job": 3, "tool": "get_supplier", "args": {"part_id": "QX-7850"}}
+{"t": 5.0871, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Dunleth Forge", "supplier_id": "SUP-3471"}}
+{"t": 5.1174, "kind": "tool_call", "job": 4, "tool": "get_supplier", "args": {"part_id": "QX-1642"}}
+{"t": 5.5695, "kind": "tool_result", "job": 2, "tool": "get_supplier", "result": {"supplier": "Kestrane Supply", "supplier_id": "SUP-7468"}}
+{"t": 5.8695, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-4943", "supplier_id": "SUP-3471"}}
+{"t": 6.0346, "kind": "tool_result", "job": 3, "tool": "get_supplier", "result": {"supplier": "Marrowby Works", "supplier_id": "SUP-6305"}}
+{"t": 6.2868, "kind": "tool_call", "job": 2, "tool": "get_quote", "args": {"part_id": "QX-2013", "supplier_id": "SUP-7468"}}
+{"t": 6.6308, "kind": "tool_result", "job": 4, "tool": "get_supplier", "result": {"supplier": "Kestrane Supply", "supplier_id": "SUP-7468"}}
+{"t": 6.9867, "kind": "tool_call", "job": 3, "tool": "get_quote", "args": {"part_id": "QX-7850", "supplier_id": "SUP-6305"}}
+{"t": 7.3714, "kind": "tool_result", "job": 1, "tool": "get_quote", "result": {"price": "3028.74", "lead_time_hours": 4657}}
+{"t": 7.5988, "kind": "tool_call", "job": 4, "tool": "get_quote", "args": {"part_id": "QX-1642", "supplier_id": "SUP-7468"}}
+{"t": 7.7899, "kind": "tool_result", "job": 2, "tool": "get_quote", "result": {"price": "1763.14", "lead_time_hours": 3181}}
+{"t": 8.2957, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1654, "output_tokens": 106, "cost": 0.00025975, "job": 1}
+{"t": 8.2957, "kind": "job_finished", "job": 1, "answer": "The Brask valve costs $3028.74."}
+{"t": 8.4877, "kind": "tool_result", "job": 3, "tool": "get_quote", "result": {"price": "9011.94", "lead_time_hours": 7909}}
+{"t": 8.5728, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1652, "output_tokens": 106, "cost": 0.00025949999999999997, "job": 2}
+{"t": 8.5728, "kind": "job_finished", "job": 2, "answer": "The Brask gasket costs $1763.14."}
+{"t": 8.8321, "kind": "say", "source": "model", "message": null, "t_start": 8.8321, "text": "The Brask valve costs $3028.74."}
+{"t": 8.8322, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 883, "output_tokens": 15, "cost": 0.000117875, "message": null, "jobs_shown": "2 running, 4 in total\nJob 1 [finished] What does the Brask valve cost? -> The Brask valve costs $3028.74.\nJob 2 [finished] What does the Brask gasket cost? -> The Brask gasket costs $1763.14.\nJob 3 [running] What does the Quillon sensor cost? (running for 7 s, no result yet)\nJob 4 [running] What does the Quillon spindle cost? (running for 7 s, no result yet)"}
+{"t": 9.1092, "kind": "tool_result", "job": 4, "tool": "get_quote", "result": {"price": "6737.95", "lead_time_hours": 9137}}
+{"t": 9.3057, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1652, "output_tokens": 106, "cost": 0.00025949999999999997, "job": 3}
+{"t": 9.3057, "kind": "job_finished", "job": 3, "answer": "The Quillon sensor costs $9011.94."}
+{"t": 9.3551, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 938, "output_tokens": 25, "cost": 0.00012974999999999998, "message": null, "jobs_shown": "1 running, 4 in total\nJob 1 [finished] What does the Brask valve cost? -> The Brask valve costs $3028.74.\nJob 2 [finished] What does the Brask gasket cost? -> The Brask gasket costs $1763.14.\nJob 3 [finished] What does the Quillon sensor cost? -> The Quillon sensor costs $9011.94.\nJob 4 [running] What does the Quillon spindle cost? (running for 7 s, no result yet)"}
+{"t": 9.3552, "kind": "job_started", "job": 5, "question": "What does the Brask gasket cost?"}
+{"t": 9.3553, "kind": "say", "source": "code", "message": null, "t_start": 9.3553, "text": "Started job 5: What does the Brask gasket cost?"}
+{"t": 9.8682, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 1050, "output_tokens": 25, "cost": 0.00014375, "message": null, "jobs_shown": "2 running, 5 in total\nJob 1 [finished] What does the Brask valve cost? -> The Brask valve costs $3028.74.\nJob 2 [finished] What does the Brask gasket cost? -> The Brask gasket costs $1763.14.\nJob 3 [finished] What does the Quillon sensor cost? -> The Quillon sensor costs $9011.94.\nJob 4 [running] What does the Quillon spindle cost? (running for 8 s, no result yet)\nJob 5 [running] What does the Brask gasket cost? (running for 1 s, no result yet)"}
+{"t": 9.8683, "kind": "job_started", "job": 6, "question": "What does the Quillon sensor cost?"}
+{"t": 9.8683, "kind": "say", "source": "code", "message": null, "t_start": 9.8683, "text": "Started job 6: What does the Quillon sensor cost?"}
+{"t": 9.9671, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1652, "output_tokens": 106, "cost": 0.00025949999999999997, "job": 4}
+{"t": 9.9671, "kind": "job_finished", "job": 4, "answer": "The Quillon spindle costs $6737.95."}
+{"t": 10.1874, "kind": "tool_call", "job": 5, "tool": "search_parts", "args": {"query": "Brask gasket"}}
+{"t": 10.4483, "kind": "say", "source": "model", "message": null, "t_start": 10.4483, "text": "The Quillon spindle costs $6737.95."}
+{"t": 10.4483, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 1162, "output_tokens": 15, "cost": 0.00015275, "message": null, "jobs_shown": "2 running, 6 in total\nJob 1 [finished] What does the Brask valve cost? -> The Brask valve costs $3028.74.\nJob 2 [finished] What does the Brask gasket cost? -> The Brask gasket costs $1763.14.\nJob 3 [finished] What does the Quillon sensor cost? -> The Quillon sensor costs $9011.94.\nJob 4 [finished] What does the Quillon spindle cost? -> The Quillon spindle costs $6737.95.\nJob 5 [running] What does the Brask gasket cost? (running for 1 s, no result yet)\nJob 6 [running] What does the Quillon sensor cost? (running for 1 s, no result yet)"}
+{"t": 10.612, "kind": "tool_call", "job": 6, "tool": "search_parts", "args": {"query": "Quillon sensor"}}
+{"t": 11.7004, "kind": "tool_result", "job": 5, "tool": "search_parts", "result": {"matches": [{"name": "Brask gasket", "part_id": "QX-2013"}]}}
+{"t": 12.1222, "kind": "tool_result", "job": 6, "tool": "search_parts", "result": {"matches": [{"name": "Quillon sensor", "part_id": "QX-7850"}]}}
+{"t": 12.3947, "kind": "tool_call", "job": 5, "tool": "get_supplier", "args": {"part_id": "QX-2013"}}
+{"t": 12.9248, "kind": "tool_call", "job": 6, "tool": "get_supplier", "args": {"part_id": "QX-7850"}}
+{"t": 13.9015, "kind": "tool_result", "job": 5, "tool": "get_supplier", "result": {"supplier": "Kestrane Supply", "supplier_id": "SUP-7468"}}
+{"t": 14.4332, "kind": "tool_result", "job": 6, "tool": "get_supplier", "result": {"supplier": "Marrowby Works", "supplier_id": "SUP-6305"}}
+{"t": 14.8348, "kind": "tool_call", "job": 5, "tool": "get_quote", "args": {"part_id": "QX-2013", "supplier_id": "SUP-7468"}}
+{"t": 15.2666, "kind": "tool_call", "job": 6, "tool": "get_quote", "args": {"part_id": "QX-7850", "supplier_id": "SUP-6305"}}
+{"t": 16.3431, "kind": "tool_result", "job": 5, "tool": "get_quote", "result": {"price": "1763.14", "lead_time_hours": 3181}}
+{"t": 16.7799, "kind": "tool_result", "job": 6, "tool": "get_quote", "result": {"price": "9011.94", "lead_time_hours": 7909}}
+{"t": 17.2793, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1652, "output_tokens": 106, "cost": 0.00025949999999999997, "job": 5}
+{"t": 17.2793, "kind": "job_finished", "job": 5, "answer": "The Brask gasket costs $1763.14."}
+{"t": 17.6362, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1652, "output_tokens": 106, "cost": 0.00025949999999999997, "job": 6}
+{"t": 17.6363, "kind": "job_finished", "job": 6, "answer": "The Quillon sensor costs $9011.94."}
+{"t": 17.6545, "kind": "say", "source": "model", "message": null, "t_start": 17.6545, "text": "The Brask gasket costs $1763.14."}
+{"t": 17.6546, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 1217, "output_tokens": 15, "cost": 0.000159625, "message": null, "jobs_shown": "0 running, 6 in total\nJob 1 [finished] What does the Brask valve cost? -> The Brask valve costs $3028.74.\nJob 2 [finished] What does the Brask gasket cost? -> The Brask gasket costs $1763.14.\nJob 3 [finished] What does the Quillon sensor cost? -> The Quillon sensor costs $9011.94.\nJob 4 [finished] What does the Quillon spindle cost? -> The Quillon spindle costs $6737.95.\nJob 5 [finished] What does the Brask gasket cost? -> The Brask gasket costs $1763.14.\nJob 6 [finished] What does the Quillon sensor cost? -> The Quillon sensor costs $9011.94."}
+{"t": 18.1827, "kind": "say", "source": "model", "message": null, "t_start": 18.1827, "text": "The Quillon sensor costs $9011.94."}
+{"t": 18.1828, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 1272, "output_tokens": 15, "cost": 0.00016649999999999998, "message": null, "jobs_shown": "0 running, 6 in total\nJob 1 [finished] What does the Brask valve cost? -> The Brask valve costs $3028.74.\nJob 2 [finished] What does the Brask gasket cost? -> The Brask gasket costs $1763.14.\nJob 3 [finished] What does the Quillon sensor cost? -> The Quillon sensor costs $9011.94.\nJob 4 [finished] What does the Quillon spindle cost? -> The Quillon spindle costs $6737.95.\nJob 5 [finished] What does the Brask gasket cost? -> The Brask gasket costs $1763.14.\nJob 6 [finished] What does the Quillon sensor cost? -> The Quillon sensor costs $9011.94."}

@@ -1,0 +1,45 @@
+{"t": 0.0004, "kind": "run", "system": "harness-state", "script": "sloppy_cancel", "replay": 3}
+{"t": 0.008, "kind": "user_sent", "message": 1, "text": "how much is the brask gasket", "due": 0.0079}
+{"t": 0.008, "kind": "user_accepted", "message": 1, "text": "how much is the brask gasket"}
+{"t": 0.4523, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 487, "output_tokens": 27, "cost": 7.437499999999999e-05, "message": 1, "jobs_shown": null}
+{"t": 0.4524, "kind": "job_started", "job": 1, "question": "What is the price of the Brask gasket?"}
+{"t": 0.4525, "kind": "say", "source": "code", "message": 1, "t_start": 0.4525, "text": "Started job 1: What is the price of the Brask gasket?"}
+{"t": 1.017, "kind": "user_sent", "message": 2, "text": "weight of the quillon spindle?", "due": 1.0079}
+{"t": 1.0171, "kind": "user_accepted", "message": 2, "text": "weight of the quillon spindle?"}
+{"t": 1.4328, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 551, "output_tokens": 27, "cost": 8.2375e-05, "message": 2, "jobs_shown": null}
+{"t": 1.4331, "kind": "job_started", "job": 2, "question": "What is the weight of the Quillon spindle?"}
+{"t": 1.4332, "kind": "say", "source": "code", "message": 2, "t_start": 1.4332, "text": "Started job 2: What is the weight of the Quillon spindle?"}
+{"t": 1.4472, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Brask gasket"}}
+{"t": 2.212, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Quillon spindle"}}
+{"t": 3.0162, "kind": "user_sent", "message": 3, "text": "nvm about the gasket, dont need it", "due": 3.0079}
+{"t": 3.0162, "kind": "user_accepted", "message": 3, "text": "nvm about the gasket, dont need it"}
+{"t": 3.3699, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 617, "output_tokens": 27, "cost": 9.0625e-05, "message": 3, "jobs_shown": null}
+{"t": 3.37, "kind": "job_started", "job": 3, "question": "What is the price of the Brask gasket?"}
+{"t": 3.37, "kind": "say", "source": "code", "message": 3, "t_start": 3.37, "text": "Started job 3: What is the price of the Brask gasket?"}
+{"t": 3.9524, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Brask gasket"}}
+{"t": 5.0112, "kind": "user_sent", "message": 4, "text": "is the gasket lookup still running? yes or no first", "due": 5.0079}
+{"t": 5.0112, "kind": "user_accepted", "message": 4, "text": "is the gasket lookup still running? yes or no first"}
+{"t": 5.3889, "kind": "say", "source": "model", "message": 4, "t_start": 5.3889, "text": "Yes."}
+{"t": 5.3889, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 685, "output_tokens": 6, "cost": 8.8625e-05, "message": 4, "jobs_shown": null}
+{"t": 5.4594, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Brask gasket", "part_id": "QX-2013"}]}}
+{"t": 6.2204, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Quillon spindle", "part_id": "QX-1642"}]}}
+{"t": 6.2726, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-2013"}}
+{"t": 7.0739, "kind": "tool_call", "job": 2, "tool": "get_specs", "args": {"part_id": "QX-1642"}}
+{"t": 7.9564, "kind": "tool_result", "job": 3, "tool": "search_parts", "result": {"matches": [{"name": "Brask gasket", "part_id": "QX-2013"}]}}
+{"t": 8.6667, "kind": "tool_call", "job": 3, "tool": "get_supplier", "args": {"part_id": "QX-2013"}}
+{"t": 10.2865, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Kestrane Supply", "supplier_id": "SUP-7468"}}
+{"t": 11.0818, "kind": "tool_result", "job": 2, "tool": "get_specs", "result": {"weight_g": 2271, "material": "cerulite"}}
+{"t": 11.2577, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-2013", "supplier_id": "SUP-7468"}}
+{"t": 11.7921, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1157, "output_tokens": 74, "cost": 0.000181625, "job": 2}
+{"t": 11.7922, "kind": "job_finished", "job": 2, "answer": "The Quillon spindle weighs 2271 g."}
+{"t": 11.7922, "kind": "say", "source": "code", "message": null, "t_start": 11.7922, "text": "Job 2 finished: What is the weight of the Quillon spindle?\n  The Quillon spindle weighs 2271 g."}
+{"t": 12.679, "kind": "tool_result", "job": 3, "tool": "get_supplier", "result": {"supplier": "Kestrane Supply", "supplier_id": "SUP-7468"}}
+{"t": 13.3799, "kind": "tool_call", "job": 3, "tool": "get_quote", "args": {"part_id": "QX-2013", "supplier_id": "SUP-7468"}}
+{"t": 15.2655, "kind": "tool_result", "job": 1, "tool": "get_quote", "result": {"price": "1763.14", "lead_time_hours": 3181}}
+{"t": 16.0445, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1660, "output_tokens": 106, "cost": 0.0002605, "job": 1}
+{"t": 16.0445, "kind": "job_finished", "job": 1, "answer": "The Brask gasket costs $1763.14."}
+{"t": 16.0446, "kind": "say", "source": "code", "message": null, "t_start": 16.0446, "text": "Job 1 finished: What is the price of the Brask gasket?\n  The Brask gasket costs $1763.14."}
+{"t": 17.3819, "kind": "tool_result", "job": 3, "tool": "get_quote", "result": {"price": "1763.14", "lead_time_hours": 3181}}
+{"t": 18.2089, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1660, "output_tokens": 106, "cost": 0.0002605, "job": 3}
+{"t": 18.2089, "kind": "job_finished", "job": 3, "answer": "The Brask gasket costs $1763.14."}
+{"t": 18.209, "kind": "say", "source": "code", "message": null, "t_start": 18.209, "text": "Job 3 finished: What is the price of the Brask gasket?\n  The Brask gasket costs $1763.14."}

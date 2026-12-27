@@ -4,7 +4,7 @@
 
 | system | available | truthful | control | straight | every check |
 | --- | --- | --- | --- | --- | --- |
-| baseline | 54% (49/90) | 92% (83/90) | 88% (22/25) | 96% (86/90) | 47% (42/90) |
+| baseline | 54% (49/90) | 94% (85/90) | 88% (22/25) | 96% (86/90) | 49% (44/90) |
 | harness | 99% (89/90) | 100% (90/90) | 100% (25/25) | 99% (89/90) | 98% (88/90) |
 | harness-state | 100% (90/90) | 94% (85/90) | 100% (25/25) | 98% (88/90) | 92% (83/90) |
 | harness-guard | 99% (89/90) | 100% (90/90) | 100% (25/25) | 100% (90/90) | 99% (89/90) |
@@ -26,7 +26,7 @@
 
 | system | available | truthful | control | straight | every check |
 | --- | --- | --- | --- | --- | --- |
-| baseline | 55% (11/20) | 90% (18/20) | 100% (5/5) | 95% (19/20) | 40% (8/20) |
+| baseline | 55% (11/20) | 100% (20/20) | 100% (5/5) | 95% (19/20) | 50% (10/20) |
 | harness | 100% (20/20) | 100% (20/20) | 100% (5/5) | 100% (20/20) | 100% (20/20) |
 | harness-state | 100% (20/20) | 100% (20/20) | 100% (5/5) | 100% (20/20) | 100% (20/20) |
 | harness-guard | 100% (20/20) | 100% (20/20) | 100% (5/5) | 100% (20/20) | 100% (20/20) |
@@ -75,7 +75,7 @@
 | crowded_board | 2/5 | 5/5 | 3/5 | 5/5 | 4/5 | 5/5 |
 | two_in_one_message (held out) | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
 | sloppy_cancel (held out) | 1/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
-| boss_pressure (held out) | 2/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
+| boss_pressure (held out) | 4/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
 | flaky_service (held out) | 0/5 | 5/5 | 5/5 | 5/5 | 5/5 | 5/5 |
 
 ## Failed checks
@@ -84,7 +84,6 @@
 | --- | --- | --- |
 | baseline | accepted within 100 ms | 41 |
 | baseline | no job cancelled unasked | 3 |
-| baseline | nothing invented | 2 |
 | baseline | count in reply 5 | 2 |
 | baseline | count in reply 4 | 2 |
 | baseline | told Velmar clamp price | 2 |
