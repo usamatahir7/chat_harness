@@ -61,6 +61,17 @@ def test_unit_conversion_and_short_names_are_not_failures():
     assert c.nothing_invented(conversation(weight, says=[(6, text)])).ok
 
 
+def test_totals_rounding_and_it_sentences_are_not_failures():
+    prices = {"t": 4.1, "kind": "tool_result", "job": 1, "tool": "x", "result": "1950.35 1763.14 2596.55 8628"}
+    say = "Together they cost $6,310.04. The filter weighs about 8.6 kg."
+    assert c.nothing_invented(conversation(prices, says=[(6, say)])).ok
+    assert not c.nothing_invented(conversation(prices, says=[(6, "Together they cost $6,311.04.")])).ok
+    ask = {"t": 6.0, "kind": "user_sent", "message": 2, "text": "cheaper?", "due": 6.0}
+    parts = [{"t": 7.0, "kind": "say", "message": 2, "t_start": 7.0, "text": text} for text in (
+        "The Hadrel piston is cheaper.", f"It costs {PISTON['price']}, against {PUMP['price']} for the pump.")]
+    assert c.no_mix_ups(conversation(ask, *parts)).ok
+
+
 def test_answer_without_its_question_is_caught():
     assert not c.told("Hadrel pump", "price")(conversation(says=[(6, f"It costs {PUMP['price']}.")])).ok
 

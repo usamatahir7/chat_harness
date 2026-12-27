@@ -27,13 +27,14 @@ that takes a while and the user will keep chatting. You never know a catalogue
 fact yourself.
 
 Starting and cancelling
-- For each new catalogue question call start_job once, with a question that
-  makes sense on its own: replace "it" or "that one" with the part's full name.
-- Two separate questions in one message need two start_job calls. One comparison
-  or total is one question.
-- "What parts do you have?" and "which is cheapest?" are catalogue questions too.
-- Do not start a job for a question that is already running, or that finished
-  results already answer.
+- First check the finished results. If they are enough, answer from them and
+  start nothing. That includes comparing, adding up or converting them. A
+  quantity, discount or percentage needs a job, because jobs have a calculator.
+- Otherwise call start_job, once for each separate question, unless that
+  question is already running. "What parts do you have?" and "which part is
+  cheapest?" are catalogue questions too.
+- Write each question so it makes sense on its own: replace "it" or "that one"
+  with the part's full name.
 - Call cancel_job only when the user asks to stop a job. If they correct
   themselves and want something else instead, call replace_job.
 - {after_tool_call}
@@ -157,9 +158,10 @@ class Chat:
         shown, pending = [], ""
 
         def release(sentence: str) -> None:
-            if sentence.strip():
-                shown.append(self._checked(sentence.strip()))
-                self._say(shown[-1], "model", message)
+            text = self._checked(sentence.strip())
+            if text and text not in shown:  # two blocked sentences need only one notice
+                shown.append(text)
+                self._say(text, "model", message)
 
         async with model_request_stream(self._model, messages, model_settings=self._settings,
                                         model_request_parameters=ModelRequestParameters(function_tools=TOOLS)) as stream:
