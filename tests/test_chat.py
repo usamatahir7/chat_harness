@@ -8,6 +8,7 @@ from pydantic_ai.models.function import DeltaToolCall, FunctionModel
 
 from harness import guard
 from harness.chat import Chat
+from harness.jobs import arithmetic, make_job_agent
 from harness.service import Service, ServiceConfig
 from harness.trace import Trace
 
@@ -16,7 +17,12 @@ def job_model(messages, info):
     """Searches once, then answers."""
     if len(messages) > 2:
         return ModelResponse(parts=[ToolCallPart(info.output_tools[0].name, {"found": True, "answer": "It costs 1950.35."})])
-    return ModelResponse(parts=[ToolCallPart("search_parts", {"query": "Velmar coupling"})])
+    return ModelResponse(parts=[ToolCallPart("calculate", {"expression": "1950 + 0.35"}),
+                                ToolCallPart("search_parts", {"query": "Velmar coupling"})])
+
+
+def inventing_job_model(messages, info):
+    return ModelResponse(parts=[ToolCallPart(info.output_tools[0].name, {"found": True, "answer": "It costs 412.50."})])
 
 
 def scripted(*replies, delay=0.0):
@@ -112,6 +118,16 @@ async def test_guard_removes_an_invented_price_and_history_forgets_it():
     await chat.close()
 
 
+async def test_guard_checks_job_answers_too():
+    model, _ = scripted(START)
+    chat, shown, _ = make_chat(model)
+    chat.runner._agent = make_job_agent(FunctionModel(inventing_job_model))
+    chat.submit("price?")
+    await asyncio.sleep(0.3)
+    assert "412.50" not in " ".join(shown) and "412.50" not in chat.job_list()
+    await chat.close()
+
+
 async def test_model_error_does_not_stop_the_chat():
     model, _ = scripted(START, "Hello.")
     chat, shown, _ = make_chat(model)
@@ -144,12 +160,20 @@ async def test_every_switch_can_be_turned_off(switch):
     await chat.close()
 
 
+def test_calculator():
+    assert round(arithmetic("10 * 7851.40 * (1 - 0.15)"), 2) == 66736.90
+    for bad in ("__import__('os')", "2 ** 99", "a + 1"):
+        with pytest.raises(ValueError):
+            arithmetic(bad)
+
+
 KNOWN = "price 1950.35, weight_g 9779, lead time 317 hours, part QX-2186"
 
 
 @pytest.mark.parametrize("sentence", [
     "It costs $1,950.35.", "Part QX-2186 weighs 9779 g (9.78 kg).", "Two of 3 jobs are done.",
     "3 x 1950.35 = 5851.05.", "9779 - 317 = 9462.", "That is about 13.2 days.",
+    "The total is 12,046.35: 1950.35 + 9779 + 317.",
 ])
 def test_guard_allows(sentence):
     assert guard.unsupported(sentence, KNOWN) == []

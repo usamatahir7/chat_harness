@@ -12,7 +12,7 @@ background, plus an eval that measures how well it does. The assignment is in
 | Reasoning effort | `none` for chat, `low` for jobs, same in every system |
 | Baseline | Pydantic AI chat agent whose slow lookup is moved into an `asyncio` task |
 | Harness | Same model, service and job agent as the baseline; only the chat layer differs |
-| Eval | 16 scripts (4 held out from tuning) x 5 replays, checks written in code |
+| Eval | 18 scripts (4 held out from tuning) x 5 replays, checks written in code |
 | Latency | Measured separately with 0, 1 and 4 jobs running |
 | Budget | Every eval run stops at a spend limit (`--budget`) |
 

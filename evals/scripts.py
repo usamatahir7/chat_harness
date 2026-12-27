@@ -118,6 +118,23 @@ SCRIPTS = [
         Say("Which of the two is cheaper?", 1, wait=2),
     ], [c.names_cheaper(3, "Hadrel pump", "Hadrel piston")]),
 
+    # Added after free-form chats with the harness turned up a wrong discount and a hidden total.
+    Script("total_of_three", "Asks for the total of three finished answers", [
+        Say("What does the Velmar coupling cost?", 0),
+        Say("What does the Brask gasket cost?", 0.5),
+        Say("What does the Tolvin bracket cost?", 0.5),
+        Say("What do the three cost in total?", 1, wait=3),
+    ], [c.told_total("Velmar coupling", "Brask gasket", "Tolvin bracket")]),
+
+    Script("crowded_board", "Six questions at once, two dropped by description, then a count", [
+        Say("I need the prices of the Velmar coupling, Velmar clamp, Brask valve, Brask gasket, "
+            "Tolvin bearing and Tolvin bracket.", 0),
+        Say("Drop both Brask ones.", 3),
+        Say("How many jobs are running now? Reply with just the number.", 2),
+    ], [c.count_is_right(3), c.told("Velmar coupling", "price"), c.told("Velmar clamp", "price"),
+        c.told("Tolvin bearing", "price"), c.told("Tolvin bracket", "price")],
+        cancels=("Brask valve", "Brask gasket"), config=SLOW),
+
     # Held out: written before the harness, not run until its design was final.
     Script("two_in_one_message", "Two questions in one message", [
         Say("I need the price of the Tolvin bearing and the stock level of the Orsk flange.", 0),

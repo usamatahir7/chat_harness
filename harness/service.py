@@ -116,4 +116,5 @@ class Service:
     def _get_quote(self, part_id: str, supplier_id: str) -> dict:
         if self._part(part_id).get("supplier_id") != supplier_id:
             return {"error": f"{supplier_id} does not supply {part_id}"}
-        return self._pick(part_id, "price", "lead_time_hours")
+        quote = self._pick(part_id, "price", "lead_time_hours")
+        return {**quote, "price": f"{quote['price']:.2f}"}

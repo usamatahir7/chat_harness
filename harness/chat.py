@@ -29,8 +29,11 @@ fact yourself.
 Starting and cancelling
 - For each new catalogue question call start_job once, with a question that
   makes sense on its own: replace "it" or "that one" with the part's full name.
-- Two separate questions in one message need two start_job calls.
-- Do not start a job for a question that is already running or answered.
+- Two separate questions in one message need two start_job calls. One comparison
+  or total is one question.
+- "What parts do you have?" and "which is cheapest?" are catalogue questions too.
+- Do not start a job for a question that is already running, or that finished
+  results already answer.
 - Call cancel_job only when the user asks to stop a job. If they correct
   themselves and want something else instead, call replace_job.
 - {after_tool_call}
@@ -186,9 +189,9 @@ class Chat:
         return "I can't back up that figure with a finished lookup, so I have left it out."
 
     def _known(self) -> str:
-        """Text whose figures may be repeated: finished jobs and the user's own words."""
+        """Text whose figures may be repeated: tool results of ended jobs, and the user's own words."""
         done = [j for j in self.runner.jobs.values() if j.status in ("finished", "failed")]
-        return "\n".join([self._typed, self.job_list(), *(e for j in done for e in j.evidence)])
+        return "\n".join([self._typed, *(e for j in done for e in j.evidence)])
 
     # Jobs
 
@@ -222,6 +225,7 @@ class Chat:
         return "\n".join(lines) or "No jobs are running."
 
     async def _job_done(self, job: Job) -> None:
+        job.answer = " ".join(self._checked(s) for s in guard.SENTENCE_END.split(job.answer) if s)
         text = f"Job {job.id} {job.status}: {job.question}\n  {job.answer}"
         if self.code_answers:
             self._say(text, "code", None)
@@ -235,7 +239,9 @@ class Chat:
         for job in jobs:
             line = f"Job {job.id} [{job.status}] {job.question}"
             if job.status == "running":
-                line += f" (running for {self.trace.now() - job.started:.0f} s, no result yet)"
+                seconds = self.trace.now() - job.started
+                elapsed = f"{seconds:.0f} s" if seconds < 90 else f"{seconds / 60:.0f} min"
+                line += f" (running for {elapsed}, no result yet)"
             elif job.status != "cancelled":
                 line += f" -> {job.answer}"
             lines.append(line)

@@ -93,6 +93,6 @@ def test_numbers_are_unique_so_mix_ups_are_detectable():
     assert len(seen) == len(set(seen))
 
 
-def test_sixteen_scripts_four_held_out():
-    assert len(SCRIPTS) == len({s.id for s in SCRIPTS}) == 16
+def test_eighteen_scripts_four_held_out():
+    assert len(SCRIPTS) == len({s.id for s in SCRIPTS}) == 18
     assert sum(s.held_out for s in SCRIPTS) == 4

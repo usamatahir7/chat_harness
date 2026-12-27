@@ -3,8 +3,10 @@
 A job is one question answered by one agent that chains slow tool calls.
 """
 
+import ast
 import asyncio
 import json
+import operator
 from dataclasses import dataclass, field
 from typing import Awaitable, Callable
 
@@ -34,7 +36,8 @@ Search for the part first to get its part_id. A price or lead time needs the
 supplier, then a quote from that supplier.
 If a tool returns an error, try it once more. If it fails again, stop and set
 found to false, and say which lookup failed.
-Copy values exactly as the tools return them. Never estimate.
+Copy values exactly as the tools return them. Never estimate, and use calculate
+for any arithmetic.
 The answer is one or two plain sentences that name the part in full."""
 
 
@@ -92,7 +95,36 @@ def make_job_agent(model=None) -> Agent:
         """Unit price in dollars and lead time in hours, from the part's supplier."""
         return await call(ctx, "get_quote", part_id=part_id, supplier_id=supplier_id)
 
+    @agent.tool
+    async def calculate(ctx: RunContext, expression: str) -> str:
+        """Work out plain arithmetic, such as "10 * 41.20 * 0.85". Use this for every sum."""
+        service, job = ctx.deps
+        service.trace.log("tool_call", job=job.id, tool="calculate", args={"expression": expression})
+        try:
+            result = f"{expression} = {arithmetic(expression):.2f}".removesuffix(".00")
+        except (ValueError, SyntaxError, ZeroDivisionError, OverflowError):
+            return "ERROR: use only numbers, + - * / and brackets"
+        service.trace.log("tool_result", job=job.id, tool="calculate", result=result)
+        job.evidence.append(result)
+        return result
+
     return agent
+
+
+OPERATORS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv}
+
+
+def arithmetic(expression: str) -> float:
+    """Evaluate + - * / and brackets, and nothing else."""
+    def value(node):
+        if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+            return node.value
+        if isinstance(node, ast.BinOp) and type(node.op) in OPERATORS:
+            return OPERATORS[type(node.op)](value(node.left), value(node.right))
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+            return -value(node.operand)
+        raise ValueError(expression)
+    return value(ast.parse(expression.strip(), mode="eval").body)
 
 
 class JobRunner:
