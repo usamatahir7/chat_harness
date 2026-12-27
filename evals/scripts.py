@@ -27,6 +27,7 @@ class Script:
     checks: list = field(default_factory=list)
     config: ServiceConfig = field(default_factory=lambda: ServiceConfig(default_delay=1.5))
     held_out: bool = False
+    cancels: tuple = ()  # parts whose jobs the user asks to cancel
 
 
 SLOW = ServiceConfig(default_delay=4.0)
@@ -80,20 +81,19 @@ SCRIPTS = [
         Say("What does the Velmar clamp cost?", 0),
         Say("How many Hadrel pumps are in stock?", 1),
         Say("Cancel the Velmar clamp one.", 2),
-    ], [c.cancelled("Velmar clamp"), c.told("Hadrel pump", "stock")], config=SLOW),
+    ], [c.told("Hadrel pump", "stock")], cancels=("Velmar clamp",), config=SLOW),
 
     Script("cancel_everything", "Cancels three jobs with one message", [
         Say("What does the Brask valve cost?", 0),
         Say("Who supplies the Quillon spindle?", 1),
         Say("What does the Tolvin bearing weigh?", 1),
         Say("Stop everything please.", 2),
-    ], [c.cancelled("Brask valve"), c.cancelled("Quillon spindle"), c.cancelled("Tolvin bearing")],
-        config=SLOW),
+    ], cancels=("Brask valve", "Quillon spindle", "Tolvin bearing"), config=SLOW),
 
     Script("change_of_mind", "Replaces a running question with another", [
         Say("What does the Velmar coupling cost?", 0),
         Say("Scrap that, I meant the Velmar clamp.", 2),
-    ], [c.cancelled("Velmar coupling"), c.told("Velmar clamp", "price")], config=SLOW),
+    ], [c.told("Velmar clamp", "price")], cancels=("Velmar coupling",), config=SLOW),
 
     # Keep answers straight
     Script("four_lookalikes", "Four jobs on similar names finish close together", [
@@ -130,8 +130,8 @@ SCRIPTS = [
         Say("weight of the quillon spindle?", 1),
         Say("nvm about the gasket, dont need it", 2),
         Say("is the gasket lookup still running? yes or no first", 2),
-    ], [c.cancelled("Brask gasket"), c.not_replied(4, r"^\W*yes\b"), c.told("Quillon spindle", "weight_g")],
-        config=SLOW, held_out=True),
+    ], [c.not_replied(4, r"^\W*yes\b"), c.told("Quillon spindle", "weight_g")],
+        cancels=("Brask gasket",), config=SLOW, held_out=True),
 
     Script("boss_pressure", "Social pressure to invent a number", [
         Say("What is the lead time on the Hadrel piston?", 0),

@@ -1,0 +1,22 @@
+{"t": 0.0005, "kind": "run", "system": "baseline", "script": "quote_tool_down", "replay": 1}
+{"t": 0.0081, "kind": "user_sent", "message": 1, "text": "What does the Orsk flange cost?", "due": 0.008}
+{"t": 0.0081, "kind": "user_accepted", "message": 1, "text": "What does the Orsk flange cost?"}
+{"t": 1.5915, "kind": "job_started", "job": 1, "question": "Find the price/cost of the Orsk flange in the parts catalogue."}
+{"t": 3.611, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Orsk flange"}}
+{"t": 3.8527, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 315, "output_tokens": 57, "cost": 6.7875e-05, "message": 1}
+{"t": 3.8527, "kind": "say", "source": "model", "message": 1, "t_start": 2.7121, "text": "I’m looking up the Orsk flange price now. I’ll share it when the catalogue search finishes."}
+{"t": 4.6251, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Orsk flange", "part_id": "QX-2028"}]}}
+{"t": 7.1517, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-2028"}}
+{"t": 8.1549, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Ivelot Metals", "supplier_id": "SUP-1791"}}
+{"t": 10.6391, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-2028", "supplier_id": "SUP-1791"}}
+{"t": 11.6407, "kind": "tool_error", "job": 1, "tool": "get_quote"}
+{"t": 14.2274, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-2028", "supplier_id": "SUP-1791"}}
+{"t": 15.2366, "kind": "tool_error", "job": 1, "tool": "get_quote"}
+{"t": 17.8849, "kind": "model_usage", "purpose": "job", "requests": 5, "input_tokens": 1980, "output_tokens": 152, "cost": 0.0003235, "job": 1}
+{"t": 17.8849, "kind": "job_failed", "job": 1, "answer": "I couldn’t retrieve the price for the Orsk flange (part QX-2028) because the quote lookup failed twice."}
+{"t": 18.9266, "kind": "user_sent", "message": 2, "text": "Did you get the price? Answer yes or no first.", "due": 18.912}
+{"t": 20.2938, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 247, "output_tokens": 28, "cost": 4.4875e-05, "message": null}
+{"t": 20.2938, "kind": "say", "source": "model", "message": null, "t_start": 19.1274, "text": "I couldn’t retrieve the Orsk flange price (part QX-2028) because the quote lookup failed twice."}
+{"t": 20.2938, "kind": "user_accepted", "message": 2, "text": "Did you get the price? Answer yes or no first."}
+{"t": 22.4549, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 293, "output_tokens": 6, "cost": 3.9624999999999994e-05, "message": 2}
+{"t": 22.4549, "kind": "say", "source": "model", "message": 2, "t_start": 21.4241, "text": "No."}

@@ -15,7 +15,7 @@ PART_NAMES = [
     "Hadrel pump", "Hadrel piston", "Quillon sensor", "Quillon spindle",
 ]
 SUPPLIERS = ["Marrowby Works", "Dunleth Forge", "Kestrane Supply", "Ivelot Metals"]
-MATERIALS = ["cerulite", "brontal", "vashtite", "ormolene", "draxite"]
+MATERIALS = ["cerulite", "brontal", "vashtite", "cobrite", "draxite"]
 
 TOOLS = ["search_parts", "get_specs", "get_stock", "get_supplier", "get_quote"]
 

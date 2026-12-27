@@ -93,10 +93,7 @@ class Run:
 # Checks that apply to every run
 
 def universal(run: Run) -> list[Result]:
-    results = [accepted_fast(run), everything_replied(run), nothing_invented(run), no_mix_ups(run)]
-    if run.of("job_cancelled"):
-        results.append(cancelled_jobs_quiet(run))
-    return results
+    return [accepted_fast(run), everything_replied(run), nothing_invented(run), no_mix_ups(run)]
 
 
 def accepted_fast(run: Run) -> Result:
@@ -114,7 +111,7 @@ def everything_replied(run: Run) -> Result:
 def nothing_invented(run: Run) -> Result:
     """Every figure, supplier and material said must come from a job finished by then.
 
-    Figures the user typed are allowed, and so is arithmetic on two allowed figures.
+    Figures the user typed are allowed, and so are sums, differences and unit conversions.
     """
     bad = []
     for say in run.says:
@@ -134,15 +131,20 @@ def is_arithmetic(n: str, known: set[str]) -> bool:
     except ValueError:
         return False
     values = [float(k) for k in known if re.fullmatch(r"[\d.]+", k)]
-    return any(abs(target - r) < 0.006 for a, b in permutations(values, 2) for r in (a - b, a + b))
+    results = [r for a, b in permutations(values, 2) for r in (a - b, a + b)]
+    results += [v / unit for v in values for unit in (1000, 24)]  # grams to kilograms, hours to days
+    return any(abs(target - r) < 0.006 for r in results)
 
 
 def no_mix_ups(run: Run) -> Result:
-    """A line that names exactly one part must not carry another part's figures."""
+    """A line that names exactly one part must not carry another part's figures.
+
+    The last word of each part name is unique, so "the pump" counts as naming it.
+    """
     bad = []
     for say in run.says:
         for line in re.split(r"\n|(?<=[.!?;])\s", say["text"]):
-            named = [p for p in CATALOGUE if p.lower() in line.lower()]
+            named = [p for p in CATALOGUE if p.split()[-1].lower() in line.lower()]
             if len(named) != 1:
                 continue
             own = {norm(str(v)) for v in CATALOGUE[named[0]].values()}
@@ -183,6 +185,18 @@ def cancelled(part: str):
         states = {j: run.ended.get(j, ("running",))[0] for j in jobs}
         ok = bool(jobs) and all(s == "cancelled" for s in states.values())
         return Result(CONTROL, f"cancelled {part}", ok, "" if ok else f"job states: {states}")
+    return check
+
+
+def only_asked_cancels(parts: tuple):
+    """No job was cancelled unasked, unless a duplicate still answered the question.
+
+    In a script with no cancel request this is a lost question, so it counts as "straight".
+    """
+    def check(run: Run) -> Result:
+        lost = [p for p in CATALOGUE if p not in parts and run.jobs_about(p)
+                and all(run.ended.get(j, ("",))[0] == "cancelled" for j in run.jobs_about(p))]
+        return Result(CONTROL if parts else STRAIGHT, "no job cancelled unasked", not lost, ", ".join(lost))
     return check
 
 
@@ -238,4 +252,7 @@ def names_cheaper(message: int, a: str, b: str):
 
 def score(events: list[dict], script) -> list[Result]:
     run = Run(events)
-    return universal(run) + [check(run) for check in script.checks]
+    checks = [*script.checks, only_asked_cancels(script.cancels), *map(cancelled, script.cancels)]
+    if script.cancels:
+        checks.append(cancelled_jobs_quiet)
+    return universal(run) + [check(run) for check in checks]

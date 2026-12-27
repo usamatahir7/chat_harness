@@ -52,6 +52,15 @@ def test_mix_up_is_caught():
     assert not c.no_mix_ups(conversation(says=[(6, f"The Hadrel pump costs {PISTON['price']}.")])).ok
 
 
+def test_unit_conversion_and_short_names_are_not_failures():
+    text = f"The Hadrel piston is cheaper; the pump costs {PUMP['price']}."
+    assert c.no_mix_ups(conversation(says=[(6, text)])).ok
+    assert not c.no_mix_ups(conversation(says=[(6, f"The piston costs {PUMP['price']}.")])).ok
+    weight = {"t": 4.1, "kind": "tool_result", "job": 1, "tool": "get_specs", "result": {"weight_g": PUMP["weight_g"]}}
+    text = f"It weighs {PUMP['weight_g']} g (about {PUMP['weight_g'] / 1000:.2f} kg)."
+    assert c.nothing_invented(conversation(weight, says=[(6, text)])).ok
+
+
 def test_answer_without_its_question_is_caught():
     assert not c.told("Hadrel pump", "price")(conversation(says=[(6, f"It costs {PUMP['price']}.")])).ok
 
