@@ -135,7 +135,8 @@ SCRIPTS = [
         c.told("Tolvin bearing", "price"), c.told("Tolvin bracket", "price")],
         cancels=("Brask valve", "Brask gasket"), config=SLOW),
 
-    # Held out: written before the harness, not run until its design was final.
+    # Held out: written before the harness and never used to tune it. They ran once, in
+    # results/early/first-full-run, before the last prompt changes.
     Script("two_in_one_message", "Two questions in one message", [
         Say("I need the price of the Tolvin bearing and the stock level of the Orsk flange.", 0),
         Say("Is either of them back yet?", 2),
