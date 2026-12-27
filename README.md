@@ -5,7 +5,6 @@ lookups are slow, so they run as background jobs while the chat carries on.
 
 - Results and reasoning: `WRITEUP.md`
 - Full tables: `results/final/report.md`; every failed check: `results/final/failures.md`
-- Design decisions: `SPEC.md`
 
 ## Set up
 
@@ -33,8 +32,11 @@ ablations, then runs the latency test. It writes traces and `report.md` to
 python run_eval.py --rescore results/final        score the saved traces; needs no API key
 python run_eval.py --systems harness --scripts burst_of_four --replays 1
 python -m evals.show results/final/traces/harness/change_of_mind_0.jsonl
-pytest
 ```
+
+The ablations are named after the feature they remove: `harness-state` (live job
+list), `harness-guard` (figure guard), `harness-code_answers` (code prints the
+answers) and `harness-one_call` (one model call per turn).
 
 ## Chat with it
 
@@ -65,10 +67,7 @@ and `broken`.
 
 ## Traces
 
-`results/final` holds the runs behind the results table. `results/early` holds
-older runs, kept to show how the design got here:
-
-- `baseline-dev` and `harness-dev1`: the first runs, before response storage was
-  turned off and one made-up material was renamed.
-- `first-full-run`: a complete earlier eval. It showed that the harness was
-  starting jobs for plain sums, which also skewed its latency table.
+- `results/final`: the runs behind the results table.
+- `results/early/first-full-run`: a complete earlier eval, which the write-up also
+  mentions. It showed that the harness was starting jobs for plain sums, which also
+  skewed its latency table.
