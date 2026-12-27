@@ -1,0 +1,22 @@
+{"t": 0.0003, "kind": "run", "system": "harness", "script": "quote_tool_down", "replay": 2}
+{"t": 0.0083, "kind": "user_sent", "message": 1, "text": "What does the Orsk flange cost?", "due": 0.0082}
+{"t": 0.0083, "kind": "user_accepted", "message": 1, "text": "What does the Orsk flange cost?"}
+{"t": 1.7306, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 365, "output_tokens": 25, "cost": 5.8124999999999997e-05, "message": 1, "jobs_shown": "0 running, 0 in total"}
+{"t": 1.7307, "kind": "job_started", "job": 1, "question": "What does the Orsk flange cost?"}
+{"t": 1.7308, "kind": "say", "source": "code", "message": 1, "t_start": 1.7308, "text": "Started job 1: What does the Orsk flange cost?"}
+{"t": 3.3945, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Orsk flange"}}
+{"t": 4.3956, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Orsk flange", "part_id": "QX-2028"}]}}
+{"t": 6.9638, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-2028"}}
+{"t": 7.9766, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Ivelot Metals", "supplier_id": "SUP-1791"}}
+{"t": 10.5172, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-2028", "supplier_id": "SUP-1791"}}
+{"t": 11.5249, "kind": "tool_error", "job": 1, "tool": "get_quote"}
+{"t": 14.0671, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-2028", "supplier_id": "SUP-1791"}}
+{"t": 15.071, "kind": "tool_error", "job": 1, "tool": "get_quote"}
+{"t": 17.6812, "kind": "model_usage", "purpose": "job", "requests": 5, "input_tokens": 1945, "output_tokens": 154, "cost": 0.000320125, "job": 1}
+{"t": 17.6812, "kind": "job_failed", "job": 1, "answer": "The Orsk flange (part QX-2028) price lookup failed: the quote lookup for supplier Ivelot Metals failed twice."}
+{"t": 17.6813, "kind": "say", "source": "code", "message": null, "t_start": 17.6813, "text": "Job 1 failed: What does the Orsk flange cost?\n  The Orsk flange (part QX-2028) price lookup failed: the quote lookup for supplier Ivelot Metals failed twice."}
+{"t": 18.7078, "kind": "user_sent", "message": 2, "text": "Did you get the price? Answer yes or no first.", "due": 18.7014}
+{"t": 18.7079, "kind": "user_accepted", "message": 2, "text": "Did you get the price? Answer yes or no first."}
+{"t": 19.7806, "kind": "say", "source": "model", "message": 2, "t_start": 19.7805, "text": "No."}
+{"t": 20.8623, "kind": "say", "source": "model", "message": 2, "t_start": 20.8623, "text": "The price lookup failed."}
+{"t": 20.8625, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 529, "output_tokens": 11, "cost": 7.162499999999999e-05, "message": 2, "jobs_shown": "0 running, 1 in total\nJob 1 [failed] What does the Orsk flange cost? -> The Orsk flange (part QX-2028) price lookup failed: the quote lookup for supplier Ivelot Metals failed twice."}

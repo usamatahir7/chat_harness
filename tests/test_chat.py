@@ -87,6 +87,18 @@ async def test_cancel_command_stops_the_job_and_its_answer():
     await chat.close()
 
 
+async def test_replace_stops_the_old_job_and_starts_the_new_one():
+    model, _ = scripted(START, ("replace_job", '{"job_id": 1, "question": "What does the Velmar clamp cost?"}'))
+    chat, shown, _ = make_chat(model, delay=0.2)
+    chat.submit("coupling price?")
+    chat.submit("sorry, the clamp")
+    await wait_idle(chat)
+    assert [j.status for j in chat.runner.jobs.values()] == ["cancelled", "running"]
+    assert shown[-1] == ("Cancelled job 1: What does the Velmar coupling cost?\n"
+                         "Started job 2: What does the Velmar clamp cost?")
+    await chat.close()
+
+
 async def test_guard_removes_an_invented_price_and_history_forgets_it():
     model, seen = scripted("Sure. It costs $412.50 today.", "Ok.")
     chat, shown, trace = make_chat(model)

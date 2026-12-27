@@ -10,9 +10,9 @@ pass a cancel test.
 import asyncio
 
 from pydantic_ai import Agent, AgentRunResultEvent, PartDeltaEvent, PartStartEvent, TextPart, TextPartDelta
-from pydantic_ai.models.openai import OpenAIResponsesModel, OpenAIResponsesModelSettings
+from pydantic_ai.models.openai import OpenAIResponsesModel
 
-from .jobs import MODEL, Job, JobRunner
+from .jobs import MODEL, Job, JobRunner, model_settings
 from .service import Service
 from .trace import Trace
 
@@ -31,8 +31,7 @@ class BaselineChat:
         self._inbox: asyncio.Queue[tuple[str, str]] = asyncio.Queue()
         self._accepted = 0
         self._agent = Agent(OpenAIResponsesModel(MODEL), instructions=PROMPT,
-                            model_settings=OpenAIResponsesModelSettings(
-                                openai_reasoning_effort="none", max_tokens=600, timeout=60))
+                            model_settings=model_settings("none", 600))
         self._agent.tool_plain(self.start_job)
         self._agent.tool_plain(self.cancel_job)
         self._loop = asyncio.create_task(self._run())

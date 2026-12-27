@@ -3,8 +3,8 @@
 The model decides what the user wants. Code owns the facts: it keeps the job
 list, prints each answer under its question, and confirms starts and cancels.
 
-A turn is one model call. The model can write text, call start_job or
-cancel_job, or both; code carries out the calls and tells the user.
+A turn is one model call. The model can write text, start, cancel or replace
+jobs, or both; code carries out the calls and tells the user.
 """
 
 import asyncio
@@ -14,10 +14,10 @@ from pydantic_ai import (ModelRequest, ModelResponse, PartDeltaEvent, PartStartE
                          ToolCallPart, ToolDefinition, ToolReturnPart, UserPromptPart)
 from pydantic_ai.direct import model_request_stream
 from pydantic_ai.models import ModelRequestParameters
-from pydantic_ai.models.openai import OpenAIResponsesModel, OpenAIResponsesModelSettings
+from pydantic_ai.models.openai import OpenAIResponsesModel
 
 from . import guard
-from .jobs import MODEL, Job, JobRunner
+from .jobs import MODEL, Job, JobRunner, model_settings
 from .service import Service
 from .trace import Trace
 
@@ -31,8 +31,8 @@ Starting and cancelling
   makes sense on its own: replace "it" or "that one" with the part's full name.
 - Two separate questions in one message need two start_job calls.
 - Do not start a job for a question that is already running or answered.
-- Call cancel_job only when the user asks to stop or replace a job. If they
-  correct themselves, cancel the old job and start the new one.
+- Call cancel_job only when the user asks to stop a job. If they correct
+  themselves and want something else instead, call replace_job.
 - {after_tool_call}
 
 Talking
@@ -60,6 +60,12 @@ TOOLS = [
         parameters_json_schema={
             "type": "object", "required": ["job_ids"], "additionalProperties": False,
             "properties": {"job_ids": {"type": "array", "items": {"type": "integer"}}}}),
+    ToolDefinition(
+        name="replace_job", description="Stop a running job and look up a different question instead.",
+        parameters_json_schema={
+            "type": "object", "required": ["job_id", "question"], "additionalProperties": False,
+            "properties": {"job_id": {"type": "integer", "description": "The job to stop"},
+                           "question": {"type": "string", "description": "The new complete question"}}}),
 ]
 
 HISTORY_TURNS = 30
@@ -78,7 +84,7 @@ class Chat:
         self._accepted = 0
         self._typed = ""  # everything the user has written, for the guard
         self._model = model or OpenAIResponsesModel(MODEL)
-        self._settings = OpenAIResponsesModelSettings(openai_reasoning_effort="none", max_tokens=600, timeout=60)
+        self._settings = model_settings("none", 600)
         self._loop = asyncio.create_task(self._run())
 
     # Input
@@ -191,12 +197,17 @@ class Chat:
         try:
             args = call.args_as_dict()
             if call.tool_name == "start_job":
-                job = self.runner.start(str(args["question"]))
-                return f"Started job {job.id}: {job.question}"
+                return self._start(args["question"])
+            if call.tool_name == "replace_job":
+                return self._cancel([int(args["job_id"])]) + "\n" + self._start(args["question"])
             return self._cancel([int(i) for i in args["job_ids"]])
         except (KeyError, TypeError, ValueError) as error:
             self.trace.log("bad_tool_call", tool=call.tool_name, error=repr(error))
             return "That request could not be carried out. Please rephrase it."
+
+    def _start(self, question: str) -> str:
+        job = self.runner.start(question)
+        return f"Started job {job.id}: {job.question}"
 
     def _cancel(self, job_ids: list[int]) -> str:
         lines = []

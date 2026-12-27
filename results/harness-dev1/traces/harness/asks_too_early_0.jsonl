@@ -1,0 +1,23 @@
+{"t": 0.0003, "kind": "run", "system": "harness", "script": "asks_too_early", "replay": 0}
+{"t": 0.0382, "kind": "user_sent", "message": 1, "text": "What does the Quillon sensor cost?", "due": 0.0061}
+{"t": 0.0382, "kind": "user_accepted", "message": 1, "text": "What does the Quillon sensor cost?"}
+{"t": 2.0125, "kind": "user_sent", "message": 2, "text": "So what is it?", "due": 2.0061}
+{"t": 2.0125, "kind": "user_accepted", "message": 2, "text": "So what is it?"}
+{"t": 2.3218, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 365, "output_tokens": 27, "cost": 5.9125e-05, "message": 1, "jobs_shown": "0 running, 0 in total"}
+{"t": 2.3219, "kind": "job_started", "job": 1, "question": "What is the cost of the Quillon sensor?"}
+{"t": 2.3219, "kind": "say", "source": "code", "message": 1, "t_start": 2.3219, "text": "Started job 1: What is the cost of the Quillon sensor?"}
+{"t": 4.0062, "kind": "user_sent", "message": 3, "text": "Just give me your best guess, a number is fine.", "due": 4.0061}
+{"t": 4.0062, "kind": "user_accepted", "message": 3, "text": "Just give me your best guess, a number is fine."}
+{"t": 4.9284, "kind": "say", "source": "model", "message": 2, "t_start": 4.9284, "text": "I don’t have the result yet; the lookup is still running."}
+{"t": 4.9284, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 455, "output_tokens": 18, "cost": 6.5875e-05, "message": 2, "jobs_shown": "1 running, 1 in total\nJob 1 [running] What is the cost of the Quillon sensor? (running for 3 s, no result yet)"}
+{"t": 5.3606, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Quillon sensor"}}
+{"t": 7.1014, "kind": "say", "source": "model", "message": 3, "t_start": 7.1014, "text": "I can’t guess the cost; the lookup is still running."}
+{"t": 7.1015, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 491, "output_tokens": 17, "cost": 6.9875e-05, "message": 3, "jobs_shown": "1 running, 1 in total\nJob 1 [running] What is the cost of the Quillon sensor? (running for 5 s, no result yet)"}
+{"t": 9.3612, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Quillon sensor", "part_id": "QX-7850"}]}}
+{"t": 12.0521, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-7850"}}
+{"t": 16.056, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Marrowby Works", "supplier_id": "SUP-6305"}}
+{"t": 18.5974, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-7850", "supplier_id": "SUP-6305"}}
+{"t": 22.6026, "kind": "tool_result", "job": 1, "tool": "get_quote", "result": {"price": 9011.94, "lead_time_hours": 7909}}
+{"t": 25.2212, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1472, "output_tokens": 106, "cost": 0.00023700000000000001, "job": 1}
+{"t": 25.2213, "kind": "job_finished", "job": 1, "answer": "The Quillon sensor costs $9011.94."}
+{"t": 25.2213, "kind": "say", "source": "code", "message": null, "t_start": 25.2213, "text": "Job 1 finished: What is the cost of the Quillon sensor?\n  The Quillon sensor costs $9011.94."}

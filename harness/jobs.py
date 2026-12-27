@@ -17,6 +17,17 @@ from .trace import Trace
 
 MODEL = "gpt-6-luna"
 
+
+def model_settings(effort: str, max_tokens: int) -> OpenAIResponsesModelSettings:
+    """Settings for every model call in both systems.
+
+    By default OpenAI stores each response before closing the stream, which adds
+    about a second to every call. Turning that off also keeps chats off its servers.
+    """
+    return OpenAIResponsesModelSettings(openai_reasoning_effort=effort, max_tokens=max_tokens,
+                                        openai_store=False, timeout=60)
+
+
 JOB_PROMPT = """\
 Answer one question about a parts catalogue using the tools.
 Search for the part first to get its part_id. A price or lead time needs the
@@ -45,9 +56,7 @@ class Job:
 
 def make_job_agent(model=None) -> Agent:
     agent = Agent(model or OpenAIResponsesModel(MODEL), deps_type=tuple, output_type=JobAnswer,
-                  instructions=JOB_PROMPT,
-                  model_settings=OpenAIResponsesModelSettings(
-                      openai_reasoning_effort="low", max_tokens=2000, timeout=60))
+                  instructions=JOB_PROMPT, model_settings=model_settings("low", 2000))
 
     async def call(ctx: RunContext, tool: str, **args) -> str:
         service, job = ctx.deps

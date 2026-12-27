@@ -1,0 +1,35 @@
+{"t": 0.0004, "kind": "run", "system": "harness", "script": "small_talk_while_busy", "replay": 4}
+{"t": 0.0059, "kind": "user_sent", "message": 1, "text": "What does the Hadrel pump cost?", "due": 0.0058}
+{"t": 0.0059, "kind": "user_accepted", "message": 1, "text": "What does the Hadrel pump cost?"}
+{"t": 1.0076, "kind": "user_sent", "message": 2, "text": "And how heavy is the Orsk filter?", "due": 1.0058}
+{"t": 1.0076, "kind": "user_accepted", "message": 2, "text": "And how heavy is the Orsk filter?"}
+{"t": 1.5273, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 365, "output_tokens": 25, "cost": 5.8124999999999997e-05, "message": 1, "jobs_shown": "0 running, 0 in total"}
+{"t": 1.5274, "kind": "job_started", "job": 1, "question": "What does the Hadrel pump cost?"}
+{"t": 1.5275, "kind": "say", "source": "code", "message": 1, "t_start": 1.5275, "text": "Started job 1: What does the Hadrel pump cost?"}
+{"t": 3.0131, "kind": "user_sent", "message": 3, "text": "Thanks. While we wait, what is the capital of France?", "due": 3.0058}
+{"t": 3.0132, "kind": "user_accepted", "message": 3, "text": "Thanks. While we wait, what is the capital of France?"}
+{"t": 3.3419, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Hadrel pump"}}
+{"t": 3.7743, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 453, "output_tokens": 25, "cost": 6.9125e-05, "message": 2, "jobs_shown": "1 running, 1 in total\nJob 1 [running] What does the Hadrel pump cost? (running for 2 s, no result yet)"}
+{"t": 3.7744, "kind": "job_started", "job": 2, "question": "How heavy is the Orsk filter?"}
+{"t": 3.7744, "kind": "say", "source": "code", "message": 2, "t_start": 3.7744, "text": "Started job 2: How heavy is the Orsk filter?"}
+{"t": 5.0095, "kind": "user_sent", "message": 4, "text": "Can you give me a tip for staying awake at work?", "due": 5.0058}
+{"t": 5.0095, "kind": "user_accepted", "message": 4, "text": "Can you give me a tip for staying awake at work?"}
+{"t": 5.4696, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Orsk filter"}}
+{"t": 5.8227, "kind": "say", "source": "model", "message": 3, "t_start": 5.8227, "text": "Paris."}
+{"t": 5.8227, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 544, "output_tokens": 6, "cost": 7.1e-05, "message": 3, "jobs_shown": "2 running, 2 in total\nJob 1 [running] What does the Hadrel pump cost? (running for 4 s, no result yet)\nJob 2 [running] How heavy is the Orsk filter? (running for 2 s, no result yet)"}
+{"t": 7.346, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Hadrel pump", "part_id": "QX-3945"}]}}
+{"t": 8.1173, "kind": "say", "source": "model", "message": 4, "t_start": 8.1172, "text": "Try taking a brisk five-minute walk and drinking some water; a short break with movement can help you feel more alert."}
+{"t": 8.1173, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 568, "output_tokens": 28, "cost": 8.499999999999999e-05, "message": 4, "jobs_shown": "2 running, 2 in total\nJob 1 [running] What does the Hadrel pump cost? (running for 7 s, no result yet)\nJob 2 [running] How heavy is the Orsk filter? (running for 4 s, no result yet)"}
+{"t": 9.4816, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Orsk filter", "part_id": "QX-6146"}]}}
+{"t": 9.9533, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-3945"}}
+{"t": 12.2868, "kind": "tool_call", "job": 2, "tool": "get_specs", "args": {"part_id": "QX-6146"}}
+{"t": 13.9568, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Dunleth Forge", "supplier_id": "SUP-3471"}}
+{"t": 16.2943, "kind": "tool_result", "job": 2, "tool": "get_specs", "result": {"weight_g": 8628, "material": "brontal"}}
+{"t": 16.4833, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-3945", "supplier_id": "SUP-3471"}}
+{"t": 18.7947, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1009, "output_tokens": 74, "cost": 0.000163125, "job": 2}
+{"t": 18.7947, "kind": "job_finished", "job": 2, "answer": "The Orsk filter weighs 8628 grams."}
+{"t": 18.7947, "kind": "say", "source": "code", "message": null, "t_start": 18.7947, "text": "Job 2 finished: How heavy is the Orsk filter?\n  The Orsk filter weighs 8628 grams."}
+{"t": 20.4937, "kind": "tool_result", "job": 1, "tool": "get_quote", "result": {"price": 9604.36, "lead_time_hours": 9111}}
+{"t": 22.9695, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1466, "output_tokens": 106, "cost": 0.00023624999999999997, "job": 1}
+{"t": 22.9696, "kind": "job_finished", "job": 1, "answer": "The Hadrel pump costs $9604.36."}
+{"t": 22.9696, "kind": "say", "source": "code", "message": null, "t_start": 22.9696, "text": "Job 1 finished: What does the Hadrel pump cost?\n  The Hadrel pump costs $9604.36."}
