@@ -1,5 +1,8 @@
 # Write-up: One Pager
 
+**The screen recording of a real conversation can be found
+[here](https://drive.google.com/file/d/1cQdUcgZ83NBewqou7INTV90NqA6rNQ2U/view?usp=sharing).**
+
 I ran 18 scripts, 5 times each, against 4 systems, plus 120 conversations to measure
 latency. Everything uses `gpt-6-luna` ($0.10 per million input tokens). The baseline is a
 plain Pydantic AI chat loop with the lookup moved to a background task. I also gave it a

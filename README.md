@@ -3,6 +3,9 @@
 A terminal chat that answers questions about a made-up parts catalogue. The
 lookups are slow, so they run as background jobs while the chat carries on.
 
+**The screen recording of a real conversation can be found
+[here](https://drive.google.com/file/d/1cQdUcgZ83NBewqou7INTV90NqA6rNQ2U/view?usp=sharing).**
+
 - Results and reasoning: `WRITEUP.md`
 - A longer walk-through of the design: `HOW_IT_WORKS.md`
 - Full tables: `results/final/report.md`; every failed check: `results/final/failures.md`
