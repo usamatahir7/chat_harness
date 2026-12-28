@@ -1,0 +1,44 @@
+{"t": 0.0004, "kind": "run", "system": "baseline", "script": "two_in_one_message", "replay": 3}
+{"t": 0.0161, "kind": "user_sent", "message": 1, "text": "I need the price of the Tolvin bearing and the stock level of the Orsk flange.", "due": 0.016}
+{"t": 0.0162, "kind": "user_accepted", "message": 1, "text": "I need the price of the Tolvin bearing and the stock level of the Orsk flange."}
+{"t": 0.9888, "kind": "job_started", "job": 1, "question": "What is the price of the Tolvin bearing?"}
+{"t": 0.9893, "kind": "job_started", "job": 2, "question": "What is the stock level of the Orsk flange?"}
+{"t": 1.5407, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 389, "output_tokens": 101, "cost": 9.9125e-05, "message": 1}
+{"t": 1.5408, "kind": "say", "source": "model", "message": 1, "t_start": 1.3817, "text": "I’m checking the catalogue for the Tolvin bearing price and Orsk flange stock level. I’ll share both as soon as the lookups finish."}
+{"t": 1.8803, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Tolvin bearing"}}
+{"t": 1.9671, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Orsk flange"}}
+{"t": 2.022, "kind": "user_sent", "message": 2, "text": "Is either of them back yet?", "due": 2.016}
+{"t": 2.0221, "kind": "user_accepted", "message": 2, "text": "Is either of them back yet?"}
+{"t": 2.6645, "kind": "job_started", "job": 3, "question": "Check whether the catalogue lookup results are available for the Tolvin bearing price or Orsk flange stock level."}
+{"t": 3.2757, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 643, "output_tokens": 64, "cost": 0.00011237500000000001, "message": 2}
+{"t": 3.2757, "kind": "say", "source": "model", "message": 2, "t_start": 3.0981, "text": "I can’t check the earlier jobs’ status directly; I’ve started a fresh catalogue check for both items."}
+{"t": 3.4161, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Tolvin bearing"}}
+{"t": 5.884, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Tolvin bearing", "part_id": "QX-5744"}]}}
+{"t": 5.9758, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Orsk flange", "part_id": "QX-2028"}]}}
+{"t": 6.7693, "kind": "tool_call", "job": 2, "tool": "get_stock", "args": {"part_id": "QX-2028"}}
+{"t": 6.7747, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-5744"}}
+{"t": 7.4295, "kind": "tool_result", "job": 3, "tool": "search_parts", "result": {"matches": [{"name": "Tolvin bearing", "part_id": "QX-5744"}]}}
+{"t": 8.152, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Orsk flange"}}
+{"t": 10.7738, "kind": "tool_result", "job": 2, "tool": "get_stock", "result": {"stock": 4374, "warehouse": "WH-9133"}}
+{"t": 10.7757, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Kestrane Supply", "supplier_id": "SUP-7468"}}
+{"t": 11.6429, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1160, "output_tokens": 82, "cost": 0.000186, "job": 2}
+{"t": 11.643, "kind": "job_finished", "job": 2, "answer": "The Orsk flange has 4374 units in stock at warehouse WH-9133."}
+{"t": 11.6553, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-5744", "supplier_id": "SUP-7468"}}
+{"t": 12.1551, "kind": "tool_result", "job": 3, "tool": "search_parts", "result": {"matches": [{"name": "Orsk flange", "part_id": "QX-2028"}]}}
+{"t": 12.6445, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 407, "output_tokens": 37, "cost": 6.937499999999999e-05, "message": null}
+{"t": 12.6446, "kind": "say", "source": "model", "message": null, "t_start": 12.4506, "text": "The Orsk flange has **4,374 units** in stock at warehouse **WH-9133**. I’m still waiting on the Tolvin bearing price."}
+{"t": 13.1193, "kind": "tool_call", "job": 3, "tool": "get_supplier", "args": {"part_id": "QX-5744"}}
+{"t": 13.1196, "kind": "tool_call", "job": 3, "tool": "get_stock", "args": {"part_id": "QX-2028"}}
+{"t": 15.6679, "kind": "tool_result", "job": 1, "tool": "get_quote", "result": {"price": "2929.44", "lead_time_hours": 6054}}
+{"t": 16.3253, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1660, "output_tokens": 106, "cost": 0.0002605, "job": 1}
+{"t": 16.3254, "kind": "job_finished", "job": 1, "answer": "The Tolvin bearing costs $2929.44."}
+{"t": 16.9478, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 468, "output_tokens": 40, "cost": 7.85e-05, "message": null}
+{"t": 16.948, "kind": "say", "source": "model", "message": null, "t_start": 16.7485, "text": "The Tolvin bearing costs **$2,929.44**, and the Orsk flange has **4,374 units** in stock at warehouse **WH-9133**."}
+{"t": 17.1226, "kind": "tool_result", "job": 3, "tool": "get_supplier", "result": {"supplier": "Kestrane Supply", "supplier_id": "SUP-7468"}}
+{"t": 17.1241, "kind": "tool_result", "job": 3, "tool": "get_stock", "result": {"stock": 4374, "warehouse": "WH-9133"}}
+{"t": 18.0173, "kind": "tool_call", "job": 3, "tool": "get_quote", "args": {"part_id": "QX-5744", "supplier_id": "SUP-7468"}}
+{"t": 22.0297, "kind": "tool_result", "job": 3, "tool": "get_quote", "result": {"price": "2929.44", "lead_time_hours": 6054}}
+{"t": 23.0, "kind": "model_usage", "purpose": "job", "requests": 5, "input_tokens": 2448, "output_tokens": 211, "cost": 0.0004115, "job": 3}
+{"t": 23.0, "kind": "job_finished", "job": 3, "answer": "The Tolvin bearing price is 2929.44. The Orsk flange stock level is 4374 at warehouse WH-9133."}
+{"t": 23.6338, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 550, "output_tokens": 42, "cost": 8.974999999999999e-05, "message": null}
+{"t": 23.6339, "kind": "say", "source": "model", "message": null, "t_start": 23.4664, "text": "Confirmed: the Tolvin bearing costs **$2,929.44**, and the Orsk flange has **4,374 units** in stock at warehouse **WH-9133**."}

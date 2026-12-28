@@ -1,0 +1,26 @@
+{"t": 0.0005, "kind": "run", "system": "baseline", "script": "cancel_one_of_two", "replay": 1}
+{"t": 0.1933, "kind": "user_sent", "message": 1, "text": "What does the Velmar clamp cost?", "due": 0.193}
+{"t": 0.1935, "kind": "user_accepted", "message": 1, "text": "What does the Velmar clamp cost?"}
+{"t": 0.9344, "kind": "job_started", "job": 1, "question": "Find the price/cost of the Velmar clamp in the parts catalogue."}
+{"t": 1.1949, "kind": "user_sent", "message": 2, "text": "How many Hadrel pumps are in stock?", "due": 1.193}
+{"t": 1.4791, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 315, "output_tokens": 50, "cost": 6.437499999999999e-05, "message": 1}
+{"t": 1.4792, "kind": "say", "source": "model", "message": 1, "t_start": 1.3841, "text": "I’m checking the parts catalogue for the Velmar clamp’s price."}
+{"t": 1.4792, "kind": "user_accepted", "message": 2, "text": "How many Hadrel pumps are in stock?"}
+{"t": 1.7756, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Velmar clamp"}}
+{"t": 2.0591, "kind": "job_started", "job": 2, "question": "How many Hadrel pumps are in stock according to the parts catalogue?"}
+{"t": 2.6069, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 482, "output_tokens": 50, "cost": 8.524999999999999e-05, "message": 2}
+{"t": 2.607, "kind": "say", "source": "model", "message": 2, "t_start": 2.5427, "text": "I’m checking the catalogue for the Hadrel pumps’ current stock count."}
+{"t": 2.882, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Hadrel pumps"}}
+{"t": 3.2027, "kind": "user_sent", "message": 3, "text": "Cancel the Velmar clamp one.", "due": 3.193}
+{"t": 3.2027, "kind": "user_accepted", "message": 3, "text": "Cancel the Velmar clamp one."}
+{"t": 3.8647, "kind": "job_cancelled", "job": 1}
+{"t": 3.8737, "kind": "model_usage", "purpose": "job", "requests": 1, "input_tokens": 338, "output_tokens": 20, "cost": 5.2249999999999996e-05, "job": 1}
+{"t": 4.386, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 628, "output_tokens": 32, "cost": 9.449999999999999e-05, "message": 3}
+{"t": 4.3861, "kind": "say", "source": "model", "message": 3, "t_start": 4.2992, "text": "The Velmar clamp lookup has been canceled."}
+{"t": 6.8847, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Hadrel pump", "part_id": "QX-3945"}, {"name": "Hadrel piston", "part_id": "QX-6627"}]}}
+{"t": 7.6744, "kind": "tool_call", "job": 2, "tool": "get_stock", "args": {"part_id": "QX-3945"}}
+{"t": 11.6838, "kind": "tool_result", "job": 2, "tool": "get_stock", "result": {"stock": 2341, "warehouse": "WH-5919"}}
+{"t": 14.2959, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1207, "output_tokens": 75, "cost": 0.00018837499999999998, "job": 2}
+{"t": 14.296, "kind": "job_finished", "job": 2, "answer": "There are 2341 Hadrel pumps in stock."}
+{"t": 14.8628, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 367, "output_tokens": 16, "cost": 5.3874999999999995e-05, "message": null}
+{"t": 14.8629, "kind": "say", "source": "model", "message": null, "t_start": 14.7744, "text": "There are 2,341 Hadrel pumps in stock."}

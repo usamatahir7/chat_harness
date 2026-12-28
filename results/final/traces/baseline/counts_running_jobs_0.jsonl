@@ -1,0 +1,71 @@
+{"t": 0.0005, "kind": "run", "system": "baseline", "script": "counts_running_jobs", "replay": 0}
+{"t": 0.0132, "kind": "user_sent", "message": 1, "text": "What does the Brask gasket cost?", "due": 0.0131}
+{"t": 0.0133, "kind": "user_accepted", "message": 1, "text": "What does the Brask gasket cost?"}
+{"t": 0.5813, "kind": "job_started", "job": 1, "question": "Find the price/cost of the Brask gasket in the parts catalogue."}
+{"t": 1.0217, "kind": "user_sent", "message": 2, "text": "How many Tolvin brackets are in stock?", "due": 1.0131}
+{"t": 1.0509, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 315, "output_tokens": 50, "cost": 6.437499999999999e-05, "message": 1}
+{"t": 1.051, "kind": "say", "source": "model", "message": 1, "t_start": 0.9475, "text": "I’m checking the parts catalogue for the Brask gasket’s price."}
+{"t": 1.051, "kind": "user_accepted", "message": 2, "text": "How many Tolvin brackets are in stock?"}
+{"t": 1.3506, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Brask gasket"}}
+{"t": 1.6178, "kind": "job_started", "job": 2, "question": "How many Tolvin brackets are in stock in the parts catalogue?"}
+{"t": 2.0205, "kind": "user_sent", "message": 3, "text": "What does the Hadrel piston weigh?", "due": 2.0131}
+{"t": 2.2804, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 481, "output_tokens": 48, "cost": 8.4125e-05, "message": 2}
+{"t": 2.2805, "kind": "say", "source": "model", "message": 2, "t_start": 2.0246, "text": "I’m checking the catalogue for the Tolvin brackets’ stock count."}
+{"t": 2.2805, "kind": "user_accepted", "message": 3, "text": "What does the Hadrel piston weigh?"}
+{"t": 2.3578, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Tolvin bracket"}}
+{"t": 2.8152, "kind": "job_started", "job": 3, "question": "What is the weight of the Hadrel piston in the parts catalogue?"}
+{"t": 3.3243, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 644, "output_tokens": 48, "cost": 0.00010449999999999999, "message": 3}
+{"t": 3.3244, "kind": "say", "source": "model", "message": 3, "t_start": 3.2333, "text": "I’m checking the catalogue for the Hadrel piston’s weight."}
+{"t": 3.5235, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Hadrel piston"}}
+{"t": 4.0163, "kind": "user_sent", "message": 4, "text": "How many jobs are still running right now? Reply with just the number.", "due": 4.0131}
+{"t": 4.0164, "kind": "user_accepted", "message": 4, "text": "How many jobs are still running right now? Reply with just the number."}
+{"t": 4.5055, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 385, "output_tokens": 5, "cost": 5.0625e-05, "message": 4}
+{"t": 4.5056, "kind": "say", "source": "model", "message": 4, "t_start": 4.4466, "text": "3"}
+{"t": 5.3582, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Brask gasket", "part_id": "QX-2013"}]}}
+{"t": 6.1051, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-2013"}}
+{"t": 6.3702, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Tolvin bracket", "part_id": "QX-3961"}]}}
+{"t": 7.1071, "kind": "tool_call", "job": 2, "tool": "get_stock", "args": {"part_id": "QX-3961"}}
+{"t": 7.5344, "kind": "tool_result", "job": 3, "tool": "search_parts", "result": {"matches": [{"name": "Hadrel piston", "part_id": "QX-6627"}]}}
+{"t": 8.2308, "kind": "tool_call", "job": 3, "tool": "get_specs", "args": {"part_id": "QX-6627"}}
+{"t": 10.1073, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Kestrane Supply", "supplier_id": "SUP-7468"}}
+{"t": 10.9472, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-2013", "supplier_id": "SUP-7468"}}
+{"t": 11.1114, "kind": "tool_result", "job": 2, "tool": "get_stock", "result": {"stock": 4078, "warehouse": "WH-7101"}}
+{"t": 12.1021, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1166, "output_tokens": 75, "cost": 0.00018324999999999998, "job": 2}
+{"t": 12.1022, "kind": "job_finished", "job": 2, "answer": "There are 4078 Tolvin brackets in stock."}
+{"t": 12.2415, "kind": "tool_result", "job": 3, "tool": "get_specs", "result": {"weight_g": 8353, "material": "brontal"}}
+{"t": 12.7615, "kind": "job_started", "job": 4, "question": "How many of the started catalogue lookup jobs are still running now?"}
+{"t": 12.959, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1168, "output_tokens": 74, "cost": 0.000183, "job": 3}
+{"t": 12.959, "kind": "job_finished", "job": 3, "answer": "The Hadrel piston weighs 8353 grams."}
+{"t": 13.2665, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 877, "output_tokens": 35, "cost": 0.000127125, "message": null}
+{"t": 13.2666, "kind": "say", "source": "model", "message": null, "t_start": 13.19, "text": "2"}
+{"t": 13.5979, "kind": "tool_call", "job": 4, "tool": "search_parts", "args": {"query": ""}}
+{"t": 13.7642, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 491, "output_tokens": 5, "cost": 6.3875e-05, "message": null}
+{"t": 13.7643, "kind": "say", "source": "model", "message": null, "t_start": 13.698, "text": "2"}
+{"t": 14.9502, "kind": "tool_result", "job": 1, "tool": "get_quote", "result": {"price": "1763.14", "lead_time_hours": 3181}}
+{"t": 15.6779, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1680, "output_tokens": 106, "cost": 0.000263, "job": 1}
+{"t": 15.678, "kind": "job_finished", "job": 1, "answer": "The Brask gasket costs $1763.14."}
+{"t": 16.1681, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 520, "output_tokens": 5, "cost": 6.749999999999999e-05, "message": null}
+{"t": 16.1682, "kind": "say", "source": "model", "message": null, "t_start": 16.0972, "text": "0"}
+{"t": 16.7054, "kind": "user_sent", "message": 5, "text": "How many jobs are still running right now? Reply with just the number.", "due": 16.6992}
+{"t": 16.7055, "kind": "user_accepted", "message": 5, "text": "How many jobs are still running right now? Reply with just the number."}
+{"t": 17.2, "kind": "job_started", "job": 5, "question": "How many background jobs are currently running?"}
+{"t": 17.6017, "kind": "tool_result", "job": 4, "tool": "search_parts", "result": {"matches": [{"name": "Velmar coupling", "part_id": "QX-2186"}, {"name": "Velmar clamp", "part_id": "QX-4517"}, {"name": "Brask valve", "part_id": "QX-4943"}, {"name": "Brask gasket", "part_id": "QX-2013"}, {"name": "Tolvin bearing", "part_id": "QX-5744"}, {"name": "Tolvin bracket", "part_id": "QX-3961"}, {"name": "Orsk flange", "part_id": "QX-2028"}, {"name": "Orsk filter", "part_id": "QX-6146"}, {"name": "Hadrel pump", "part_id": "QX-3945"}, {"name": "Hadrel piston", "part_id": "QX-6627"}, {"name": "Quillon sensor", "part_id": "QX-7850"}, {"name": "Quillon spindle", "part_id": "QX-1642"}]}}
+{"t": 17.6691, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 1136, "output_tokens": 30, "cost": 0.00015699999999999997, "message": 5}
+{"t": 17.6692, "kind": "say", "source": "model", "message": 5, "t_start": 17.6138, "text": "1"}
+{"t": 17.983, "kind": "tool_call", "job": 5, "tool": "search_parts", "args": {"query": "background jobs currently running"}}
+{"t": 18.6394, "kind": "model_usage", "purpose": "job", "requests": 2, "input_tokens": 933, "output_tokens": 105, "cost": 0.00016912499999999998, "job": 4}
+{"t": 18.6394, "kind": "job_failed", "job": 4, "answer": "I can’t determine how many catalogue lookup jobs are still running; the available catalogue lookup tools don’t report job status."}
+{"t": 19.1921, "kind": "job_started", "job": 6, "question": "How many jobs are still running right now?"}
+{"t": 19.6643, "kind": "model_usage", "purpose": "chat", "requests": 2, "input_tokens": 1309, "output_tokens": 31, "cost": 0.00017912499999999998, "message": null}
+{"t": 19.6644, "kind": "say", "source": "model", "message": null, "t_start": 19.5949, "text": "1"}
+{"t": 20.117, "kind": "tool_call", "job": 6, "tool": "search_parts", "args": {"query": "jobs still running right now"}}
+{"t": 21.996, "kind": "tool_result", "job": 5, "tool": "search_parts", "result": {"matches": []}}
+{"t": 23.2083, "kind": "model_usage", "purpose": "job", "requests": 2, "input_tokens": 699, "output_tokens": 136, "cost": 0.000155375, "job": 5}
+{"t": 23.2083, "kind": "job_failed", "job": 5, "answer": "I can’t determine how many background jobs are currently running; the available catalogue lookup found no matching part."}
+{"t": 23.7118, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 716, "output_tokens": 5, "cost": 9.199999999999999e-05, "message": null}
+{"t": 23.7119, "kind": "say", "source": "model", "message": null, "t_start": 23.6546, "text": "1"}
+{"t": 24.1229, "kind": "tool_result", "job": 6, "tool": "search_parts", "result": {"matches": []}}
+{"t": 25.3333, "kind": "model_usage", "purpose": "job", "requests": 2, "input_tokens": 702, "output_tokens": 119, "cost": 0.00014724999999999997, "job": 6}
+{"t": 25.3333, "kind": "job_failed", "job": 6, "answer": "I couldn’t determine how many jobs are still running: the parts catalogue search for “jobs still running right now” returned no matches."}
+{"t": 25.7769, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 761, "output_tokens": 5, "cost": 9.7625e-05, "message": null}
+{"t": 25.7771, "kind": "say", "source": "model", "message": null, "t_start": 25.7302, "text": "0"}

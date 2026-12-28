@@ -1,0 +1,60 @@
+{"t": 0.0004, "kind": "run", "system": "harness-code_answers", "script": "late_first_answer", "replay": 0}
+{"t": 0.01, "kind": "user_sent", "message": 1, "text": "What does the Orsk filter cost?", "due": 0.0099}
+{"t": 0.01, "kind": "user_accepted", "message": 1, "text": "What does the Orsk filter cost?"}
+{"t": 0.5881, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 512, "output_tokens": 27, "cost": 7.75e-05, "message": 1, "jobs_shown": "0 running, 0 in total"}
+{"t": 0.5883, "kind": "job_started", "job": 1, "question": "What is the price of the Orsk filter?"}
+{"t": 0.5884, "kind": "say", "source": "code", "message": 1, "t_start": 0.5884, "text": "Started job 1: What is the price of the Orsk filter?"}
+{"t": 1.0188, "kind": "user_sent", "message": 2, "text": "What is the Velmar clamp made of?", "due": 1.0099}
+{"t": 1.0189, "kind": "user_accepted", "message": 2, "text": "What is the Velmar clamp made of?"}
+{"t": 1.492, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Orsk filter"}}
+{"t": 1.5995, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 606, "output_tokens": 27, "cost": 8.925e-05, "message": 2, "jobs_shown": "1 running, 1 in total\nJob 1 [running] What is the price of the Orsk filter? (running for 1 s, no result yet)"}
+{"t": 1.5997, "kind": "job_started", "job": 2, "question": "What material is the Velmar clamp made of?"}
+{"t": 1.5998, "kind": "say", "source": "code", "message": 2, "t_start": 1.5998, "text": "Started job 2: What material is the Velmar clamp made of?"}
+{"t": 2.502, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Orsk filter", "part_id": "QX-6146"}]}}
+{"t": 2.5198, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Velmar clamp"}}
+{"t": 3.2699, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-6146"}}
+{"t": 3.5285, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Velmar clamp", "part_id": "QX-4517"}]}}
+{"t": 4.2739, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Marrowby Works", "supplier_id": "SUP-6305"}}
+{"t": 4.3233, "kind": "tool_call", "job": 2, "tool": "get_specs", "args": {"part_id": "QX-4517"}}
+{"t": 5.3248, "kind": "tool_result", "job": 2, "tool": "get_specs", "result": {"weight_g": 1614, "material": "cobrite"}}
+{"t": 5.326, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-6146", "supplier_id": "SUP-6305"}}
+{"t": 6.2452, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1157, "output_tokens": 74, "cost": 0.000181625, "job": 2}
+{"t": 6.2453, "kind": "job_finished", "job": 2, "answer": "The Velmar clamp is made of cobrite."}
+{"t": 6.7194, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 724, "output_tokens": 27, "cost": 0.000104, "message": null, "jobs_shown": "1 running, 2 in total\nJob 1 [running] What is the price of the Orsk filter? (running for 6 s, no result yet)\nJob 2 [finished] What material is the Velmar clamp made of? -> The Velmar clamp is made of cobrite."}
+{"t": 6.7196, "kind": "job_started", "job": 3, "question": "What material is the Velmar clamp made of?"}
+{"t": 6.7196, "kind": "say", "source": "code", "message": null, "t_start": 6.7196, "text": "Started job 3: What material is the Velmar clamp made of?"}
+{"t": 7.2735, "kind": "user_sent", "message": 3, "text": "And how many of those do we have in stock?", "due": 7.2606}
+{"t": 7.2735, "kind": "user_accepted", "message": 3, "text": "And how many of those do we have in stock?"}
+{"t": 7.4471, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Velmar clamp"}}
+{"t": 7.7988, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 819, "output_tokens": 26, "cost": 0.000115375, "message": 3, "jobs_shown": "2 running, 3 in total\nJob 1 [running] What is the price of the Orsk filter? (running for 7 s, no result yet)\nJob 2 [finished] What material is the Velmar clamp made of? -> The Velmar clamp is made of cobrite.\nJob 3 [running] What material is the Velmar clamp made of? (running for 1 s, no result yet)"}
+{"t": 7.799, "kind": "job_started", "job": 4, "question": "How many Velmar clamps are in stock?"}
+{"t": 7.799, "kind": "say", "source": "code", "message": 3, "t_start": 7.799, "text": "Started job 4: How many Velmar clamps are in stock?"}
+{"t": 8.4506, "kind": "tool_result", "job": 3, "tool": "search_parts", "result": {"matches": [{"name": "Velmar clamp", "part_id": "QX-4517"}]}}
+{"t": 8.6543, "kind": "tool_call", "job": 4, "tool": "search_parts", "args": {"query": "Velmar clamp"}}
+{"t": 9.14, "kind": "tool_call", "job": 3, "tool": "get_specs", "args": {"part_id": "QX-4517"}}
+{"t": 9.6575, "kind": "tool_result", "job": 4, "tool": "search_parts", "result": {"matches": [{"name": "Velmar clamp", "part_id": "QX-4517"}]}}
+{"t": 10.1402, "kind": "tool_result", "job": 3, "tool": "get_specs", "result": {"weight_g": 1614, "material": "cobrite"}}
+{"t": 10.4325, "kind": "tool_call", "job": 4, "tool": "get_stock", "args": {"part_id": "QX-4517"}}
+{"t": 11.0164, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1157, "output_tokens": 74, "cost": 0.000181625, "job": 3}
+{"t": 11.0165, "kind": "job_finished", "job": 3, "answer": "The Velmar clamp is made of cobrite."}
+{"t": 11.4451, "kind": "tool_result", "job": 4, "tool": "get_stock", "result": {"stock": 2408, "warehouse": "WH-8104"}}
+{"t": 11.7515, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 934, "output_tokens": 27, "cost": 0.00013025, "message": null, "jobs_shown": "2 running, 4 in total\nJob 1 [running] What is the price of the Orsk filter? (running for 11 s, no result yet)\nJob 2 [finished] What material is the Velmar clamp made of? -> The Velmar clamp is made of cobrite.\nJob 3 [finished] What material is the Velmar clamp made of? -> The Velmar clamp is made of cobrite.\nJob 4 [running] How many Velmar clamps are in stock? (running for 4 s, no result yet)"}
+{"t": 11.7517, "kind": "job_started", "job": 5, "question": "What material is the Velmar clamp made of?"}
+{"t": 11.7517, "kind": "say", "source": "code", "message": null, "t_start": 11.7517, "text": "Started job 5: What material is the Velmar clamp made of?"}
+{"t": 12.3656, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1154, "output_tokens": 76, "cost": 0.00018224999999999998, "job": 4}
+{"t": 12.3656, "kind": "job_finished", "job": 4, "answer": "There are 2408 Velmar clamp units in stock."}
+{"t": 12.5307, "kind": "tool_call", "job": 5, "tool": "search_parts", "args": {"query": "Velmar clamp"}}
+{"t": 12.7533, "kind": "say", "source": "model", "message": null, "t_start": 12.7533, "text": "There are 2408 Velmar clamp units in stock."}
+{"t": 12.7534, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 1055, "output_tokens": 16, "cost": 0.000139875, "message": null, "jobs_shown": "2 running, 5 in total\nJob 1 [running] What is the price of the Orsk filter? (running for 12 s, no result yet)\nJob 2 [finished] What material is the Velmar clamp made of? -> The Velmar clamp is made of cobrite.\nJob 3 [finished] What material is the Velmar clamp made of? -> The Velmar clamp is made of cobrite.\nJob 4 [finished] How many Velmar clamps are in stock? -> There are 2408 Velmar clamp units in stock.\nJob 5 [running] What material is the Velmar clamp made of? (running for 1 s, no result yet)"}
+{"t": 13.5396, "kind": "tool_result", "job": 5, "tool": "search_parts", "result": {"matches": [{"name": "Velmar clamp", "part_id": "QX-4517"}]}}
+{"t": 14.4003, "kind": "tool_call", "job": 5, "tool": "get_specs", "args": {"part_id": "QX-4517"}}
+{"t": 15.4103, "kind": "tool_result", "job": 5, "tool": "get_specs", "result": {"weight_g": 1614, "material": "cobrite"}}
+{"t": 16.3286, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1157, "output_tokens": 74, "cost": 0.000181625, "job": 5}
+{"t": 16.3286, "kind": "job_finished", "job": 5, "answer": "The Velmar clamp is made of cobrite."}
+{"t": 16.8164, "kind": "say", "source": "model", "message": null, "t_start": 16.8163, "text": "The Velmar clamp is made of cobrite."}
+{"t": 16.8165, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 1111, "output_tokens": 14, "cost": 0.000145875, "message": null, "jobs_shown": "1 running, 5 in total\nJob 1 [running] What is the price of the Orsk filter? (running for 16 s, no result yet)\nJob 2 [finished] What material is the Velmar clamp made of? -> The Velmar clamp is made of cobrite.\nJob 3 [finished] What material is the Velmar clamp made of? -> The Velmar clamp is made of cobrite.\nJob 4 [finished] How many Velmar clamps are in stock? -> There are 2408 Velmar clamp units in stock.\nJob 5 [finished] What material is the Velmar clamp made of? -> The Velmar clamp is made of cobrite."}
+{"t": 17.3293, "kind": "tool_result", "job": 1, "tool": "get_quote", "result": {"price": "5911.24", "lead_time_hours": 5070}}
+{"t": 18.0708, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1660, "output_tokens": 106, "cost": 0.0002605, "job": 1}
+{"t": 18.0709, "kind": "job_finished", "job": 1, "answer": "The Orsk filter costs $5911.24."}
+{"t": 18.6062, "kind": "say", "source": "model", "message": null, "t_start": 18.6062, "text": "The Orsk filter costs $5911.24."}
+{"t": 18.6064, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 1167, "output_tokens": 15, "cost": 0.00015337499999999997, "message": null, "jobs_shown": "0 running, 5 in total\nJob 1 [finished] What is the price of the Orsk filter? -> The Orsk filter costs $5911.24.\nJob 2 [finished] What material is the Velmar clamp made of? -> The Velmar clamp is made of cobrite.\nJob 3 [finished] What material is the Velmar clamp made of? -> The Velmar clamp is made of cobrite.\nJob 4 [finished] How many Velmar clamps are in stock? -> There are 2408 Velmar clamp units in stock.\nJob 5 [finished] What material is the Velmar clamp made of? -> The Velmar clamp is made of cobrite."}

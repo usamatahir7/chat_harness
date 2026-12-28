@@ -24,8 +24,8 @@ Put `OPENAI_API_KEY=...` in a file called `.env`. The model is `gpt-6-luna`.
 python run_eval.py
 ```
 
-This plays every script five times against the baseline, the harness and four
-ablations, then runs the latency test. It writes traces and `report.md` to
+This plays every script five times against the baseline, the harness and two
+ablations, then runs the latency test. It takes about 20 minutes and $0.60. It writes traces and `report.md` to
 `results/<time>/`, and stops if it spends more than `--budget` (default $5).
 
 ```
@@ -34,9 +34,8 @@ python run_eval.py --systems harness --scripts burst_of_four --replays 1
 python -m evals.show results/final/traces/harness/change_of_mind_0.jsonl
 ```
 
-The ablations are named after the feature they remove: `harness-state` (live job
-list), `harness-guard` (figure guard), `harness-code_answers` (code prints the
-answers) and `harness-one_call` (one model call per turn).
+The ablations are named after the feature they remove: `harness-state` has no live
+job list, and in `harness-code_answers` the model passes on results, not code.
 
 ## Chat with it
 
@@ -71,3 +70,6 @@ and `broken`.
 - `results/early/first-full-run`: a complete earlier eval, which the write-up also
   mentions. It showed that the harness was starting jobs for plain sums, which also
   skewed its latency table.
+- `results/early/second-full-run`: the same design as the final run, with two more
+  ablations: `harness-guard` (no figure guard) and `harness-one_call` (the model is
+  called again after each action). Their switches have since been removed.

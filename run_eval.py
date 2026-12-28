@@ -1,6 +1,6 @@
 """Replay the eval and write a report.
 
-    python run_eval.py                          full eval, about 30 minutes
+    python run_eval.py                          full eval, about 20 minutes
     python run_eval.py --systems harness --scripts burst_of_four --replays 1
     python run_eval.py --rescore results/final  score saved traces, no API key needed
 """

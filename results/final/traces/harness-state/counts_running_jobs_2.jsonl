@@ -1,0 +1,47 @@
+{"t": 0.0005, "kind": "run", "system": "harness-state", "script": "counts_running_jobs", "replay": 2}
+{"t": 0.0124, "kind": "user_sent", "message": 1, "text": "What does the Brask gasket cost?", "due": 0.0123}
+{"t": 0.0124, "kind": "user_accepted", "message": 1, "text": "What does the Brask gasket cost?"}
+{"t": 0.4711, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 488, "output_tokens": 27, "cost": 7.45e-05, "message": 1, "jobs_shown": null}
+{"t": 0.4713, "kind": "job_started", "job": 1, "question": "What is the cost of the Brask gasket?"}
+{"t": 0.4714, "kind": "say", "source": "code", "message": 1, "t_start": 0.4714, "text": "Started job 1: What is the cost of the Brask gasket?"}
+{"t": 1.0153, "kind": "user_sent", "message": 2, "text": "How many Tolvin brackets are in stock?", "due": 1.0123}
+{"t": 1.0154, "kind": "user_accepted", "message": 2, "text": "How many Tolvin brackets are in stock?"}
+{"t": 1.2946, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Brask gasket"}}
+{"t": 1.4368, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 554, "output_tokens": 26, "cost": 8.225000000000001e-05, "message": 2, "jobs_shown": null}
+{"t": 1.4369, "kind": "job_started", "job": 2, "question": "How many Tolvin brackets are in stock?"}
+{"t": 1.437, "kind": "say", "source": "code", "message": 2, "t_start": 1.437, "text": "Started job 2: How many Tolvin brackets are in stock?"}
+{"t": 2.0174, "kind": "user_sent", "message": 3, "text": "What does the Hadrel piston weigh?", "due": 2.0123}
+{"t": 2.0174, "kind": "user_accepted", "message": 3, "text": "What does the Hadrel piston weigh?"}
+{"t": 2.2662, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Tolvin bracket"}}
+{"t": 2.4435, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 617, "output_tokens": 27, "cost": 9.0625e-05, "message": 3, "jobs_shown": null}
+{"t": 2.4437, "kind": "job_started", "job": 3, "question": "What is the weight of the Hadrel piston?"}
+{"t": 2.4437, "kind": "say", "source": "code", "message": 3, "t_start": 2.4437, "text": "Started job 3: What is the weight of the Hadrel piston?"}
+{"t": 3.2515, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Hadrel piston"}}
+{"t": 4.0261, "kind": "user_sent", "message": 4, "text": "How many jobs are still running right now? Reply with just the number.", "due": 4.0123}
+{"t": 4.0261, "kind": "user_accepted", "message": 4, "text": "How many jobs are still running right now? Reply with just the number."}
+{"t": 4.3449, "kind": "say", "source": "model", "message": 4, "t_start": 4.3449, "text": "3"}
+{"t": 4.345, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 689, "output_tokens": 5, "cost": 8.8625e-05, "message": 4, "jobs_shown": null}
+{"t": 5.2965, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Brask gasket", "part_id": "QX-2013"}]}}
+{"t": 6.1825, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-2013"}}
+{"t": 6.2707, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Tolvin bracket", "part_id": "QX-3961"}]}}
+{"t": 7.0577, "kind": "tool_call", "job": 2, "tool": "get_stock", "args": {"part_id": "QX-3961"}}
+{"t": 7.2655, "kind": "tool_result", "job": 3, "tool": "search_parts", "result": {"matches": [{"name": "Hadrel piston", "part_id": "QX-6627"}]}}
+{"t": 8.1723, "kind": "tool_call", "job": 3, "tool": "get_specs", "args": {"part_id": "QX-6627"}}
+{"t": 10.1942, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Kestrane Supply", "supplier_id": "SUP-7468"}}
+{"t": 11.0634, "kind": "tool_result", "job": 2, "tool": "get_stock", "result": {"stock": 4078, "warehouse": "WH-7101"}}
+{"t": 12.1782, "kind": "tool_result", "job": 3, "tool": "get_specs", "result": {"weight_g": 8353, "material": "brontal"}}
+{"t": 12.4109, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-2013", "supplier_id": "SUP-7468"}}
+{"t": 12.5669, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1154, "output_tokens": 76, "cost": 0.00018224999999999998, "job": 2}
+{"t": 12.567, "kind": "job_finished", "job": 2, "answer": "There are 4078 Tolvin bracket units in stock."}
+{"t": 12.567, "kind": "say", "source": "code", "message": null, "t_start": 12.567, "text": "Job 2 finished: How many Tolvin brackets are in stock?\n  There are 4078 Tolvin bracket units in stock."}
+{"t": 12.9886, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1156, "output_tokens": 74, "cost": 0.0001815, "job": 3}
+{"t": 12.9886, "kind": "job_finished", "job": 3, "answer": "The Hadrel piston weighs 8353 grams."}
+{"t": 12.9888, "kind": "say", "source": "code", "message": null, "t_start": 12.9888, "text": "Job 3 finished: What is the weight of the Hadrel piston?\n  The Hadrel piston weighs 8353 grams."}
+{"t": 16.4285, "kind": "tool_result", "job": 1, "tool": "get_quote", "result": {"price": "1763.14", "lead_time_hours": 3181}}
+{"t": 17.3934, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1660, "output_tokens": 106, "cost": 0.0002605, "job": 1}
+{"t": 17.3934, "kind": "job_finished", "job": 1, "answer": "The Brask gasket costs $1763.14."}
+{"t": 17.3935, "kind": "say", "source": "code", "message": null, "t_start": 17.3935, "text": "Job 1 finished: What is the cost of the Brask gasket?\n  The Brask gasket costs $1763.14."}
+{"t": 18.419, "kind": "user_sent", "message": 5, "text": "How many jobs are still running right now? Reply with just the number.", "due": 18.4161}
+{"t": 18.419, "kind": "user_accepted", "message": 5, "text": "How many jobs are still running right now? Reply with just the number."}
+{"t": 18.8033, "kind": "say", "source": "model", "message": 5, "t_start": 18.8033, "text": "0"}
+{"t": 18.8033, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 834, "output_tokens": 5, "cost": 0.00010674999999999999, "message": 5, "jobs_shown": null}

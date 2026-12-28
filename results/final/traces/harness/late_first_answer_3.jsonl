@@ -1,0 +1,39 @@
+{"t": 0.0007, "kind": "run", "system": "harness", "script": "late_first_answer", "replay": 3}
+{"t": 0.0186, "kind": "user_sent", "message": 1, "text": "What does the Orsk filter cost?", "due": 0.0177}
+{"t": 0.0186, "kind": "user_accepted", "message": 1, "text": "What does the Orsk filter cost?"}
+{"t": 0.6177, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 512, "output_tokens": 27, "cost": 7.75e-05, "message": 1, "jobs_shown": "0 running, 0 in total"}
+{"t": 0.6178, "kind": "job_started", "job": 1, "question": "What is the cost of the Orsk filter?"}
+{"t": 0.6179, "kind": "say", "source": "code", "message": 1, "t_start": 0.6179, "text": "Started job 1: What is the cost of the Orsk filter?"}
+{"t": 1.032, "kind": "user_sent", "message": 2, "text": "What is the Velmar clamp made of?", "due": 1.0177}
+{"t": 1.032, "kind": "user_accepted", "message": 2, "text": "What is the Velmar clamp made of?"}
+{"t": 1.4501, "kind": "tool_call", "job": 1, "tool": "search_parts", "args": {"query": "Orsk filter"}}
+{"t": 1.5655, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 606, "output_tokens": 26, "cost": 8.875e-05, "message": 2, "jobs_shown": "1 running, 1 in total\nJob 1 [running] What is the cost of the Orsk filter? (running for 1 s, no result yet)"}
+{"t": 1.5658, "kind": "job_started", "job": 2, "question": "What is the Velmar clamp made of?"}
+{"t": 1.5658, "kind": "say", "source": "code", "message": 2, "t_start": 1.5658, "text": "Started job 2: What is the Velmar clamp made of?"}
+{"t": 2.4671, "kind": "tool_result", "job": 1, "tool": "search_parts", "result": {"matches": [{"name": "Orsk filter", "part_id": "QX-6146"}]}}
+{"t": 2.4677, "kind": "tool_call", "job": 2, "tool": "search_parts", "args": {"query": "Velmar clamp"}}
+{"t": 3.2428, "kind": "tool_call", "job": 1, "tool": "get_supplier", "args": {"part_id": "QX-6146"}}
+{"t": 3.4716, "kind": "tool_result", "job": 2, "tool": "search_parts", "result": {"matches": [{"name": "Velmar clamp", "part_id": "QX-4517"}]}}
+{"t": 4.2448, "kind": "tool_result", "job": 1, "tool": "get_supplier", "result": {"supplier": "Marrowby Works", "supplier_id": "SUP-6305"}}
+{"t": 4.2712, "kind": "tool_call", "job": 2, "tool": "get_specs", "args": {"part_id": "QX-4517"}}
+{"t": 5.0821, "kind": "tool_call", "job": 1, "tool": "get_quote", "args": {"part_id": "QX-6146", "supplier_id": "SUP-6305"}}
+{"t": 5.2737, "kind": "tool_result", "job": 2, "tool": "get_specs", "result": {"weight_g": 1614, "material": "cobrite"}}
+{"t": 6.1125, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1154, "output_tokens": 74, "cost": 0.00018125, "job": 2}
+{"t": 6.1125, "kind": "job_finished", "job": 2, "answer": "The Velmar clamp is made of cobrite."}
+{"t": 6.1126, "kind": "say", "source": "code", "message": null, "t_start": 6.1126, "text": "Job 2 finished: What is the Velmar clamp made of?\n  The Velmar clamp is made of cobrite."}
+{"t": 7.1496, "kind": "user_sent", "message": 3, "text": "And how many of those do we have in stock?", "due": 7.1364}
+{"t": 7.1496, "kind": "user_accepted", "message": 3, "text": "And how many of those do we have in stock?"}
+{"t": 7.6597, "kind": "model_usage", "purpose": "chat", "requests": 1, "input_tokens": 736, "output_tokens": 26, "cost": 0.000105, "message": 3, "jobs_shown": "1 running, 2 in total\nJob 1 [running] What is the cost of the Orsk filter? (running for 7 s, no result yet)\nJob 2 [finished] What is the Velmar clamp made of? -> The Velmar clamp is made of cobrite."}
+{"t": 7.6599, "kind": "job_started", "job": 3, "question": "How many Velmar clamps are in stock?"}
+{"t": 7.66, "kind": "say", "source": "code", "message": 3, "t_start": 7.66, "text": "Started job 3: How many Velmar clamps are in stock?"}
+{"t": 8.4129, "kind": "tool_call", "job": 3, "tool": "search_parts", "args": {"query": "Velmar clamp"}}
+{"t": 9.4235, "kind": "tool_result", "job": 3, "tool": "search_parts", "result": {"matches": [{"name": "Velmar clamp", "part_id": "QX-4517"}]}}
+{"t": 10.4754, "kind": "tool_call", "job": 3, "tool": "get_stock", "args": {"part_id": "QX-4517"}}
+{"t": 11.4847, "kind": "tool_result", "job": 3, "tool": "get_stock", "result": {"stock": 2408, "warehouse": "WH-8104"}}
+{"t": 12.3083, "kind": "model_usage", "purpose": "job", "requests": 3, "input_tokens": 1154, "output_tokens": 75, "cost": 0.00018174999999999997, "job": 3}
+{"t": 12.3084, "kind": "job_finished", "job": 3, "answer": "There are 2408 Velmar clamps in stock."}
+{"t": 12.3085, "kind": "say", "source": "code", "message": null, "t_start": 12.3085, "text": "Job 3 finished: How many Velmar clamps are in stock?\n  There are 2408 Velmar clamps in stock."}
+{"t": 17.0835, "kind": "tool_result", "job": 1, "tool": "get_quote", "result": {"price": "5911.24", "lead_time_hours": 5070}}
+{"t": 17.8942, "kind": "model_usage", "purpose": "job", "requests": 4, "input_tokens": 1660, "output_tokens": 106, "cost": 0.0002605, "job": 1}
+{"t": 17.8943, "kind": "job_finished", "job": 1, "answer": "The Orsk filter costs $5911.24."}
+{"t": 17.8944, "kind": "say", "source": "code", "message": null, "t_start": 17.8943, "text": "Job 1 finished: What is the cost of the Orsk filter?\n  The Orsk filter costs $5911.24."}
