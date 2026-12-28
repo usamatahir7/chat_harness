@@ -48,17 +48,15 @@ The model decides what the user wants; code keeps the facts.
   The effect was large in the previous run (81/90) and small in this one (88/90).
 - **One model call per turn.** Tested in the previous run: no effect on pass rates,
   but replies started in 0.54 s instead of 0.98 s.
-- **Figure guard**, which hides figures no lookup returned. Tested in the previous
-  run: no measurable effect, and it has never fired in a full run. I kept it as cheap
-  insurance against questions the scripts don't cover, but have no evidence it helps.
+- **Figure guard**, which hides figures no lookup returned. No measurable effect in the
+  previous run, and it has never fired in a full run. I kept it as cheap insurance.
 
 ## What didn't work
 
 - The guard first hid correct totals, and would have hidden "1945".
 - A rule sending arithmetic to jobs made "What is 12 times 3?" start a lookup. The
   first full run exposed it, so I fixed it and ran everything again.
-- OpenAI stores responses by default, which added about 1 s to every call. It is now
-  off for both systems.
+- OpenAI's default response storage added about 1 s per call. It is now off everywhere.
 
 ## How far to trust this
 
