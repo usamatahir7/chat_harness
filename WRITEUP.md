@@ -15,12 +15,11 @@ the service, job agent and model settings with the harness, so only the chat lay
 | without live job list | 100% | 94% | 96% | 100% | 94% (85/90) | 83/90 |
 | without code-written answers | 100% | 100% | 100% | 98% | 98% (88/90) | 81/90 |
 
-| Median time for a reply to start | 0 jobs | 1 job | 4 jobs | 4 jobs against 0 (95% interval) |
-|---|---|---|---|---|
-| Baseline | 0.43 s | 0.42 s | 0.41 s | -4% (-9% to +2%) |
-| Harness | 0.47 s | 0.49 s | 0.46 s | 0% (-5% to +6%) |
-
 The previous run (`results/early/second-full-run`) used the same design and prompt.
+
+**Median time for a reply to start** with 0, 1 and 4 jobs: harness 0.47, 0.49 and
+0.46 s; baseline 0.43, 0.42 and 0.41 s. Four jobs do not slow the harness (0%, 95%
+interval -5% to +6%; the limit is 20%).
 
 ## Where the baseline failed
 
