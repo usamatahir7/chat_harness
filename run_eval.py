@@ -18,7 +18,7 @@ from evals.scripts import SCRIPTS
 from harness.service import Service
 from harness.trace import Trace
 
-SYSTEMS = ["baseline", "harness", "harness-state", "harness-guard", "harness-code_answers", "harness-one_call"]
+SYSTEMS = ["baseline", "harness", "harness-state", "harness-code_answers"]
 LATENCY_SYSTEMS = ["baseline", "harness"]
 
 

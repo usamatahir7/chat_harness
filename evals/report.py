@@ -10,7 +10,6 @@ from .checks import BEHAVIOURS, Run, score
 from .scripts import SCRIPTS
 
 BY_ID = {s.id: s for s in SCRIPTS}
-ORDER = ["baseline", "harness", "harness-state", "harness-guard", "harness-code_answers", "harness-one_call"]
 
 
 def load(folder: Path):
@@ -77,7 +76,7 @@ def write_report(folder: Path) -> str:
                 checks_failed[system, r.name] += 1
                 failures.append(f"- `{system}/{script_id}_{replay}` **{r.behaviour}**: {r.name}. {r.detail}")
 
-    names = [s for s in ORDER if s in systems]
+    names = sorted(systems)
     out = ["# Eval report", ""]
 
     columns = BEHAVIOURS + ["every check"]
@@ -121,7 +120,7 @@ def write_report(folder: Path) -> str:
                         *("{}/{}".format(*passed[n, i, "every check"]) for n in names)] for i in ids]), ""]
         out += ["## Failed checks", "",
                 table(["system", "check", "runs"],
-                      [[s, c, n] for (s, c), n in sorted(checks_failed.items(), key=lambda x: (ORDER.index(x[0][0]), -x[1]))]),
+                      [[s, c, n] for (s, c), n in sorted(checks_failed.items(), key=lambda x: (x[0][0], -x[1]))]),
                 ""]
 
     text = "\n".join(out)

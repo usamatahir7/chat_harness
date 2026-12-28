@@ -38,7 +38,8 @@ Starting and cancelling
   with the part's full name.
 - Call cancel_job only when the user asks to stop a job. If they correct
   themselves and want something else instead, call replace_job.
-- {after_tool_call}
+- The app tells the user what was started or cancelled, so do not say it yourself.
+  When a tool call covers the whole message, write no text.
 
 Talking
 - Questions about the jobs themselves, such as how one is going or how many are
@@ -49,12 +50,6 @@ Talking
   name the part, and show the working for any sum.
 - Answer small talk, general knowledge and plain sums yourself, without a job.
 - Reply in one or two short plain sentences, no markdown."""
-
-# The prompt has to match the `one_call` switch, or removing it would not be a fair test.
-APP_CONFIRMS = """\
-The app tells the user what was started or cancelled, so do not say it yourself.
-  When a tool call covers the whole message, write no text."""
-MODEL_CONFIRMS = "After a tool call, tell the user in one sentence what was started or cancelled."
 
 TOOLS = [
     ToolDefinition(
@@ -80,10 +75,9 @@ HELP = "Commands: /jobs lists jobs, /cancel 2 stops job 2, /cancel all stops eve
 
 
 class Chat:
-    def __init__(self, service: Service, trace: Trace, show=lambda text: None, *,
-                 state=True, guard=True, code_answers=True, one_call=True):
+    def __init__(self, service: Service, trace: Trace, show=lambda text: None, *, state=True, code_answers=True):
         self.trace, self.show = trace, show
-        self.state, self.guard, self.code_answers, self.one_call = state, guard, code_answers, one_call
+        self.state, self.code_answers = state, code_answers  # turned off one at a time in the ablations
         self.runner = JobRunner(service, trace, self._job_done)
         self.turns: list[list] = []  # each turn is a list of model messages
         self.busy = False
@@ -135,25 +129,21 @@ class Chat:
 
     async def _turn(self, message: int | None, text: str) -> None:
         turn = [ModelRequest(parts=[UserPromptPart(text)])]
-        while True:
-            response, said_anything = await self._ask_model(turn, message)
-            turn.append(response)
-            receipts = [(call, self._carry_out(call)) for call in response.parts if isinstance(call, ToolCallPart)]
-            if receipts:
-                turn.append(ModelRequest(parts=[
-                    ToolReturnPart(tool_name=c.tool_name, content=r, tool_call_id=c.tool_call_id)
-                    for c, r in receipts]))
-                if self.one_call:
-                    self._say("\n".join(r for _, r in receipts), "code", message)
-            elif not said_anything:
-                self._say("Sorry, I did not follow that. Could you rephrase it?", "code", message)
-            if self.one_call or not receipts:
-                break
+        response, said_anything = await self._ask_model(turn, message)
+        turn.append(response)
+        receipts = [(call, self._carry_out(call)) for call in response.parts if isinstance(call, ToolCallPart)]
+        if receipts:
+            turn.append(ModelRequest(parts=[
+                ToolReturnPart(tool_name=c.tool_name, content=r, tool_call_id=c.tool_call_id)
+                for c, r in receipts]))
+            self._say("\n".join(r for _, r in receipts), "code", message)
+        elif not said_anything:
+            self._say("Sorry, I did not follow that. Could you rephrase it?", "code", message)
         self.turns.append(turn)
 
     async def _ask_model(self, turn: list, message: int | None) -> tuple[ModelResponse, bool]:
         """One model call. Text is shown sentence by sentence, each checked first."""
-        instructions = PROMPT.format(after_tool_call=APP_CONFIRMS if self.one_call else MODEL_CONFIRMS)
+        instructions = PROMPT
         if self.state:
             instructions += f"\n\nLive job list. It is complete, so use it for any question about jobs:\n{self.job_list()}"
         messages = [m for past in self.turns[-HISTORY_TURNS:] for m in past] + turn
@@ -188,8 +178,6 @@ class Chat:
         return ModelResponse(parts=text + calls), bool(shown)
 
     def _checked(self, sentence: str, question: str = "") -> str:
-        if not self.guard:
-            return sentence
         bad = guard.unsupported(sentence, self._known(), question)
         if not bad:
             return sentence
