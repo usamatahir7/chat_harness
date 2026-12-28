@@ -4,6 +4,7 @@ A terminal chat that answers questions about a made-up parts catalogue. The
 lookups are slow, so they run as background jobs while the chat carries on.
 
 - Results and reasoning: `WRITEUP.md`
+- A longer walk-through of the design: `HOW_IT_WORKS.md`
 - Full tables: `results/final/report.md`; every failed check: `results/final/failures.md`
 
 ## Set up
@@ -16,7 +17,8 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Put `OPENAI_API_KEY=...` in a file called `.env`. The model is `gpt-6-luna`.
+Put `OPENAI_API_KEY=...` in a file called `.env`. The model is `gpt-6-luna`, at
+[$0.10 per million input tokens](https://developers.openai.com/api/docs/models/gpt-6-luna).
 
 ## Replay the full eval
 
@@ -25,8 +27,9 @@ python run_eval.py
 ```
 
 This plays every script five times against the baseline, the harness and two
-ablations, then runs the latency test. It takes about 20 minutes and $0.60. It writes traces and `report.md` to
-`results/<time>/`, and stops if it spends more than `--budget` (default $5).
+ablations, then runs the latency test. It takes about 20 minutes and $0.60. It
+writes traces and `report.md` to `results/<time>/`, and stops if it spends more
+than `--budget` (default $5).
 
 ```
 python run_eval.py --rescore results/final        score the saved traces; needs no API key

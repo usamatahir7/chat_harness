@@ -39,5 +39,6 @@ class Trace:
 
 
 def cost_usd(usage) -> float:
-    """List price of gpt-6-luna, ignoring cache discounts, so this never under-reports."""
+    """Estimate for gpt-6-luna. All input is priced at the cache-write rate ($0.125 per
+    million), which is above the list price ($0.10), so the budget errs on the safe side."""
     return usage.input_tokens * 0.125e-6 + usage.output_tokens * 0.50e-6
