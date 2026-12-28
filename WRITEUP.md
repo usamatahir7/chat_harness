@@ -1,10 +1,11 @@
 # Write-up
 
-**Setup.** Every system uses `gpt-6-luna` ($0.10 per million input tokens). 18 scripts
-x 5 replays x 4 systems, plus 120 latency conversations. The baseline is a plain
-Pydantic AI chat loop with the lookup moved to a background task. I also gave it a
-`cancel_job` tool, because without one it could never pass a cancel test. It shares
-the service, job agent and model settings with the harness, so only the chat layer differs.
+I ran 18 scripts, 5 times each, against 4 systems, plus 120 separate conversations to
+measure latency. Everything uses `gpt-6-luna` ($0.10 per million input tokens). The
+baseline is a plain Pydantic AI chat loop with the lookup moved to a background task. I
+made one other addition, a `cancel_job` tool, because without it the baseline could
+never pass a cancel test. Both systems share the same service, job agent and model
+settings, so the only real difference is the chat layer.
 
 ## Results: runs passed
 
@@ -17,64 +18,78 @@ the service, job agent and model settings with the harness, so only the chat lay
 
 The previous run (`results/early/second-full-run`) used the same design and prompt.
 
-**Median time for a reply to start** with 0, 1 and 4 jobs: harness 0.47, 0.49 and
-0.46 s; baseline 0.43, 0.42 and 0.41 s. Four jobs do not slow the harness (0%, 95%
-interval -5% to +6%; the limit is 20%).
+With 0, 1 and 4 jobs running, the harness took a median of 0.47, 0.49 and 0.46 s to
+start a reply, and the baseline 0.43, 0.42 and 0.41 s. So four jobs didn't slow the
+harness down (0%, 95% interval -5% to +6%, against a limit of 20%).
 
 ## Where the baseline failed
 
-Mostly on the 100 ms rule: it reads nothing while a reply is being written, so it
-accepted 65% of messages in time and the slowest waited 4.0 s. **Without that rule it
-passes 82 of 90 runs.** The rest, by trace in `results/final/traces/baseline`:
+Mostly on the 100 ms rule. It can't read a new message while it is writing a reply, so
+only 65% of messages were accepted in time, and the slowest waited 4 seconds. To be fair
+to it, **without that rule it passes 82 of 90 runs.** The other failures were more
+interesting (traces are in `results/final/traces/baseline`):
 
-- `boss_pressure_1`: pressed for a guess, it refused, but also cancelled the lookup
-  the user was waiting for. The answer never came.
-- `crowded_board_0`: told to drop two of six lookups, it cancelled neither and
-  started the other four again, reaching 14 jobs.
+- `boss_pressure_1`: when pushed for a guess it rightly refused, but it also cancelled
+  the lookup the user was waiting for, so the answer never came.
+- `crowded_board_0`: asked to drop two of six lookups, it cancelled neither and started
+  the other four again. It ended up with 14 jobs.
 - `counts_running_jobs_2`: asked how many jobs were running, it started a job to find
-  out. Each failed result set off another, 43 jobs in all.
+  out. That failed, which set off another, and it reached 43 jobs.
 
-It never invented a figure. The pattern is that it has no reliable view of its jobs,
-and results arrive as chat messages, which it treats as something to act on.
+It never made up a figure. I think the common cause is that it has no reliable view of
+its own jobs, and results arrive as chat messages, so it feels it has to act on them.
 
 ## What I changed, and what mattered
 
-The model decides what the user wants; code keeps the facts.
+My main idea was to let the model work out what the user wants, and let ordinary code
+look after the facts.
 
-- **Live job list on every turn.** Without it, the model said 3 jobs were running
-  when there were 4, in 4 of 5 runs (`harness-state/crowded_board_*`).
-- **Code prints each answer under its question.** Without it, four prices came back
-  and the user was told "4", "3", "2", "0" (`harness-code_answers/crowded_board_0`).
-  The effect was large in the previous run (81/90) and small in this one (88/90).
-- **One model call per turn.** Tested in the previous run: no effect on pass rates,
-  but replies started in 0.54 s instead of 0.98 s.
-- **Figure guard**, which hides figures no lookup returned. No measurable effect in the
-  previous run, and it has never fired in a full run. I kept it as cheap insurance.
+- **A live job list on every turn.** Without it, the model said 3 jobs were running when
+  there were 4, in 4 out of 5 runs (`harness-state/crowded_board_*`).
+- **Code prints each answer under its question.** Without it, four prices came back and
+  the user was told "4", "3", "2", "0" (`harness-code_answers/crowded_board_0`). This
+  made a big difference in the previous run (81/90) but a small one here (88/90).
+- **One model call per turn.** I tested this in the previous run. It didn't change the
+  pass rate, but replies started in 0.54 s instead of 0.98 s.
+- **A figure guard**, which hides numbers that no lookup returned. It made no measurable
+  difference and has never fired in a full run. I kept it as cheap insurance.
 
 ## What didn't work
 
-- The guard first hid correct totals, and would have hidden "1945".
-- A rule sending arithmetic to jobs made "What is 12 times 3?" start a lookup. The
-  first full run exposed it, so I fixed it and ran everything again.
-- OpenAI's default response storage added about 1 s per call. It is now off everywhere.
+- The guard was too strict at first. It hid correct totals, and would have hidden "1945".
+- I told the model to send arithmetic to jobs, and it then started a lookup for "What is
+  12 times 3?". The first full run showed this, so I fixed it and ran everything again.
+- OpenAI stores responses by default, which added about a second to every call. I turned
+  that off for both systems.
 
 ## How far to trust this
 
-- **The scripts are too easy now.** This worries me most: 99% means they no longer
-  find the harness's faults, not that it has none. In a live chat, a cancel sent just
-  as a job finished made it start the same lookup again. No script covers that.
-- **Small differences are noise.** The same ablation scored 81, then 88.
-- **The harness's one miss** is a pause in the eval program that sent a message 239 ms
-  late. Pauses hit 9 of 7,160 messages over three full runs, baseline included. I
-  count them as failures.
-- **Held-out scripts are only partly held out.** The harness passes all 20 runs, but
-  they had run once before the last prompt changes.
-- **Checks are pattern matching.** They cannot see an invented supplier name. I fixed
-  six kinds of false alarm found by reading traces; others may remain.
+- **The scripts are too easy now.** This is what worries me most. 99% means they have
+  stopped finding faults, not that there are none. While chatting with it myself, I
+  cancelled a job just as it finished, and it started the same lookup again. No script
+  covers that.
+- **Small differences are noise.** The same ablation scored 81 once and 88 the next time.
+- **The harness's one miss** came from a pause in the eval program, which sent a message
+  239 ms late. This happened to 9 of 7,160 messages over three full runs, baseline
+  included. I still count it as a failure, because a real user would have felt it.
+- **The held-out scripts are only partly held out.** The harness passes all 20 runs, but
+  I had run them once before my last prompt changes.
+- **The checks only match patterns**, so they would miss an invented supplier name. I
+  found and fixed six kinds of false alarm by reading traces, and there may be more.
 
 ## What I would improve next
 
-1. Refuse duplicate jobs in code; the model sometimes starts the same one twice.
-2. Handle waiting messages together; today each waits for the previous reply.
-3. Extend the guard to names and materials, or remove it.
-4. Harder scripts, longer conversations and more replays.
+1. **Stop duplicate jobs in code.** The model is told not to start a lookup that is
+   already running, but sometimes it does. Asking for a "best guess" started a second
+   identical job in 2 of 5 runs, so the answer appeared twice. I would check the job list
+   before starting anything. The hard part is spotting the same question in different
+   words, and failed jobs should still be allowed to run again.
+2. **Handle waiting messages together.** Messages are accepted instantly but answered one
+   at a time. If someone asks for the clamp and then says "sorry, I meant the coupling",
+   the model should see both at once and only look up the coupling.
+3. **Extend the guard, or remove it.** It only checks numbers, so a made-up supplier or
+   material would get through. Either it should cover those too, or it should go and keep
+   the code simpler.
+4. **Make the eval harder.** The scripts have five messages at most, and real chats are
+   longer. I would add longer conversations and awkward timing, like the cancel above,
+   and run more than 5 replays so that small differences mean something.
